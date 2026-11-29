@@ -8,6 +8,15 @@ const I18N = {
     password: "كلمة المرور", showPassword: "إظهار", hidePassword: "إخفاء",
     arabicPassword: "كلمة المرور فيها حروف عربية. إذا سجلت حسابك بكيبورد إنجليزي، غيّر لغة الكيبورد.", noAccount: "ما عندك حساب؟", haveAccount: "عندك حساب؟",
     today: "اليوم", plan: "الجدول", food: "الأكل", profile: "ملفي", social: "المجتمع", coach: "المدرب",
+    fitTitle: "كم باقي لي؟", fitDesc: "قلّي كم باقي من سعراتك وبروتينك، وبقترح لك أكل يكمّل يومك بالضبط.",
+    fitOpen: "لاقي أكل يكمّل يومي", fitLeft: "باقي لك اليوم", fitFind: "لاقي", fitFor: "لوجبة", fitAny: "أي وقت",
+    fitNone: "ما لقينا شي يناسب. جرّب تزيد السعرات أو تشيل حد الكارب والدهون.", fitDone: "خلصت سعراتك لليوم، أحسنت.",
+    fitAdd: "أضف", fitAdded: "انضاف لأكلك", fitLimitHint: "الكارب والدهون اختياري: إذا عبيتهم، ما بنقترح شي يتعداهم.",
+    fitTotals: "المجموع", fitOptions: "اقتراحات",
+    busy: "الجهاز مشغول؟", swapTitle: "بدائل لـ {name}", swapSub: "نفس العضلات، بأجهزة ثانية. التبديل لتمرين اليوم بس، وجدولك ما بيتغير.",
+    sameAngle: "نفس الزاوية", nearAngle: "زاوية قريبة", startWith: "ابدأ بـ {w} {kg}", perHand: "لكل يد", fromLast: "حسب آخر مرة سويته",
+    noSwaps: "ما لقينا بديل مناسب لهالتمرين.", swapDo: "بدّل", swappedFrom: "بدل {name}", undoSwap: "رجّع الأصلي", swapDone: "تبدّل التمرين",
+    eq_barbell: "بار", eq_dumbbell: "دمبل", eq_machine: "جهاز", eq_cable: "كيبل", eq_smith: "سميث", eq_bodyweight: "وزن الجسم",
     streaksTitle: "الستريك", endsTonight: "بينتهي الليلة", streakDaysLabel: "يوم ستريك", streakHow: "كيف يشتغل؟", last14: "آخر 14 يوم",
     streakSafe: "اتمرنت اليوم، ستريكك بأمان لحد {d}.", streakRestDay: "يوم راحة. تمرّن بأي يوم لحد {d} عشان يكمل.",
     streakLastChance: "آخر فرصة: تمرّن اليوم وإلا بينتهي ستريكك الليلة.", streakStart: "تمرّن اليوم وسجّل تمرينك، ويبلش ستريكك.",
@@ -146,6 +155,15 @@ const I18N = {
     password: "Password", showPassword: "Show", hidePassword: "Hide",
     arabicPassword: "Your password has Arabic letters. If you signed up on an English keyboard, switch the keyboard language.", noAccount: "No account?", haveAccount: "Have an account?",
     today: "Today", plan: "Plan", food: "Food", profile: "Profile", social: "Community", coach: "Coach",
+    fitTitle: "What's left for today?", fitDesc: "Tell me the calories and protein you have left and I'll find food that fits exactly.",
+    fitOpen: "Find food that fits", fitLeft: "Left today", fitFind: "Find", fitFor: "For", fitAny: "Any time",
+    fitNone: "Nothing fits. Try more calories, or clear the carbs and fat limits.", fitDone: "You've used today's calories. Nice work.",
+    fitAdd: "Add", fitAdded: "Added to your food", fitLimitHint: "Carbs and fat are optional: when filled in, nothing goes over them.",
+    fitTotals: "Total", fitOptions: "Options",
+    busy: "Machine taken?", swapTitle: "Swaps for {name}", swapSub: "Same muscles, different equipment. This only changes today's workout, not your plan.",
+    sameAngle: "Same angle", nearAngle: "Close angle", startWith: "Start with {w} {kg}", perHand: "per hand", fromLast: "based on your last time",
+    noSwaps: "No good swap for this exercise.", swapDo: "Swap", swappedFrom: "Instead of {name}", undoSwap: "Undo swap", swapDone: "Exercise swapped",
+    eq_barbell: "Barbell", eq_dumbbell: "Dumbbells", eq_machine: "Machine", eq_cable: "Cable", eq_smith: "Smith", eq_bodyweight: "Bodyweight",
     streaksTitle: "Streak", endsTonight: "ends tonight", streakDaysLabel: "day streak", streakHow: "How it works", last14: "Last 14 days",
     streakSafe: "You trained today. Your streak is safe until {d}.", streakRestDay: "Rest day. Train any day until {d} to keep it going.",
     streakLastChance: "Last chance: train today or your streak ends tonight.", streakStart: "Train today and log it to start your streak.",
@@ -295,6 +313,8 @@ const state = {
   tab: "today",
   authMode: "login",
   editDay: null,
+  // today's "machine taken" swaps: { "<date>:<plan exercise id>": swap }
+  swaps: (() => { try { return JSON.parse(localStorage.getItem("swaps")) || {}; } catch { return {}; } })(),
   profileTab: "progress", // progress | targets | settings
   muscleWeeksAgo: 0,
   mealPlan: (() => { try { return JSON.parse(localStorage.getItem("mealPlan")); } catch { return null; } })(),
@@ -427,6 +447,7 @@ const ICONS = {
   plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>',
   food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M3 3v8a2 2 0 0 0 2 2M17 21V3c2 0 4 2 4 6s-2 5-4 5"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.3 3-1.4 4.7-3 6.4C8 10.3 6.5 12 6.5 14.7A5.5 5.5 0 0 0 12 20.5a5.5 5.5 0 0 0 5.5-5.6c0-2-.9-3.6-2-5-.2 1.3-.9 2.3-2 2.8.6-3.6-.2-7.4-.9-10.5z"/></svg>',
+  swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>',
   hourglass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/></svg>',
   coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>',
   social: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.6-.3 4.6 1.4 5.5 4.4"/></svg>',
@@ -589,12 +610,15 @@ function workoutCard(w) {
         const rows = Array.from({ length: e.sets }, (_, i) => `
           <div class="set-row" data-ex="${e.exercise_key}" data-set="${i + 1}">
             <span class="n">${num(i + 1)}</span>
-            ${stepper(`w-${e.exercise_key}-${i + 1}`, e.suggested_weight_kg ?? "", 2.5, t("kg"), true)}
+            ${stepper(`w-${e.exercise_key}-${i + 1}`, e.suggested_weight_kg ?? "", e.per_hand ? 2 : 2.5, t("kg"), true)}
             ${stepper(`r-${e.exercise_key}-${i + 1}`, topReps(e.reps), 1, t("reps"), false)}
             <button type="button" class="check" data-action="toggle-set" aria-label="done">${ICONS.check}</button>
           </div>`).join("");
         return `<div class="ex">
           <div class="ex-head"><button type="button" class="ex-name linkish" data-action="guide" data-key="${e.exercise_key}">${esc(nm(e))}<span class="info">i</span></button><span class="ex-meta"><bdi dir="ltr">${num(e.sets)} × ${esc(e.reps)}</bdi></span></div>
+          ${e.swapped_from ? `<div class="swapped">${tf("swappedFrom", { name: esc(nm(e.swapped_from)) })}${e.suggested_weight_kg ? ` <span class="muted">${tf("startWith", { w: num(e.suggested_weight_kg), kg: t("kg") })}${e.per_hand ? ` ${t("perHand")}` : ""}</span>` : ""}
+            <button type="button" class="link" data-action="swap-undo" data-id="${e.id}">${t("undoSwap")}</button></div>`
+            : w.logged ? "" : `<button type="button" class="busy-btn" data-action="busy" data-id="${e.id}">${ICONS.swap}${t("busy")}</button>`}
           ${last ? `<div class="hint">${meta(last, next)}</div>` : ""}
           ${BARBELL_EXERCISES.has(e.exercise_key) ? `<div class="barbell" data-key="${e.exercise_key}">${barbellView(e.suggested_weight_kg)}</div>` : ""}
           <div class="set-head"><span></span><span>${t("kg")}</span><span>${t("reps")}</span><span></span></div>
@@ -712,6 +736,7 @@ async function viewToday() {
   const day = localISO();
   const [w, n, water, st] = await Promise.all([api(`/api/workouts/today?day=${day}`), api(`/api/meals?day=${day}`), api(`/api/water?day=${day}`),
     api(`/api/streaks?today=${day}`).catch(() => null)]);
+  applySwaps(w, day);
   state._today = w;
   const dateTxt = new Date().toLocaleDateString(isAr() ? "ar-SA-u-ca-gregory-nu-latn" : "en-US", { weekday: "long", day: "numeric", month: "long" });
   const workout = w.has_plan ? workoutCard(w)
@@ -1239,6 +1264,7 @@ async function viewFood() {
     tab === "saved" ? api("/api/saved-meals") : [],
     tab === "saved" ? api("/api/recipes") : [],
   ]);
+  state._nutrition = n;
   state._recent = recent;
   state._dayEntries = n.entries;
   const byMeal = Object.fromEntries(MEALS.map((m) => [m, n.entries.filter((e) => e.meal_type === m)]));
@@ -1246,6 +1272,7 @@ async function viewFood() {
   return `<div class="page-head"><h1>${t("food")}</h1>
       <input type="date" class="input" id="food-day" value="${state.foodDay}" style="width:auto;min-height:42px"></div>
     ${nutritionCard(n)}
+    ${fitCard(n)}
     ${mealPlanCard()}
     <div class="card"><h2>${t("addFood")}</h2>${foodTabs()}${body}</div>
     <div class="card">
@@ -1353,6 +1380,64 @@ async function coachSend(text) {
 function scrollChat() {
   const chat = document.getElementById("chat");
   if (chat) chat.scrollTop = chat.scrollHeight;
+}
+
+
+// ---------------------------------------------------------------- reverse meal finder
+function fitCard(n) {
+  if (!n.targets) return "";
+  const r = n.remaining;
+  const left = (v) => num(Math.max(Math.round(v), 0));
+  return `<div class="card fit-card">
+    <h2>${t("fitTitle")}</h2><p class="card-sub">${t("fitDesc")}</p>
+    <div class="fit-left">
+      <span><b>${left(r.calories)}</b> ${t("kcal")}</span>
+      <span class="p"><b>${left(r.protein)}</b> ${t("g")} ${t("protein")}</span>
+      <span class="c"><b>${left(r.carbs)}</b> ${t("g")} ${t("carbs")}</span>
+      <span class="f"><b>${left(r.fat)}</b> ${t("g")} ${t("fat")}</span>
+    </div>
+    ${r.calories < 60 ? `<p class="note">${t("fitDone")}</p>` : `<button class="btn small" data-action="fit-open">${t("fitOpen")}</button>`}
+  </div>`;
+}
+
+function openFit() {
+  const r = state._nutrition.remaining;
+  const v = (x) => Math.max(Math.round(x), 0);
+  const meal = guessMeal();
+  openSheet(`<h2>${t("fitTitle")}</h2>
+    <form id="fit-form">
+      <div class="sub-label" style="margin-top:0">${t("fitLeft")}</div>
+      <div class="grid2">
+        <div class="field"><label>${t("calories")} (${t("kcal")})</label><input class="input" name="calories" type="number" min="0" max="10000" inputmode="numeric" value="${v(r.calories)}" required></div>
+        <div class="field"><label>${t("protein")} (${t("g")})</label><input class="input" name="protein" type="number" min="0" max="1000" inputmode="numeric" value="${v(r.protein)}" required></div>
+        <div class="field"><label>${t("carbs")} (${t("g")})</label><input class="input" name="carbs" type="number" min="0" max="2000" inputmode="numeric" value="${v(r.carbs)}"></div>
+        <div class="field"><label>${t("fat")} (${t("g")})</label><input class="input" name="fat" type="number" min="0" max="1000" inputmode="numeric" value="${v(r.fat)}"></div>
+      </div>
+      <p class="note" style="margin-top:-4px">${t("fitLimitHint")}</p>
+      <div class="field"><label>${t("fitFor")}</label>${chipGroup("meal_type", MEALS, meal)}</div>
+      <button class="btn block" type="submit">${t("fitFind")}</button>
+    </form>
+    <div id="fit-results"></div>`);
+  const form = document.getElementById("fit-form");
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(form));
+    const body = { calories: Number(f.calories), protein: Number(f.protein), meal_type: f.meal_type };
+    if (f.carbs !== "") body.carbs = Number(f.carbs);
+    if (f.fat !== "") body.fat = Number(f.fat);
+    const box = document.getElementById("fit-results");
+    if (body.calories < 60) { box.innerHTML = `<p class="empty">${t("fitDone")}</p>`; return; }
+    const options = await api("/api/meal-plan/fit", { method: "POST", body });
+    state._fit = { options, meal: f.meal_type };
+    box.innerHTML = options.length ? `<div class="sub-label">${t("fitOptions")}</div>${options.map((o, i) => `
+      <div class="fit-option">
+        <div class="fit-items">${o.items.map((it) => `<div><b>${esc(nm(it.food))}</b> <span class="muted">${portionText(it.food, it.grams)}</span></div>`).join("")}
+          <div class="note">${meta(`${num(o.calories)} ${t("kcal")}`, `<span class="p">${num(Math.round(o.protein))} ${t("g")} ${t("protein")}</span>`,
+            `${num(Math.round(o.carbs))} ${t("g")} ${t("carbs")}`, `${num(Math.round(o.fat))} ${t("g")} ${t("fat")}`)}</div></div>
+        <button class="btn small" data-action="fit-add" data-i="${i}">${t("fitAdd")}</button>
+      </div>`).join("")}` : `<p class="empty">${t("fitNone")}</p>`;
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 }
 
 // ---------------------------------------------------------------- meal planner
@@ -1604,6 +1689,40 @@ function userRow(u) {
     ${followBtn(u)}</div>`;
 }
 
+
+
+// ---------------------------------------------------------------- smart gym swap
+function saveSwaps() {
+  // keep only today's swaps
+  const day = localISO();
+  state.swaps = Object.fromEntries(Object.entries(state.swaps).filter(([k]) => k.startsWith(day + ":")));
+  try { localStorage.setItem("swaps", JSON.stringify(state.swaps)); } catch { /* ignore */ }
+}
+
+function applySwaps(w, day) {
+  for (const e of w.day?.exercises || []) {
+    const s = state.swaps[`${day}:${e.id}`];
+    if (!s) continue;
+    e.swapped_from = { name_ar: e.name_ar, name_en: e.name_en };
+    Object.assign(e, { exercise_key: s.exercise_key, name_ar: s.name_ar, name_en: s.name_en, muscle: s.muscle,
+      suggested_weight_kg: s.suggested_weight_kg, per_hand: s.per_hand, last_sets: [] });
+  }
+}
+
+async function openSwaps(id) {
+  const e = state._today.day.exercises.find((x) => x.id === id);
+  const current = Number(document.querySelector(`[name="w-${e.exercise_key}-1"]`)?.value) || e.suggested_weight_kg || "";
+  const exclude = state._today.day.exercises.map((x) => x.exercise_key).join(",");
+  const swaps = await api(`/api/exercises/${e.exercise_key}/swaps?reps=${encodeURIComponent(e.reps)}&exclude=${exclude}${current ? `&weight=${current}` : ""}`);
+  state._swapFor = { id, swaps };
+  openSheet(`<h2 style="margin-bottom:4px">${tf("swapTitle", { name: esc(nm(e)) })}</h2><p class="sub">${t("swapSub")}</p>
+    ${swaps.length ? swaps.map((s, i) => `<div class="swap-row">
+      <div class="swap-main"><div class="swap-name">${esc(nm(s))}</div>
+        <div class="swap-tags"><span class="eq">${t("eq_" + s.equipment)}</span><span class="${s.same_angle ? "angle" : "angle near"}">${t(s.same_angle ? "sameAngle" : "nearAngle")}</span></div>
+        ${s.suggested_weight_kg ? `<div class="note">${tf("startWith", { w: num(s.suggested_weight_kg), kg: t("kg") })}${s.per_hand ? ` ${t("perHand")}` : ""}${s.from_history ? `${isAr() ? "،" : ","} ${t("fromLast")}` : ""}</div>` : ""}</div>
+      <button class="btn small" data-action="swap-pick" data-i="${i}">${t("swapDo")}</button></div>`).join("")
+      : `<p class="empty">${t("noSwaps")}</p>`}`);
+}
 
 // ---------------------------------------------------------------- streaks
 const flame = (days, cls = "") => `<span class="flame ${days ? "" : "off"} ${cls}">${ICONS.flame}<b>${num(days)}</b></span>`;
@@ -2061,6 +2180,21 @@ document.addEventListener("click", async (ev) => {
         toast(tf("nudgeSent", { name: el.dataset.name })); render();
       } catch (e) { toast(e.message); }
     } else if (a === "streak-help") streakHelp();
+    else if (a === "busy") await openSwaps(Number(el.dataset.id));
+    else if (a === "fit-open") openFit();
+    else if (a === "fit-add") {
+      const { options, meal } = state._fit;
+      const o = options[Number(el.dataset.i)];
+      try {
+        await api("/api/meals/batch", { method: "POST", body: { day: state.foodDay, meal_type: meal, items: o.items.map((i) => ({ food_id: i.food.id, grams: i.grams })) } });
+        closeSheet(); toast(t("fitAdded")); render();
+      } catch (e) { toast(e.message); }
+    }
+    else if (a === "swap-pick") {
+      const { id, swaps } = state._swapFor;
+      state.swaps[`${localISO()}:${id}`] = swaps[Number(el.dataset.i)];
+      saveSwaps(); closeSheet(); toast(t("swapDone")); render();
+    } else if (a === "swap-undo") { delete state.swaps[`${localISO()}:${el.dataset.id}`]; saveSwaps(); render(); }
     else if (a === "nudges-seen") { await api("/api/streaks/nudges/seen", { method: "POST", body: { today: localISO() } }); render(); }
     else if (a === "coach-ask") coachSend(el.dataset.q);
     else if (a === "coach-apply") {

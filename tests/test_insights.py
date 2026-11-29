@@ -252,3 +252,56 @@ def test_muscle_endpoint_counts_custom_exercises(client, auth):
         for r in client.get(f"/api/progress/muscles?today={TODAY}", headers=auth).json()["map"]["regions"]
     }
     assert regions["chest"] == 1
+
+
+# ---------------------------------------------------------------- reverse meal finder
+FOODS_FULL = [mp.PlanFood(i, f[1], f[2], f[3], f[4], f[5]) for i, f in enumerate(FOODS)]
+
+
+def _tot(fit, attr):
+    return fit.total(attr)
+
+
+def test_finder_fills_protein_without_going_over_calories():
+    for kcal, protein in [(600, 50), (300, 40), (900, 20), (150, 30)]:
+        fits = mp.find_fits(FOODS_FULL, kcal, protein)
+        assert fits, (kcal, protein)
+        for f in fits:
+            assert _tot(f, "calories") <= kcal * 1.05 + 15
+        assert _tot(fits[0], "protein") >= protein * 0.85
+
+
+def test_finder_respects_carbs_fat_and_meal():
+    for f in mp.find_fits(FOODS_FULL, 500, 35, carbs=10, fat=10):
+        assert _tot(f, "carbs") <= 10 * 1.15 + 10 and _tot(f, "fat") <= 10 * 1.15 + 5
+    for f in mp.find_fits(FOODS_FULL, 500, 35, meal="breakfast"):
+        assert all("breakfast" in mp.FOOD_META[i.food.name_en].meals for i in f.items)
+
+
+def test_finder_gives_different_options_and_pairs_sensibly():
+    fits = mp.find_fits(FOODS_FULL, 600, 50)
+    mains = [f.items[0].food.id for f in fits]
+    assert len(mains) == len(set(mains))
+    for f in fits:
+        if len(f.items) == 2:
+            a, b = (mp.FOOD_META[i.food.name_en].meals for i in f.items)
+            assert a & b  # eaten at the same meal
+
+
+def test_finder_when_nothing_is_left():
+    assert mp.find_fits(FOODS_FULL, 40, 10) == []
+
+
+def test_fit_endpoint(client, auth):
+    tuna = next(
+        f
+        for f in client.get("/api/meal-plan/foods", headers=auth).json()
+        if f["food"]["name_en"] == "Canned tuna in water"
+    )
+    client.put("/api/meal-plan/prefs", json={"budget": 2, "disliked": [tuna["food"]["id"]]}, headers=auth)
+    res = client.post("/api/meal-plan/fit", json={"calories": 500, "protein": 40, "meal_type": "lunch"}, headers=auth)
+    assert res.status_code == 200
+    options = res.json()
+    assert options and all(o["calories"] <= 540 for o in options)
+    assert all(i["food"]["id"] != tuna["food"]["id"] for o in options for i in o["items"])
+    assert {"grams", "calories", "protein"} <= set(options[0]["items"][0])

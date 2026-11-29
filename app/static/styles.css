@@ -694,3 +694,31 @@ details.more summary { font-weight: 600; color: var(--text); }
 .scal-day.today small { color: var(--text); font-weight: 700; }
 p.streak-status { margin: 12px 0 14px; font-weight: 500; line-height: 1.6; }
 p.streak-status svg { vertical-align: -3px; margin-inline-end: 4px; }
+
+/* ------------------------------------------------------------------ smart gym swap */
+.busy-btn { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 8px; padding: 5px 12px; border-radius: 999px; border: 1px dashed var(--border); background: none; color: var(--muted); font: inherit; font-size: var(--t-xs); cursor: pointer; }
+.busy-btn:hover, .busy-btn:focus-visible { border-style: solid; border-color: var(--text); color: var(--text); }
+.busy-btn svg { width: 14px; height: 14px; }
+.swapped { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 2px 0 8px; padding: 8px 12px; border-radius: var(--r-md); background: var(--accent-soft); font-size: var(--t-sm); }
+.swapped .link { margin-inline-start: auto; font-size: var(--t-xs); }
+.swap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+.swap-row:first-of-type { border-top: 0; }
+.swap-main { min-width: 0; }
+.swap-name { font-weight: 600; }
+.swap-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.swap-tags span { font-size: var(--t-xs); padding: 2px 9px; border-radius: 999px; }
+.swap-tags .eq { background: var(--surface-2); }
+.swap-tags .angle { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.swap-tags .angle.near { background: transparent; border: 1px solid var(--border); color: var(--muted); font-weight: 400; }
+.swap-row .note { margin: 0; }
+
+/* ------------------------------------------------------------------ reverse meal finder */
+.fit-card .btn { margin-top: 2px; }
+.fit-left { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; font-size: var(--t-sm); color: var(--muted); }
+.fit-left b { font-size: var(--t-lg); color: var(--text); font-variant-numeric: tabular-nums; }
+.fit-left .p b { color: var(--protein); }
+.fit-left .c b { color: var(--carbs); }
+.fit-left .f b { color: var(--fat); }
+.fit-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+.fit-items { min-width: 0; display: grid; gap: 2px; }
+.fit-items .note { margin: 4px 0 0; }

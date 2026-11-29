@@ -23,6 +23,14 @@ class PlanIn(BaseModel):
     seed: int = Field(0, ge=0, le=1_000_000)
 
 
+class FitIn(BaseModel):
+    calories: float = Field(ge=0, le=10000)
+    protein: float = Field(ge=0, le=1000)
+    carbs: float | None = Field(None, ge=0, le=2000)
+    fat: float | None = Field(None, ge=0, le=1000)
+    meal_type: MealType | None = None
+
+
 class SwapIn(BaseModel):
     food_id: int
     grams: float = Field(gt=0, le=3000)
@@ -49,7 +57,7 @@ def _planner_foods(session) -> dict[int, Food]:
 
 
 def _plan_food(f: Food) -> mp.PlanFood:
-    return mp.PlanFood(id=f.id, name_en=f.name_en, calories=f.calories, protein=f.protein)
+    return mp.PlanFood(id=f.id, name_en=f.name_en, calories=f.calories, protein=f.protein, carbs=f.carbs, fat=f.fat)
 
 
 def _item_out(item: mp.Item, foods: dict[int, Food]) -> dict:
@@ -149,3 +157,30 @@ def alternatives(data: SwapIn, user: CurrentUser, session: SessionDep):
         _ids(prefs.disliked),
     )
     return [_item_out(i, foods) for i in swaps]
+
+
+@router.post("/fit")
+def fit(data: FitIn, user: CurrentUser, session: SessionDep):
+    """Reverse meal finder: what can I eat with the calories and macros I have left?"""
+    foods = _planner_foods(session)
+    prefs = _prefs(session, user)
+    fits = mp.find_fits(
+        [_plan_food(f) for f in foods.values()],
+        data.calories,
+        data.protein,
+        data.carbs,
+        data.fat,
+        meal=data.meal_type.value if data.meal_type else None,
+        disliked=_ids(prefs.disliked),
+        budget=prefs.budget,
+    )
+    return [
+        {
+            "items": [_item_out(i, foods) for i in f.items],
+            "calories": round(f.total("calories")),
+            "protein": round(f.total("protein"), 1),
+            "carbs": round(f.total("carbs"), 1),
+            "fat": round(f.total("fat"), 1),
+        }
+        for f in fits
+    ]

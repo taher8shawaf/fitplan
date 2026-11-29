@@ -23,6 +23,8 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
 - **Progressive overload suggestions.** Uses double progression: if you hit the top of the rep range on every working set, it suggests adding 2.5 kg next time.
 - **Progress chart.** Estimated 1RM over time per exercise (Epley formula).
 - **Progress dashboard.** One page for the big picture: workout consistency (done vs planned per week), weekly average body weight and its trend, the last 7 days of calories and protein against your targets, and how much your main lifts have improved.
+- **Smart Gym Swap.** A "Machine taken?" button on every exercise in today's workout. It suggests stand-ins that hit the same muscles at the same angle (or a close one) with different equipment, sized for you: your own last weight if you've done it before, otherwise your current weight converted between barbell, dumbbells (per hand), machine, cable and Smith, rounded to real plate and dumbbell sizes. Swaps change today only, never the plan.
+- **"What's left for today?"** A reverse meal finder: it takes the calories and protein you have left (carbs and fat optional), and suggests foods or food pairs with exact portions that fill them without going over. Adds to your log in one tap.
 - **Gym streaks.** Like Snapchat streaks, but about going to the gym: your streak keeps going as long as you never take more than 2 rest days in a row (so Mon/Wed/Fri works). Friends who follow each other share a streak that counts the days you've both kept yours, with an "ends tonight" warning and a once-a-day nudge to get a friend to the gym.
 - **AI personal trainer.** A coach chat that knows your profile, targets, plan, recent workouts, weekly sets per muscle, strength trends, food and weight. It can propose plan changes (add, change or remove exercises), which only take effect when you tap Apply, and writes a weekly check-in (what improved, what's missing, next week's goal). Runs through Vercel AI Gateway with a daily message limit per user.
 - **Muscle tracking.** A weekly body map coloured by how many sets each of 14 muscles got (helper muscles count as half a set), measured against the 10–20 sets/week range, with a "give these some work" hint for neglected muscles and a week-by-week history. Plus a strength trend per muscle group over 8 weeks, where each exercise is scored against your own first session.
@@ -135,6 +137,8 @@ tests/
 | GET / PUT / DELETE | `/api/weights` | Body weight (one entry per day) |
 | GET | `/api/adaptive` | Measured daily burn (or progress toward enough data) |
 | GET | `/api/progress?today=` | Dashboard: weekly weight, lifts, adherence, last 7 days of nutrition |
+| GET | `/api/exercises/{key}/swaps?weight=&reps=&exclude=` | Stand-ins when the machine is taken, with a weight to start with |
+| POST | `/api/meal-plan/fit` | Foods that fit the calories and macros you have left |
 | GET | `/api/streaks?today=` | Your streak, streaks with friends, nudges you got today |
 | POST | `/api/streaks/{username}/nudge` | Nudge a friend (once a day) |
 | GET | `/api/coach?today=&lang=` | Coach chat history, messages left today, this week's check-in |
@@ -194,6 +198,8 @@ tests/
 - **اقتراح زيادة الوزن:** إذا وصلت لأعلى عدد تكرارات في كل المجموعات، يقترح عليك تزيد 2.5 كغ في التمرين الجاي.
 - **رسم بياني للتقدم:** يوضح تطور أقصى وزن متوقع (1RM) لكل تمرين.
 - **لوحة التقدّم:** صفحة وحدة فيها نسبة التزامك بالتمارين، ووزنك الأسبوعي واتجاهه، وسعراتك وبروتينك آخر 7 أيام مقارنة بهدفك، وكم تطورت أوزانك.
+- **البديل الفوري بالجيم:** زر "الجهاز مشغول؟" جنب كل تمرين، يقترح تمرين بديل لنفس العضلات وبنفس الزاوية بجهاز ثاني، مع الوزن المناسب للبديل.
+- **كم باقي لي؟:** تكتب كم باقي من سعراتك وبروتينك، ويقترح لك أكل بكميات مضبوطة يكمّل يومك بدون ما تتعدى.
 - **ستريك الجيم:** مثل ستريك السناب بس للجيم. يكمل طالما ما أخذت أكثر من يومين راحة ورا بعض، وإلك ستريك مع كل صاحب بتتابعوا بعض، مع تنبيه "بينتهي الليلة" وزر تنكز فيه صاحبك يروح عالجيم.
 - **مدرب شخصي بالذكاء الاصطناعي:** محادثة مع مدرب يعرف بياناتك (جدولك، تمارينك، عضلاتك، أكلك، وزنك)، ويقترح تعديلات على جدولك تنطبق بس لما تضغط "طبّق"، ويكتب لك ملخص كل أسبوع.
 - **متابعة العضلات:** خريطة جسم أسبوعية تتلون حسب عدد المجموعات لكل عضلة من 14 عضلة، مقارنة بالمثالي (10 إلى 20 مجموعة بالأسبوع)، وتنبيه للعضلات اللي ناقصها شغل، وتقدر ترجع للأسابيع اللي قبل. ومعها تطور قوة كل عضلة خلال 8 أسابيع.

@@ -91,6 +91,8 @@ class PlanFood:
     name_en: str
     calories: float
     protein: float
+    carbs: float = 0.0
+    fat: float = 0.0
 
 
 @dataclass
@@ -300,3 +302,86 @@ def alternatives(
         out.append(Item(food, portion(meta, grams), current.role))
     out.sort(key=lambda i: (i.food.id not in liked, abs(i.kcal - current.kcal)))
     return out[:limit]
+
+
+# ---------------------------------------------------------------- reverse meal finder
+@dataclass
+class Fit:
+    items: list[Item]
+    score: float
+
+    def total(self, attr: str) -> float:
+        return sum(getattr(i.food, attr) * i.grams / 100 for i in self.items)
+
+
+def _portions(meta: Meta, limit: int = 10) -> list[float]:
+    count = int((meta.max_g - meta.min_g) / meta.step_g) + 1
+    stride = max(1, -(-count // limit))  # ceil: sample wide ranges
+    return [round(meta.min_g + i * meta.step_g, 1) for i in range(0, count, stride)]
+
+
+def find_fits(
+    foods: list[PlanFood],
+    calories: float,
+    protein: float,
+    carbs: float | None = None,
+    fat: float | None = None,
+    meal: str | None = None,
+    disliked: set[int] | None = None,
+    budget: int = 3,
+    limit: int = 5,
+) -> list[Fit]:
+    """Foods, alone or in pairs, that use up what's left of the day without going over.
+
+    Protein comes first (it's the target people miss most), then using the calories.
+    Carbs and fat only have to stay under what's left when they are given.
+    """
+    disliked = disliked or set()
+    if calories < 60:
+        return []
+    usable = [
+        f
+        for f in foods
+        if f.name_en in FOOD_META and f.id not in disliked and (meal is None or meal in FOOD_META[f.name_en].meals)
+    ]
+    usable = [f for f in usable if FOOD_META[f.name_en].tier <= budget] or usable
+    singles = [[Item(f, g, FOOD_META[f.name_en].role)] for f in usable for g in _portions(FOOD_META[f.name_en])]
+    mains = [c for c in singles if c[0].role == "protein"] if protein > 5 else singles
+    sides = [c for c in singles if c[0].role in ("carb", "fruit", "veg", "fat")]
+
+    def go_together(a: Item, b: Item) -> bool:  # foods eaten at the same meal
+        return a.food.id != b.food.id and bool(FOOD_META[a.food.name_en].meals & FOOD_META[b.food.name_en].meals)
+
+    combos = singles + [a + b for a in mains for b in sides if go_together(a[0], b[0])]
+
+    fits = []
+    for items in combos:
+        fit = Fit(items, 0)
+        kcal, prot = fit.total("calories"), fit.total("protein")
+        if kcal > calories * 1.05 + 15:
+            continue
+        if carbs is not None and fit.total("carbs") > max(carbs, 0) * 1.15 + 10:
+            continue
+        if fat is not None and fit.total("fat") > max(fat, 0) * 1.15 + 5:
+            continue
+        kcal_use = kcal / calories
+        if protein > 5:
+            fit.score = 3 * min(prot / protein, 1) + 1.5 * kcal_use - 0.3 * (len(items) - 1)
+            fit.score -= max(prot / protein - 1.3, 0)  # way past the protein you need isn't better
+        else:
+            fit.score = 2 * kcal_use - 0.3 * (len(items) - 1)
+        fits.append(fit)
+
+    # Best first, but one option per main food so the list has real choices.
+    fits.sort(key=lambda f: -f.score)
+    seen: set[int] = set()
+    out = []
+    for fit in fits:
+        main = fit.items[0].food.id
+        if main in seen:
+            continue
+        seen.add(main)
+        out.append(fit)
+        if len(out) == limit:
+            break
+    return out

@@ -473,3 +473,56 @@ def progress(exercise_key: str, user: CurrentUser, session: SessionDep):
         if e1rm > point.estimated_1rm:
             point.estimated_1rm, point.best_set_reps = e1rm, reps
     return list(by_day.values())
+
+
+# ---------- smart gym swap ----------
+@router.get("/api/exercises/{key}/swaps")
+def exercise_swaps(
+    key: str,
+    user: CurrentUser,
+    session: SessionDep,
+    weight: float | None = Query(None, ge=0, le=1000, description="Your working weight on the busy exercise."),
+    reps: str = Query("8-12", max_length=20),
+    exclude: str = Query("", max_length=2000, description="Comma-separated keys already in today's workout."),
+):
+    """Stand-ins for an exercise when its machine or bench is taken."""
+    from app.services import gym_swap
+    from app.services.exercise_guides import GUIDES
+
+    if key not in gym_swap.MOVES:
+        raise NOT_FOUND
+    muscles = {k: (g["primary"], g["secondary"]) for k, g in GUIDES.items()}
+    excluded = {k for k in exclude.split(",") if k}
+    # The latest session of every exercise the user has logged, in one query.
+    rows = session.exec(
+        select(SetLog.exercise_key, SetLog.workout_log_id, SetLog.weight_kg, SetLog.reps)
+        .join(WorkoutLog, col(WorkoutLog.id) == col(SetLog.workout_log_id))
+        .where(WorkoutLog.user_id == user.id)
+        .order_by(col(WorkoutLog.day).desc(), col(WorkoutLog.id).desc())
+    ).all()
+    latest_log: dict[str, int] = {}
+    latest_sets: dict[str, list[tuple[float, int]]] = {}
+    for ex_key, log_id, w, r in rows:
+        if latest_log.setdefault(ex_key, log_id) == log_id:
+            latest_sets.setdefault(ex_key, []).append((w, r))
+    history: dict[str, float] = {}
+    for other, sets in latest_sets.items():
+        if other in gym_swap.MOVES and other != key and other not in excluded:
+            suggestion = suggest_next_weight(reps, sets)
+            if suggestion:
+                history[other] = suggestion
+    swaps = gym_swap.find_swaps(key, muscles, weight, excluded, history)
+    return [
+        {
+            "exercise_key": s.key,
+            "name_ar": EXERCISES[s.key]["ar"],
+            "name_en": EXERCISES[s.key]["en"],
+            "muscle": EXERCISES[s.key]["muscle"],
+            "equipment": s.equipment,
+            "same_angle": s.same_angle,
+            "suggested_weight_kg": s.suggested_weight_kg,
+            "per_hand": s.equipment == "dumbbell",
+            "from_history": s.from_history,
+        }
+        for s in swaps
+    ]
