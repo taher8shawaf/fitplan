@@ -23,6 +23,7 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
 - **Progressive overload suggestions.** Uses double progression: if you hit the top of the rep range on every working set, it suggests adding 2.5 kg next time.
 - **Progress chart.** Estimated 1RM over time per exercise (Epley formula).
 - **Progress dashboard.** One page for the big picture: workout consistency (done vs planned per week), weekly average body weight and its trend, the last 7 days of calories and protein against your targets, and how much your main lifts have improved.
+- **Gym streaks.** Like Snapchat streaks, but about going to the gym: your streak keeps going as long as you never take more than 2 rest days in a row (so Mon/Wed/Fri works). Friends who follow each other share a streak that counts the days you've both kept yours, with an "ends tonight" warning and a once-a-day nudge to get a friend to the gym.
 - **AI personal trainer.** A coach chat that knows your profile, targets, plan, recent workouts, weekly sets per muscle, strength trends, food and weight. It can propose plan changes (add, change or remove exercises), which only take effect when you tap Apply, and writes a weekly check-in (what improved, what's missing, next week's goal). Runs through Vercel AI Gateway with a daily message limit per user.
 - **Muscle tracking.** A weekly body map coloured by how many sets each of 14 muscles got (helper muscles count as half a set), measured against the 10–20 sets/week range, with a "give these some work" hint for neglected muscles and a week-by-week history. Plus a strength trend per muscle group over 8 weeks, where each exercise is scored against your own first session.
 - **Smart meal planner.** Builds a full day (breakfast, lunch, dinner, snack) sized to your calories and protein, shows protein per meal, swaps any food for an equivalent (same protein, or same calories), and respects a budget level plus foods you like or want to avoid. Log the whole plan in one tap.
@@ -134,6 +135,8 @@ tests/
 | GET / PUT / DELETE | `/api/weights` | Body weight (one entry per day) |
 | GET | `/api/adaptive` | Measured daily burn (or progress toward enough data) |
 | GET | `/api/progress?today=` | Dashboard: weekly weight, lifts, adherence, last 7 days of nutrition |
+| GET | `/api/streaks?today=` | Your streak, streaks with friends, nudges you got today |
+| POST | `/api/streaks/{username}/nudge` | Nudge a friend (once a day) |
 | GET | `/api/coach?today=&lang=` | Coach chat history, messages left today, this week's check-in |
 | POST | `/api/coach/chat` | Ask the coach (may return proposed plan changes) |
 | POST | `/api/coach/messages/{id}/apply` | Apply the plan changes from a coach message |
@@ -191,6 +194,7 @@ tests/
 - **اقتراح زيادة الوزن:** إذا وصلت لأعلى عدد تكرارات في كل المجموعات، يقترح عليك تزيد 2.5 كغ في التمرين الجاي.
 - **رسم بياني للتقدم:** يوضح تطور أقصى وزن متوقع (1RM) لكل تمرين.
 - **لوحة التقدّم:** صفحة وحدة فيها نسبة التزامك بالتمارين، ووزنك الأسبوعي واتجاهه، وسعراتك وبروتينك آخر 7 أيام مقارنة بهدفك، وكم تطورت أوزانك.
+- **ستريك الجيم:** مثل ستريك السناب بس للجيم. يكمل طالما ما أخذت أكثر من يومين راحة ورا بعض، وإلك ستريك مع كل صاحب بتتابعوا بعض، مع تنبيه "بينتهي الليلة" وزر تنكز فيه صاحبك يروح عالجيم.
 - **مدرب شخصي بالذكاء الاصطناعي:** محادثة مع مدرب يعرف بياناتك (جدولك، تمارينك، عضلاتك، أكلك، وزنك)، ويقترح تعديلات على جدولك تنطبق بس لما تضغط "طبّق"، ويكتب لك ملخص كل أسبوع.
 - **متابعة العضلات:** خريطة جسم أسبوعية تتلون حسب عدد المجموعات لكل عضلة من 14 عضلة، مقارنة بالمثالي (10 إلى 20 مجموعة بالأسبوع)، وتنبيه للعضلات اللي ناقصها شغل، وتقدر ترجع للأسابيع اللي قبل. ومعها تطور قوة كل عضلة خلال 8 أسابيع.
 - **مخطط الوجبات الذكي:** يبني لك يوم أكل كامل على قد سعراتك وبروتينك، ويوريك البروتين بكل وجبة، وتقدر تبدّل أي أكلة ببديل يعطي نفس البروتين أو السعرات، وياخذ بعين الاعتبار ميزانيتك والأكل اللي تحبه أو ما تبيه.

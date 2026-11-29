@@ -223,3 +223,13 @@ class CoachWeekly(SQLModel, table=True):
     lang: str = Field(primary_key=True)
     text: str
     created_at: datetime = Field(default_factory=utcnow)
+
+
+class Nudge(SQLModel, table=True):
+    """A friend's reminder to go to the gym (one per friend per day)."""
+
+    from_id: int = Field(foreign_key="user.id", primary_key=True)
+    to_id: int = Field(foreign_key="user.id", primary_key=True, index=True)
+    day: date = Field(primary_key=True)
+    seen: bool = False
+    created_at: datetime = Field(default_factory=utcnow)

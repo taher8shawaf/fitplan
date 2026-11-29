@@ -8,6 +8,14 @@ const I18N = {
     password: "كلمة المرور", showPassword: "إظهار", hidePassword: "إخفاء",
     arabicPassword: "كلمة المرور فيها حروف عربية. إذا سجلت حسابك بكيبورد إنجليزي، غيّر لغة الكيبورد.", noAccount: "ما عندك حساب؟", haveAccount: "عندك حساب؟",
     today: "اليوم", plan: "الجدول", food: "الأكل", profile: "ملفي", social: "المجتمع", coach: "المدرب",
+    streaksTitle: "الستريك", streakDays: "يوم بالجيم ورا بعض", streakBest: "أفضل ستريك إلك: {n} يوم",
+    streakRule: "الستريك يكمل طالما ما أخذت أكثر من يومين راحة ورا بعض.", streakTrained: "اتمرنت اليوم",
+    streakRisk: "ستريكك بينتهي الليلة إذا ما اتمرنت اليوم", streakRest: "اليوم راحة، والستريك ماشي",
+    streakNone: "روح عالجيم اليوم وسجّل تمرينك، ويبلش الستريك.", friendStreaks: "ستريك مع أصحابك",
+    friendsNone: "تابع أصحابك ويتابعوك، وكل يوم أنتو الاثنين مكمّلين فيه يكبر الستريك بينكم.",
+    bothTrained: "اتمرنتوا الاثنين اليوم", friendTrained: "{name} اتمرن اليوم", friendRisk: "ستريك {name} بينتهي الليلة",
+    friendNotYet: "{name} ما اتمرن اليوم", friendBroken: "رح يبلش الستريك لما تكمّلوا الاثنين", nudge: "نكز", nudged: "نكزته",
+    nudgeSent: "وصلت النكزة لـ {name}", nudgedYou: "{names} نكزك: يلا عالجيم!", dismiss: "تمام",
     coachSub: "مدربك الشخصي، يعرف جدولك وتمارينك وأكلك ووزنك.", coachWeekly: "ملخص الأسبوع", coachWeeklyMake: "اكتب لي ملخص هالأسبوع",
     coachWeeklyHint: "كل أسبوع يكتب لك المدرب شو تحسّن، وشو ناقص، وهدفك للأسبوع الجاي.", coachChat: "اسأل مدربك",
     coachPlaceholder: "اكتب سؤالك…", coachSend: "إرسال", coachTyping: "المدرب عم يكتب…", coachLeft: "باقي لك {n} رسالة اليوم",
@@ -133,6 +141,14 @@ const I18N = {
     password: "Password", showPassword: "Show", hidePassword: "Hide",
     arabicPassword: "Your password has Arabic letters. If you signed up on an English keyboard, switch the keyboard language.", noAccount: "No account?", haveAccount: "Have an account?",
     today: "Today", plan: "Plan", food: "Food", profile: "Profile", social: "Community", coach: "Coach",
+    streaksTitle: "Streaks", streakDays: "days of gym in a row", streakBest: "Your best: {n} days",
+    streakRule: "Your streak keeps going as long as you never take more than 2 rest days in a row.", streakTrained: "Trained today",
+    streakRisk: "Your streak ends tonight unless you train today", streakRest: "Rest day, streak still going",
+    streakNone: "Go to the gym today and log it to start a streak.", friendStreaks: "Streaks with friends",
+    friendsNone: "Follow friends who follow you back. Every day you're both on a streak, your shared streak grows.",
+    bothTrained: "You both trained today", friendTrained: "{name} trained today", friendRisk: "{name}'s streak ends tonight",
+    friendNotYet: "{name} hasn't trained today", friendBroken: "Starts when you're both on a streak", nudge: "Nudge", nudged: "Nudged",
+    nudgeSent: "Nudge sent to {name}", nudgedYou: "{names} nudged you: time for the gym!", dismiss: "OK",
     coachSub: "Your personal trainer. Knows your plan, workouts, food and weight.", coachWeekly: "Weekly check-in", coachWeeklyMake: "Write this week's check-in",
     coachWeeklyHint: "Each week the coach writes what improved, what's missing, and your goal for next week.", coachChat: "Ask your coach",
     coachPlaceholder: "Type your question…", coachSend: "Send", coachTyping: "Coach is typing…", coachLeft: "{n} messages left today",
@@ -400,6 +416,8 @@ const ICONS = {
   today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>',
   food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M3 3v8a2 2 0 0 0 2 2M17 21V3c2 0 4 2 4 6s-2 5-4 5"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 2.2c.3 3-1.4 4.7-3 6.4C8 10.3 6.5 12 6.5 14.7A5.5 5.5 0 0 0 12 20.5a5.5 5.5 0 0 0 5.5-5.6c0-2-.9-3.6-2-5-.2 1.3-.9 2.3-2 2.8.6-3.6-.2-7.4-.9-10.5z"/></svg>',
+  hourglass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/></svg>',
   coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>',
   social: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.6-.3 4.6 1.4 5.5 4.4"/></svg>',
   profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
@@ -682,12 +700,16 @@ function drawRest(finished = false) {
 
 async function viewToday() {
   const day = localISO();
-  const [w, n, water] = await Promise.all([api(`/api/workouts/today?day=${day}`), api(`/api/meals?day=${day}`), api(`/api/water?day=${day}`)]);
+  const [w, n, water, st] = await Promise.all([api(`/api/workouts/today?day=${day}`), api(`/api/meals?day=${day}`), api(`/api/water?day=${day}`),
+    api(`/api/streaks?today=${day}`).catch(() => null)]);
   state._today = w;
   const dateTxt = new Date().toLocaleDateString(isAr() ? "ar-SA-u-ca-gregory-nu-latn" : "en-US", { weekday: "long", day: "numeric", month: "long" });
   const workout = w.has_plan ? workoutCard(w)
     : `${sessionHead(t("noPlan"), "", false)}<div style="margin:14px 0 26px"><button class="btn" data-tab="plan">${t("createPlan")}</button></div>`;
+  const chip = st?.me.days ? `<button class="streak-chip ${st.me.at_risk ? "risk" : ""}" data-tab="social">${flame(st.me.days)}
+    <span>${st.me.at_risk ? t("streakRisk") : t("streakDays")}</span></button>` : "";
   return `<p class="sub greet">${meta(tf("greeting", { name: esc(state.user.name) }), dateTxt)}</p>
+    ${nudgeBanner(st)}${chip}
     ${workout}${nutritionCard(n)}${waterCard(water, day)}`;
 }
 
@@ -1571,10 +1593,58 @@ function userRow(u) {
     ${followBtn(u)}</div>`;
 }
 
+
+// ---------------------------------------------------------------- streaks
+const flame = (days, cls = "") => `<span class="flame ${days ? "" : "off"} ${cls}">${ICONS.flame}<b>${num(days)}</b></span>`;
+
+function nudgeBanner(st) {
+  if (!st?.nudges?.length) return "";
+  return `<div class="nudge-banner">${ICONS.flame}<span>${tf("nudgedYou", { names: st.nudges.map((n) => esc(n.name)).join("، ") })}</span>
+    <button class="btn small ghost" data-action="nudges-seen">${t("dismiss")}</button></div>`;
+}
+
+function myStreakLine(me) {
+  if (!me.days) return t("streakNone");
+  if (me.trained_today) return `${ICONS.check}${t("streakTrained")}`;
+  if (me.at_risk) return `${ICONS.hourglass}${t("streakRisk")}`;
+  return t("streakRest");
+}
+
+function friendStatus(f, me) {
+  const name = esc(f.name.split(" ")[0]);
+  if (!f.days) return t("friendBroken");
+  if (f.friend_trained_today && me.trained_today) return t("bothTrained");
+  if (f.friend_at_risk) return `<span class="risk">${ICONS.hourglass}${tf("friendRisk", { name })}</span>`;
+  return f.friend_trained_today ? tf("friendTrained", { name }) : tf("friendNotYet", { name });
+}
+
+function streaksCard(st) {
+  const me = st.me;
+  const friends = st.friends.map((f) => `<li class="frow">
+      ${avatar(f)}
+      <div class="frow-main"><div class="frow-name">${esc(f.name)}</div><div class="note">${friendStatus(f, me)}</div></div>
+      ${flame(f.days)}
+      ${!f.friend_trained_today ? (f.nudged_today ? `<span class="nudged">${t("nudged")}</span>`
+        : `<button class="btn small ghost" data-action="nudge" data-u="${esc(f.username)}" data-name="${esc(f.name)}">${t("nudge")}</button>`) : ""}
+    </li>`).join("");
+  return `<div class="card streak-card">
+    <div class="my-streak ${me.at_risk ? "risk" : ""}">
+      ${flame(me.days, "big")}
+      <div><div class="streak-label">${t("streakDays")}</div>
+        <div class="streak-status">${myStreakLine(me)}</div>
+        ${me.best > me.days ? `<div class="note">${tf("streakBest", { n: num(me.best) })}</div>` : ""}</div>
+    </div>
+    <p class="note">${t("streakRule")}</p>
+    <h3 class="sub-label" style="margin-top:16px">${t("friendStreaks")}</h3>
+    ${friends ? `<ul class="frows">${friends}</ul>` : `<p class="empty">${t("friendsNone")}</p>`}
+  </div>`;
+}
+
 async function viewSocial() {
-  const feed = await api("/api/feed");
+  const [feed, st] = await Promise.all([api("/api/feed"), api(`/api/streaks?today=${localISO()}`)]);
   return `<div class="page-head"><div><h1>${t("social")}</h1><p class="sub"><bdi dir="ltr">@${esc(state.user.username)}</bdi></p></div>
       <button class="btn small ghost" data-action="share-handle">${t("shareHandle")}</button></div>
+    ${nudgeBanner(st)}${streaksCard(st)}
     <div class="card">
       <input class="input" id="user-q" placeholder="${t("findFriends")}" autocomplete="off" dir="auto">
       <div id="user-results"></div>
@@ -1929,6 +1999,12 @@ document.addEventListener("click", async (ev) => {
     else if (a === "rest-add") { timer.left += 30; drawRest(); }
     else if (a === "guide") await showGuide(el.dataset.key);
     else if (a === "open-user") await openUser(el.dataset.u);
+    else if (a === "nudge") {
+      try {
+        await api(`/api/streaks/${encodeURIComponent(el.dataset.u)}/nudge`, { method: "POST", body: { today: localISO() } });
+        toast(tf("nudgeSent", { name: el.dataset.name })); render();
+      } catch (e) { toast(e.message); }
+    } else if (a === "nudges-seen") { await api("/api/streaks/nudges/seen", { method: "POST", body: { today: localISO() } }); render(); }
     else if (a === "coach-ask") coachSend(el.dataset.q);
     else if (a === "coach-apply") {
       try { await api(`/api/coach/messages/${el.dataset.id}/apply`, { method: "POST" }); toast(t("coachAppliedToast")); render(); }

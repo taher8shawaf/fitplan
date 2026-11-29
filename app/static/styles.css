@@ -25,6 +25,7 @@
   --accent: #4a7a0c;      /* turf green: training */
   --accent-text: #ffffff;
   --accent-soft: #e3edd2;
+  --flame: #e4560a;       /* streaks only */
   --danger: #c9343a;
   --tint: rgba(29, 35, 39, 0.06);
   --nav-bg: rgba(236, 238, 235, 0.92);
@@ -49,6 +50,7 @@
   --accent: #c2ec55;
   --accent-text: #1b1f22;
   --accent-soft: #2f3a22;
+  --flame: #ff8a3d;
   --danger: #e06a6e;
   --tint: rgba(232, 235, 231, 0.06);
   --nav-bg: rgba(27, 31, 34, 0.92);
@@ -634,3 +636,28 @@ details[open] summary { margin-bottom: 14px; }
 .applied svg { width: 16px; height: 16px; }
 .coach-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-top: 6px; }
 .coach-form textarea { resize: none; min-height: 48px; font: inherit; line-height: 1.6; }
+
+/* ------------------------------------------------------------------ streaks */
+.flame { display: inline-flex; align-items: center; gap: 3px; color: var(--flame); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.flame svg { width: 20px; height: 20px; }
+.flame.off { color: var(--muted); opacity: .55; }
+.flame.big svg { width: 44px; height: 44px; }
+.flame.big b { font-size: var(--t-3xl); line-height: 1; }
+.streak-card .note { margin-top: 10px; }
+.my-streak { display: flex; align-items: center; gap: 16px; }
+.streak-label { font-size: var(--t-sm); color: var(--muted); }
+.streak-status { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-top: 2px; }
+.streak-status svg, .risk svg, .nudge-banner svg { width: 16px; height: 16px; flex: none; }
+.my-streak.risk .streak-status, .risk { color: var(--flame); display: inline-flex; align-items: center; gap: 5px; }
+.frows { list-style: none; margin: 0; padding: 0; }
+.frow { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
+.frow:first-child { border-top: 0; }
+.frow-main { min-width: 0; }
+.frow-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frow .note { margin: 0; }
+.nudged { font-size: var(--t-xs); color: var(--muted); }
+.nudge-banner { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin: 0 0 14px; border-radius: var(--r-md); border: 1.5px solid var(--flame); color: var(--text); }
+.nudge-banner > svg { color: var(--flame); width: 22px; height: 22px; }
+.nudge-banner span { flex: 1; font-weight: 600; }
+.streak-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: var(--t-sm); cursor: pointer; }
+.streak-chip.risk { border-color: var(--flame); color: var(--flame); }

@@ -18,6 +18,8 @@ Everything else is neutral:
 
 A third colour marks training: **turf green**, after the sled track on a gym floor (`#4a7a0c` light, `#c2ec55` dark). It is used only for the workout side of the app: the logo, the week strip, workout numbers, today's session, finished sets, the workout progress bar and the strength chart. It is a yellow-green lime, kept clearly apart from the bluish green used for fat, and it never appears in the nutrition views. Primary buttons stay ink.
 
+Streaks get their own **flame orange** (`#e4560a` light, `#ff8a3d` dark), used only for the streak flame, the "ends tonight" warning and nudges, so a flame always means a streak.
+
 ## Type
 - **Readex Pro** for everything (Arabic and Latin), weights 300–700.
 - Scale, ratio 1.25: 12.8 / 14 / 16 / 20 / 25 / 31 / 39 / 49 px.

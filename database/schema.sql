@@ -257,6 +257,18 @@ CREATE TABLE coachweekly (
 	FOREIGN KEY(user_id) REFERENCES "user" (id)
 );
 
+CREATE TABLE nudge (
+	from_id INTEGER NOT NULL, 
+	to_id INTEGER NOT NULL, 
+	day DATE NOT NULL, 
+	seen BOOLEAN NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (from_id, to_id, day), 
+	FOREIGN KEY(from_id) REFERENCES "user" (id), 
+	FOREIGN KEY(to_id) REFERENCES "user" (id)
+);
+CREATE INDEX ix_nudge_to_id ON nudge (to_id);
+
 -- Supabase: the app connects as the table owner. Block the public API roles completely
 -- (these tables hold password hashes): RLS on with no policies, and no grants.
 
@@ -302,3 +314,5 @@ ALTER TABLE "coachmessage" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "coachmessage" FROM anon, authenticated;
 ALTER TABLE "coachweekly" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "coachweekly" FROM anon, authenticated;
+ALTER TABLE "nudge" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "nudge" FROM anon, authenticated;
