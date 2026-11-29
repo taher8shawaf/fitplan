@@ -81,6 +81,13 @@ def get_streaks(user: CurrentUser, session: SessionDep, today: date = Query(...)
             "at_risk": bool(mine and mine.at_risk(today)),
             "best": streaks.best_run_days(days[user.id]),
             "max_rest_days": streaks.MAX_REST_DAYS,
+            # the last day you can train and keep the streak (the next workout resets it)
+            "deadline": mine.last + timedelta(days=streaks.MAX_REST_DAYS + 1) if mine else None,
+            # the last 14 days, oldest first, for the little calendar
+            "recent": [
+                {"day": d, "trained": d in days[user.id]}
+                for d in (today - timedelta(days=i) for i in range(13, -1, -1))
+            ],
         },
         "friends": rows,
         "nudges": [_user_brief(u) for _, u in received],

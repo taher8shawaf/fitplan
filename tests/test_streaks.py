@@ -127,3 +127,12 @@ def test_friends_sorted_by_streak(client, auth):
     for n in (2, 4, 6):
         log_workout(client, auth, TODAY - timedelta(days=n))
     assert [f["days"] for f in get(client, auth)["friends"]] == [7, 1]
+
+
+def test_deadline_and_recent_days(client, auth):
+    for n in (0, 2):
+        log_workout(client, auth, TODAY - timedelta(days=n))
+    me = get(client, auth)["me"]
+    assert me["deadline"] == str(TODAY + timedelta(days=3))
+    assert len(me["recent"]) == 14 and me["recent"][-1] == {"day": str(TODAY), "trained": True}
+    assert [r["trained"] for r in me["recent"][-3:]] == [True, False, True]

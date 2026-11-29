@@ -517,6 +517,7 @@ details[open] summary { margin-bottom: 14px; }
 
 /* ------------------------------------------------------------------ progress dashboard */
 .page-seg { grid-template-columns: repeat(2, 1fr); margin: 14px 0 18px; }
+.page-seg.three { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
 .sub-label { font-size: var(--t-xs); color: var(--muted); margin: 14px 0 6px; }
 .stat-row .sub-label, .stat-pair .sub-label { margin-top: 0; }
 .stat-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
@@ -646,7 +647,7 @@ details[open] summary { margin-bottom: 14px; }
 .streak-card .note { margin-top: 10px; }
 .my-streak { display: flex; align-items: center; gap: 16px; }
 .streak-label { font-size: var(--t-sm); color: var(--muted); }
-.streak-status { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-top: 2px; }
+
 .streak-status svg, .risk svg, .nudge-banner svg { width: 16px; height: 16px; flex: none; }
 .my-streak.risk .streak-status, .risk { color: var(--flame); display: inline-flex; align-items: center; gap: 5px; }
 .frows { list-style: none; margin: 0; padding: 0; }
@@ -661,3 +662,35 @@ details[open] summary { margin-bottom: 14px; }
 .nudge-banner span { flex: 1; font-weight: 600; }
 .streak-chip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: var(--t-sm); cursor: pointer; }
 .streak-chip.risk { border-color: var(--flame); color: var(--flame); }
+
+/* ------------------------------------------------------------------ profile */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.card-sub { color: var(--muted); font-size: var(--t-sm); margin: -8px 0 14px; line-height: 1.6; }
+.phero { padding-bottom: 14px; }
+.phero-id { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.phero-id .sub { margin: 2px 0 0; }
+.phero-name { font-size: var(--t-xl); font-weight: 700; line-height: 1.2; }
+.ptiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ptile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 10px 6px;
+  border-radius: var(--r-md); background: var(--surface-2); border: 0; color: inherit; font: inherit; text-align: center; }
+button.ptile { cursor: pointer; }
+button.ptile:hover { outline: 1.5px solid var(--flame); }
+.ptile.risk { outline: 1.5px solid var(--flame); }
+.ptile-v { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ptile-v small { font-size: var(--t-xs); font-weight: 500; color: var(--muted); margin-inline-start: 2px; }
+.ptile-v .flame svg { width: 22px; height: 22px; }
+.ptile-l { font-size: var(--t-xs); color: var(--muted); }
+details.more { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+details.more summary { font-weight: 600; color: var(--text); }
+
+/* streak calendar: the last 14 days */
+.scal { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; }
+.scal-day { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.scal-day i { width: 100%; aspect-ratio: 1; max-width: 24px; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; color: var(--flame); }
+.scal-day.on i { background: color-mix(in srgb, var(--flame) 18%, var(--surface)); }
+.scal-day i svg { width: 70%; height: 70%; }
+.scal-day.today i { box-shadow: inset 0 0 0 1.5px var(--text); }
+.scal-day small { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scal-day.today small { color: var(--text); font-weight: 700; }
+p.streak-status { margin: 12px 0 14px; font-weight: 500; line-height: 1.6; }
+p.streak-status svg { vertical-align: -3px; margin-inline-end: 4px; }

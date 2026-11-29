@@ -8,14 +8,19 @@ const I18N = {
     password: "كلمة المرور", showPassword: "إظهار", hidePassword: "إخفاء",
     arabicPassword: "كلمة المرور فيها حروف عربية. إذا سجلت حسابك بكيبورد إنجليزي، غيّر لغة الكيبورد.", noAccount: "ما عندك حساب؟", haveAccount: "عندك حساب؟",
     today: "اليوم", plan: "الجدول", food: "الأكل", profile: "ملفي", social: "المجتمع", coach: "المدرب",
-    streaksTitle: "الستريك", streakDays: "يوم بالجيم ورا بعض", streakBest: "أفضل ستريك إلك: {n} يوم",
-    streakRule: "الستريك يكمل طالما ما أخذت أكثر من يومين راحة ورا بعض.", streakTrained: "اتمرنت اليوم",
-    streakRisk: "ستريكك بينتهي الليلة إذا ما اتمرنت اليوم", streakRest: "اليوم راحة، والستريك ماشي",
-    streakNone: "روح عالجيم اليوم وسجّل تمرينك، ويبلش الستريك.", friendStreaks: "ستريك مع أصحابك",
-    friendsNone: "تابع أصحابك ويتابعوك، وكل يوم أنتو الاثنين مكمّلين فيه يكبر الستريك بينكم.",
+    streaksTitle: "الستريك", endsTonight: "بينتهي الليلة", streakDaysLabel: "يوم ستريك", streakHow: "كيف يشتغل؟", last14: "آخر 14 يوم",
+    streakSafe: "اتمرنت اليوم، ستريكك بأمان لحد {d}.", streakRestDay: "يوم راحة. تمرّن بأي يوم لحد {d} عشان يكمل.",
+    streakLastChance: "آخر فرصة: تمرّن اليوم وإلا بينتهي ستريكك الليلة.", streakStart: "تمرّن اليوم وسجّل تمرينك، ويبلش ستريكك.",
+    streakBest: "أفضل ستريك وصلتله: {n} يوم", friendStreaks: "ستريك مع أصحابك",
+    friendsNone: "ما عندك أصحاب لسا. تابع صاحبك وخليه يتابعك، ويبلش ستريككم.",
+    help1: "سجّل تمرينك بصفحة اليوم. كل تمرين بيحافظ على الستريك.", help2: "مسموح يومين راحة ورا بعض. اليوم الثالث بدون تمرين بينهي الستريك.",
+    help3: "الرقم بيعد الأيام من أول تمرين بالستريك لليوم.", help4: "تابع صاحبك ويتابعك، وبيصير بينكم ستريك يعد الأيام اللي كنتوا فيها الاثنين مكمّلين. إذا صاحبك ما اتمرن، انكزه.",
     bothTrained: "اتمرنتوا الاثنين اليوم", friendTrained: "{name} اتمرن اليوم", friendRisk: "ستريك {name} بينتهي الليلة",
-    friendNotYet: "{name} ما اتمرن اليوم", friendBroken: "رح يبلش الستريك لما تكمّلوا الاثنين", nudge: "نكز", nudged: "نكزته",
+    friendNotYet: "{name} ما اتمرن اليوم", friendBroken: "بيبلش لما تكونوا الاثنين مكمّلين", nudge: "نكز", nudged: "نكزته",
     nudgeSent: "وصلت النكزة لـ {name}", nudgedYou: "{names} نكزك: يلا عالجيم!", dismiss: "تمام",
+    targetsTab: "احتياجي", nOfM: "{n} <small>من</small> {m}", settingsTab: "الإعدادات", thisWeekWorkouts: "تمارين هالأسبوع", weightNow: "وزنك",
+    muscleSub: "كم مجموعة اشتغلت كل عضلة هالأسبوع.", strengthSubTxt: "كم زادت قوتك آخر 8 أسابيع.", adherenceSub: "كم تمرين سويت من اللي بجدولك.",
+    nutritionSub: "أكلك آخر 7 أيام مقارنة بهدفك.", weightSub: "متوسط وزنك كل أسبوع.", showAllMuscles: "كل العضلات ({n})", byExercise: "حسب التمرين",
     coachSub: "مدربك الشخصي، يعرف جدولك وتمارينك وأكلك ووزنك.", coachWeekly: "ملخص الأسبوع", coachWeeklyMake: "اكتب لي ملخص هالأسبوع",
     coachWeeklyHint: "كل أسبوع يكتب لك المدرب شو تحسّن، وشو ناقص، وهدفك للأسبوع الجاي.", coachChat: "اسأل مدربك",
     coachPlaceholder: "اكتب سؤالك…", coachSend: "إرسال", coachTyping: "المدرب عم يكتب…", coachLeft: "باقي لك {n} رسالة اليوم",
@@ -117,10 +122,10 @@ const I18N = {
     thisWeek: "هالأسبوع", prevWeek: "الأسبوع اللي قبل", nextWeek: "الأسبوع اللي بعد",
     strengthTitle: "قوة كل عضلة", strengthSub: "آخر 8 أسابيع", strengthNone: "سجّل نفس التمرين مرتين بأسبوعين مختلفين عشان يطلع تطور عضلاته.",
     strengthNote: "كل تمرين ينقاس على أول مرة سويته، والعضلة متوسط تمارينها.", exercisesCount: "{n} تمارين", exerciseOne: "تمرين واحد",
-    progressTab: "تقدّمي", infoTab: "معلوماتي", progressTitle: "تقدّمك",
+    progressTab: "تقدّمي", progressTitle: "تقدّمك",
     adherenceTitle: "الالتزام بالتمارين", adherenceThisWeek: "هالأسبوع: {done} من {planned}", adherenceNoPlan: "سوّ جدول تمارين عشان نحسب التزامك.",
     adherenceWait: "بعد أول أسبوع كامل بتطلع لك النسبة.", last4Weeks: "آخر 4 أسابيع", workoutsWord: "تمارين",
-    weightTitle: "الوزن الأسبوعي", weightNone: "سجّل وزنك (من معلوماتي) عشان يطلع لك هنا.", latestWeight: "آخر وزن",
+    weightTitle: "الوزن الأسبوعي", weightNone: "سجّل وزنك من تبويب احتياجي عشان يطلع لك هنا.", latestWeight: "آخر وزن",
     changeOverWeeks: "التغيير خلال {n} أسابيع", perWeekShort: "بالأسبوع", weeklyAvgNote: "كل عمود متوسط وزنك بالأسبوع",
     nutritionTitle: "السعرات والبروتين", last7: "آخر 7 أيام", avgCalories: "متوسط السعرات", avgProtein: "متوسط البروتين",
     daysOnTarget: "{n} من {m} أيام على الهدف", nutritionNone: "سجّل أكلك عشان يطلع لك هنا.", targetLine: "الخط = هدفك",
@@ -141,14 +146,19 @@ const I18N = {
     password: "Password", showPassword: "Show", hidePassword: "Hide",
     arabicPassword: "Your password has Arabic letters. If you signed up on an English keyboard, switch the keyboard language.", noAccount: "No account?", haveAccount: "Have an account?",
     today: "Today", plan: "Plan", food: "Food", profile: "Profile", social: "Community", coach: "Coach",
-    streaksTitle: "Streaks", streakDays: "days of gym in a row", streakBest: "Your best: {n} days",
-    streakRule: "Your streak keeps going as long as you never take more than 2 rest days in a row.", streakTrained: "Trained today",
-    streakRisk: "Your streak ends tonight unless you train today", streakRest: "Rest day, streak still going",
-    streakNone: "Go to the gym today and log it to start a streak.", friendStreaks: "Streaks with friends",
-    friendsNone: "Follow friends who follow you back. Every day you're both on a streak, your shared streak grows.",
+    streaksTitle: "Streak", endsTonight: "ends tonight", streakDaysLabel: "day streak", streakHow: "How it works", last14: "Last 14 days",
+    streakSafe: "You trained today. Your streak is safe until {d}.", streakRestDay: "Rest day. Train any day until {d} to keep it going.",
+    streakLastChance: "Last chance: train today or your streak ends tonight.", streakStart: "Train today and log it to start your streak.",
+    streakBest: "Your best: {n} days", friendStreaks: "Streaks with friends",
+    friendsNone: "No friends yet. Follow a friend and have them follow you back to start a streak together.",
+    help1: "Log your workout on the Today page. Every workout keeps your streak alive.", help2: "You can rest up to 2 days in a row. A third day without training ends the streak.",
+    help3: "The number counts days, from the first workout of the streak to today.", help4: "Follow a friend who follows you back and you get a shared streak: the days you've both kept yours. If a friend hasn't trained, nudge them.",
     bothTrained: "You both trained today", friendTrained: "{name} trained today", friendRisk: "{name}'s streak ends tonight",
     friendNotYet: "{name} hasn't trained today", friendBroken: "Starts when you're both on a streak", nudge: "Nudge", nudged: "Nudged",
     nudgeSent: "Nudge sent to {name}", nudgedYou: "{names} nudged you: time for the gym!", dismiss: "OK",
+    targetsTab: "Targets", nOfM: "{n} <small>of</small> {m}", settingsTab: "Settings", thisWeekWorkouts: "workouts this week", weightNow: "weight",
+    muscleSub: "How many sets each muscle got this week.", strengthSubTxt: "How much stronger you got in the last 8 weeks.", adherenceSub: "Workouts done out of the ones in your plan.",
+    nutritionSub: "Your food over the last 7 days against your targets.", weightSub: "Your average weight each week.", showAllMuscles: "All muscles ({n})", byExercise: "By exercise",
     coachSub: "Your personal trainer. Knows your plan, workouts, food and weight.", coachWeekly: "Weekly check-in", coachWeeklyMake: "Write this week's check-in",
     coachWeeklyHint: "Each week the coach writes what improved, what's missing, and your goal for next week.", coachChat: "Ask your coach",
     coachPlaceholder: "Type your question…", coachSend: "Send", coachTyping: "Coach is typing…", coachLeft: "{n} messages left today",
@@ -250,10 +260,10 @@ const I18N = {
     thisWeek: "This week", prevWeek: "Previous week", nextWeek: "Next week",
     strengthTitle: "Strength by muscle", strengthSub: "Last 8 weeks", strengthNone: "Log the same exercise in two different weeks to see that muscle's trend.",
     strengthNote: "Each exercise is measured against your first session; a muscle is the average of its exercises.", exercisesCount: "{n} exercises", exerciseOne: "1 exercise",
-    progressTab: "Progress", infoTab: "My info", progressTitle: "Your progress",
+    progressTab: "Progress", progressTitle: "Your progress",
     adherenceTitle: "Workout consistency", adherenceThisWeek: "This week: {done} of {planned}", adherenceNoPlan: "Make a workout plan to track consistency.",
     adherenceWait: "Your score appears after your first full week.", last4Weeks: "Last 4 weeks", workoutsWord: "workouts",
-    weightTitle: "Weekly weight", weightNone: "Log your weight (under My info) to see it here.", latestWeight: "Latest weight",
+    weightTitle: "Weekly weight", weightNone: "Log your weight under Targets to see it here.", latestWeight: "Latest weight",
     changeOverWeeks: "Change over {n} weeks", perWeekShort: "per week", weeklyAvgNote: "Each bar is your average weight that week",
     nutritionTitle: "Calories and protein", last7: "Last 7 days", avgCalories: "Average calories", avgProtein: "Average protein",
     daysOnTarget: "{n} of {m} days on target", nutritionNone: "Log your food to see it here.", targetLine: "The line is your target",
@@ -285,7 +295,7 @@ const state = {
   tab: "today",
   authMode: "login",
   editDay: null,
-  profileTab: "progress",
+  profileTab: "progress", // progress | targets | settings
   muscleWeeksAgo: 0,
   mealPlan: (() => { try { return JSON.parse(localStorage.getItem("mealPlan")); } catch { return null; } })(),
   user: null,
@@ -707,7 +717,7 @@ async function viewToday() {
   const workout = w.has_plan ? workoutCard(w)
     : `${sessionHead(t("noPlan"), "", false)}<div style="margin:14px 0 26px"><button class="btn" data-tab="plan">${t("createPlan")}</button></div>`;
   const chip = st?.me.days ? `<button class="streak-chip ${st.me.at_risk ? "risk" : ""}" data-tab="social">${flame(st.me.days)}
-    <span>${st.me.at_risk ? t("streakRisk") : t("streakDays")}</span></button>` : "";
+    <span>${st.me.at_risk ? meta(t("streakDaysLabel"), t("endsTonight")) : t("streakDaysLabel")}</span></button>` : "";
   return `<p class="sub greet">${meta(tf("greeting", { name: esc(state.user.name) }), dateTxt)}</p>
     ${nudgeBanner(st)}${chip}
     ${workout}${nutritionCard(n)}${waterCard(water, day)}`;
@@ -788,8 +798,7 @@ const afterRender = {
   },
   profile() {
     const social = document.getElementById("social-form");
-    if (!social) return; // progress tab
-    social.onsubmit = async (ev) => {
+    if (social) social.onsubmit = async (ev) => {
       ev.preventDefault();
       const fd = new FormData(social);
       try {
@@ -798,12 +807,14 @@ const afterRender = {
       } catch (e) { toast(e.message); }
     };
     const form = document.getElementById("profile-form");
-    form.onsubmit = async (ev) => {
+    if (form) form.onsubmit = async (ev) => {
       ev.preventDefault();
       const f = Object.fromEntries(new FormData(form));
       for (const k of ["age", "height_cm", "weight_kg"]) f[k] = Number(f[k]);
       try {
+        const first = !state._profile;
         await api("/api/profile", { method: "PUT", body: f });
+        if (first) state.profileTab = "targets";
         toast(t("saved")); await render(); window.scrollTo({ top: 0, behavior: "smooth" });
       }
       catch (e) { toast(e.message); }
@@ -1603,11 +1614,13 @@ function nudgeBanner(st) {
     <button class="btn small ghost" data-action="nudges-seen">${t("dismiss")}</button></div>`;
 }
 
+const dayName = (iso) => I18N[state.lang].days[pyWeekday(iso)];
+
 function myStreakLine(me) {
-  if (!me.days) return t("streakNone");
-  if (me.trained_today) return `${ICONS.check}${t("streakTrained")}`;
-  if (me.at_risk) return `${ICONS.hourglass}${t("streakRisk")}`;
-  return t("streakRest");
+  if (!me.days) return t("streakStart");
+  if (me.trained_today) return `${ICONS.check}${tf("streakSafe", { d: dayName(me.deadline) })}`;
+  if (me.at_risk) return `${ICONS.hourglass}${t("streakLastChance")}`;
+  return tf("streakRestDay", { d: dayName(me.deadline) });
 }
 
 function friendStatus(f, me) {
@@ -1616,6 +1629,15 @@ function friendStatus(f, me) {
   if (f.friend_trained_today && me.trained_today) return t("bothTrained");
   if (f.friend_at_risk) return `<span class="risk">${ICONS.hourglass}${tf("friendRisk", { name })}</span>`;
   return f.friend_trained_today ? tf("friendTrained", { name }) : tf("friendNotYet", { name });
+}
+
+// The last 14 days: a flame on days you trained, so the "2 rest days" rule is visible.
+function streakCalendar(recent) {
+  return `<div class="scal" role="img" aria-label="${t("last14")}">${recent.map((d) => {
+    const today = d.day === localISO();
+    return `<span class="scal-day ${d.trained ? "on" : ""} ${today ? "today" : ""}">
+      <i>${d.trained ? ICONS.flame : ""}</i><small>${num(Number(d.day.slice(8)))}</small></span>`;
+  }).join("")}</div>`;
 }
 
 function streaksCard(st) {
@@ -1628,16 +1650,24 @@ function streaksCard(st) {
         : `<button class="btn small ghost" data-action="nudge" data-u="${esc(f.username)}" data-name="${esc(f.name)}">${t("nudge")}</button>`) : ""}
     </li>`).join("");
   return `<div class="card streak-card">
+    <div class="card-head"><h2>${t("streaksTitle")}</h2><button class="link" data-action="streak-help">${t("streakHow")}</button></div>
     <div class="my-streak ${me.at_risk ? "risk" : ""}">
       ${flame(me.days, "big")}
-      <div><div class="streak-label">${t("streakDays")}</div>
-        <div class="streak-status">${myStreakLine(me)}</div>
+      <div><div class="streak-label">${t("streakDaysLabel")}</div>
         ${me.best > me.days ? `<div class="note">${tf("streakBest", { n: num(me.best) })}</div>` : ""}</div>
     </div>
-    <p class="note">${t("streakRule")}</p>
-    <h3 class="sub-label" style="margin-top:16px">${t("friendStreaks")}</h3>
+    <p class="streak-status ${me.at_risk ? "risk" : ""}">${myStreakLine(me)}</p>
+    <div class="sub-label">${t("last14")}</div>
+    ${streakCalendar(me.recent)}
+    <div class="sub-label" style="margin-top:20px">${t("friendStreaks")}</div>
     ${friends ? `<ul class="frows">${friends}</ul>` : `<p class="empty">${t("friendsNone")}</p>`}
   </div>`;
+}
+
+function streakHelp() {
+  openSheet(`<h2>${t("streakHow")}</h2>
+    <ol class="steps">${[1, 2, 3, 4].map((i) => `<li>${t("help" + i)}</li>`).join("")}</ol>
+    <button class="btn block" data-action="close-sheet">${t("dismiss")}</button>`);
 }
 
 async function viewSocial() {
@@ -1820,7 +1850,7 @@ function muscleCard(m) {
     <span>${state.muscleWeeksAgo === 0 ? t("thisWeek") : tf("musclesWeekOf", { d: shortDate(map.week_start) })}</span>
     <button class="icon-btn" data-action="muscle-week" data-d="-1" aria-label="${t("nextWeek")}" ${state.muscleWeeksAgo === 0 ? "disabled" : ""}>›</button></div>`;
   if (!map.trained) {
-    return `<div class="card"><div class="card-head"><h2>${t("musclesTitle")}</h2></div>${weekNav}
+    return `<div class="card"><h2>${t("musclesTitle")}</h2><p class="card-sub">${t("muscleSub")}</p>${weekNav}
       ${bodyMap([], [], () => MUSCLE_FILL.none)}<p class="empty">${t("musclesNone")}</p></div>`;
   }
   const focus = MAIN_MUSCLES.filter((r) => ["none", "low"].includes(byRegion[r].status)).map((r) => t("mu_" + r));
@@ -1831,13 +1861,15 @@ function muscleCard(m) {
       <span class="mrow-num"><b>${num(r.sets)}</b> <span class="mrow-st">${t("st_" + r.status)}</span></span>
     </li>`).join("");
   return `<div class="card">
-    <h2>${t("musclesTitle")}</h2>${weekNav}
+    <h2>${t("musclesTitle")}</h2><p class="card-sub">${t("muscleSub")}</p>${weekNav}
     <p class="sub" style="margin:0 0 6px">${tf("musclesTrained", { n: num(map.trained), m: num(map.regions.length) })}</p>
     ${bodyMap([], [], (r) => MUSCLE_FILL[byRegion[r]?.status || "none"])}
     <div class="mlegend">${["none", "low", "close", "good", "high"].map((k) => `<span><i style="background:${MUSCLE_FILL[k]}"></i>${t("st_" + k)}</span>`).join("")}</div>
-    ${focus.length ? `<p class="focus-hint">${tf("musclesFocus", { list: focus.join("، ") })}</p>` : ""}
-    <ul class="mrows">${rows}</ul>
-    <p class="note">${t("idealSets")}</p>
+    ${focus.length ? `<p class="focus-hint">${tf("musclesFocus", { list: focus.join(isAr() ? "، " : ", ") })}</p>` : ""}
+    <details class="more"><summary>${tf("showAllMuscles", { n: num(map.regions.length) })}</summary>
+      <ul class="mrows">${rows}</ul>
+      <p class="note">${t("idealSets")}</p>
+    </details>
   </div>`;
 }
 
@@ -1852,14 +1884,21 @@ function sparkline(series) {
     <path d="${d}"/><circle cx="${x(series.length - 1)}" cy="${y(vals.at(-1))}" r="3"/></svg>`;
 }
 
-function strengthCard(groups) {
+function strengthCard(groups, lifts) {
   const body = !groups.length ? `<p class="empty">${t("strengthNone")}</p>` : `
     <ul class="glist">${groups.map((g) => `<li>
       <div><div class="lift-name">${t("m_" + g.group)}</div><div class="note">${g.exercises === 1 ? t("exerciseOne") : tf("exercisesCount", { n: num(g.exercises) })}</div></div>
       ${sparkline(g.series)}
       <span class="delta ${g.change_pct >= 0 ? "up" : "down"} big">${signed(g.change_pct, "%")}</span></li>`).join("")}</ul>
     <p class="note">${t("strengthNote")}</p>`;
-  return `<div class="card"><div class="card-head"><h2>${t("strengthTitle")}</h2><span class="sub">${t("strengthSub")}</span></div>${body}</div>`;
+  const byExercise = lifts.length ? `<details class="more"><summary>${t("byExercise")}</summary>
+    <ul class="lift-list">${lifts.map((l) => `<li>
+      <div><div class="lift-name">${esc(isAr() ? l.name_ar : l.name_en)}</div>
+        <div class="note">${meta(`${num(l.sessions)} ${t("workoutsWord")}`, shortDate(l.since))}</div></div>
+      <div class="lift-nums"><bdi dir="ltr">${num(l.first_e1rm)} → <b>${num(l.latest_e1rm)}</b></bdi> ${t("kg")}
+        <span class="delta ${l.change_pct >= 0 ? "up" : "down"}">${signed(l.change_pct, "%")}</span></div></li>`).join("")}</ul>
+    <p class="note">${t("liftsNote")}</p></details>` : "";
+  return `<div class="card"><h2>${t("strengthTitle")}</h2><p class="card-sub">${t("strengthSubTxt")}</p>${body}${byExercise}</div>`;
 }
 
 function progressView(p, muscles) {
@@ -1898,40 +1937,50 @@ function progressView(p, muscles) {
     ${bars(n.days.map((d) => d.protein), { target: n.protein_min, labels: n.days.map((d) => weekdayShort(d.day)), cls: "protein" })}
     <p class="note">${t("targetLine")}</p>`;
 
-  const lifts = !p.lifts.length ? `<p class="empty">${t("liftsNone")}</p>` : `
-    <ul class="lift-list">${p.lifts.map((l) => `<li>
-      <div><div class="lift-name">${esc(isAr() ? l.name_ar : l.name_en)}</div>
-        <div class="note">${meta(`${num(l.sessions)} ${t("workoutsWord")}`, shortDate(l.since))}</div></div>
-      <div class="lift-nums"><bdi dir="ltr">${num(l.first_e1rm)} → <b>${num(l.latest_e1rm)}</b></bdi> ${t("kg")}
-        <span class="delta ${l.change_pct >= 0 ? "up" : "down"}">${signed(l.change_pct, "%")}</span></div></li>`).join("")}</ul>
-    <p class="note">${t("liftsNote")}</p>`;
-
-  return `${muscleCard(muscles)}${strengthCard(muscles.groups)}
-    <div class="card"><h2>${t("adherenceTitle")}</h2>${adherence}</div>
-    <div class="card"><div class="card-head"><h2>${t("nutritionTitle")}</h2><span class="sub">${t("last7")}</span></div>${nutrition}</div>
-    <div class="card"><h2>${t("weightTitle")}</h2>${weight}</div>
-    <div class="card"><h2>${t("liftsTitle")}</h2>${lifts}</div>`;
+  return `${muscleCard(muscles)}${strengthCard(muscles.groups, p.lifts)}
+    <div class="card"><h2>${t("adherenceTitle")}</h2><p class="card-sub">${t("adherenceSub")}</p>${adherence}</div>
+    <div class="card"><h2>${t("nutritionTitle")}</h2><p class="card-sub">${t("nutritionSub")}</p>${nutrition}</div>
+    <div class="card"><h2>${t("weightTitle")}</h2><p class="card-sub">${t("weightSub")}</p>${weight}</div>`;
 }
 
 async function viewProfile() {
   const p = await api("/api/profile").catch((e) => (e.status === 404 ? null : Promise.reject(e)));
   state._profile = p;
-  const tab = p ? state.profileTab : "info";
-  if (tab === "progress") {
-    const [prog, muscles] = await Promise.all([
-      api(`/api/progress?today=${localISO()}`),
-      api(`/api/progress/muscles?today=${localISO()}&weeks_ago=${state.muscleWeeksAgo}`),
-    ]);
-    return renderProfilePage(p, tab, { prog, muscles });
-  }
-  const [ad, weights] = p ? await Promise.all([api(`/api/adaptive?today=${localISO()}`), api("/api/weights?days=2")]) : [null, []];
-  return renderProfilePage(p, tab, null, ad, weights);
+  const day = localISO();
+  const tab = p ? state.profileTab : "settings";
+  const [st, prog] = await Promise.all([
+    api(`/api/streaks?today=${day}`).catch(() => null),
+    p ? api(`/api/progress?today=${day}`) : null,
+  ]);
+  const data = { st, prog };
+  if (tab === "progress") data.muscles = await api(`/api/progress/muscles?today=${day}&weeks_ago=${state.muscleWeeksAgo}`);
+  if (tab === "targets") [data.ad, data.weights] = await Promise.all([api(`/api/adaptive?today=${day}`), api("/api/weights?days=2")]);
+  return renderProfilePage(p, tab, data);
 }
 
-function renderProfilePage(p, tab, prog, ad, weights) {
+// Who you are and where you stand, at a glance.
+function profileHero(p, { st, prog }) {
+  const u = state.user;
+  const tile = (value, label, cls = "", action = "") => `<${action ? `button data-tab="${action}"` : "div"} class="ptile ${cls}">
+      <div class="ptile-v">${value}</div><div class="ptile-l">${label}</div></${action ? "button" : "div"}>`;
+  const a = prog?.adherence;
+  const weight = prog?.weight.latest_kg ?? p?.weight_kg;
+  return `<div class="card phero">
+    <div class="phero-id">${avatar(u, "lg")}
+      <div><div class="phero-name">${esc(u.name)}</div><div class="sub"><bdi dir="ltr">@${esc(u.username)}</bdi></div></div>
+    </div>
+    <div class="ptiles">
+      ${tile(flame(st?.me.days || 0), t("streakDaysLabel"), st?.me.at_risk ? "risk" : "", "social")}
+      ${tile(a?.planned_per_week ? tf("nOfM", { n: num(a.this_week_done), m: `<small>${num(a.planned_per_week)}</small>` }) : "—", t("thisWeekWorkouts"))}
+      ${tile(weight ? `${num(weight)}<small>${t("kg")}</small>` : "—", t("weightNow"))}
+    </div>
+  </div>`;
+}
+
+function profileForm(p) {
   const v = p || { sex: "male", age: "", height_cm: "", weight_kg: "", activity_level: "moderate", goal: "cut" };
   const activity = `<select class="input" name="activity_level">${["sedentary", "light", "moderate", "active", "very_active"].map((o) => `<option value="${o}" ${v.activity_level === o ? "selected" : ""}>${t(o)}</option>`).join("")}</select>`;
-  const form = `<form class="card" id="profile-form">
+  return `<form class="card" id="profile-form">
       <h2>${t("yourInfo")}</h2>
       <div class="field"><label>${t("goal")}</label>${chipGroup("goal", ["cut", "maintain", "bulk"], v.goal)}</div>
       <div class="field"><label>${t("sex")}</label>${chipGroup("sex", ["male", "female"], v.sex)}</div>
@@ -1943,12 +1992,18 @@ function renderProfilePage(p, tab, prog, ad, weights) {
       <div class="field"><label>${t("activity")}</label>${activity}</div>
       <button class="btn block" type="submit">${p ? t("save") : t("saveAndCalc")}</button>
     </form>`;
-  const tabs = p ? `<div class="segmented page-seg">${["progress", "info"].map((k) =>
-    `<button class="${tab === k ? "on" : ""}" data-action="profile-tab" data-tab-id="${k}">${t(k + "Tab")}</button>`).join("")}</div>` : "";
-  const head = `<h1>${t("profile")}</h1><p class="sub">${meta(esc(state.user.name), `<span dir="ltr">${esc(state.user.email)}</span>`)}</p>${tabs}`;
-  if (tab === "progress") return head + progressView(prog.prog, prog.muscles);
-  return `${head}
-    ${p ? targetsCards(p) + adaptiveCard(ad, weights) + form : `<p class="sub">${t("setupProfile")}</p>` + form}
+}
+
+function renderProfilePage(p, tab, data) {
+  if (!p) {
+    return `<h1>${t("profile")}</h1><p class="sub">${t("setupProfile")}</p>${profileForm(null)}`;
+  }
+  const tabs = `<div class="segmented page-seg three">${["progress", "targets", "settings"].map((k) =>
+    `<button class="${tab === k ? "on" : ""}" data-action="profile-tab" data-tab-id="${k}">${t(k + "Tab")}</button>`).join("")}</div>`;
+  const head = `<h1 class="sr-only">${t("profile")}</h1>${profileHero(p, data)}${tabs}`;
+  if (tab === "progress") return head + progressView(data.prog, data.muscles);
+  if (tab === "targets") return head + targetsCards(p) + adaptiveCard(data.ad, data.weights);
+  return `${head}${profileForm(p)}
     <form class="card" id="social-form">
       <h2>${t("socialSettings")}</h2>
       <div class="field"><label>${t("usernameLabel")}</label>
@@ -1957,6 +2012,7 @@ function renderProfilePage(p, tab, prog, ad, weights) {
         <input type="checkbox" name="is_private" ${state.user.is_private ? "checked" : ""}><i class="switch-ui"></i></label>
       <button class="btn block ghost" type="submit">${t("save")}</button>
     </form>
+    <p class="sub" style="text-align:center;margin:4px 0 12px"><span dir="ltr">${esc(state.user.email)}</span></p>
     <button class="btn ghost block" data-action="logout">${t("logout")}</button>`;
 }
 
@@ -2004,7 +2060,8 @@ document.addEventListener("click", async (ev) => {
         await api(`/api/streaks/${encodeURIComponent(el.dataset.u)}/nudge`, { method: "POST", body: { today: localISO() } });
         toast(tf("nudgeSent", { name: el.dataset.name })); render();
       } catch (e) { toast(e.message); }
-    } else if (a === "nudges-seen") { await api("/api/streaks/nudges/seen", { method: "POST", body: { today: localISO() } }); render(); }
+    } else if (a === "streak-help") streakHelp();
+    else if (a === "nudges-seen") { await api("/api/streaks/nudges/seen", { method: "POST", body: { today: localISO() } }); render(); }
     else if (a === "coach-ask") coachSend(el.dataset.q);
     else if (a === "coach-apply") {
       try { await api(`/api/coach/messages/${el.dataset.id}/apply`, { method: "POST" }); toast(t("coachAppliedToast")); render(); }
