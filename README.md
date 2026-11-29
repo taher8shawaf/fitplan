@@ -23,6 +23,7 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
 - **Progressive overload suggestions.** Uses double progression: if you hit the top of the rep range on every working set, it suggests adding 2.5 kg next time.
 - **Progress chart.** Estimated 1RM over time per exercise (Epley formula).
 - **Progress dashboard.** One page for the big picture: workout consistency (done vs planned per week), weekly average body weight and its trend, the last 7 days of calories and protein against your targets, and how much your main lifts have improved.
+- **AI personal trainer.** A coach chat that knows your profile, targets, plan, recent workouts, weekly sets per muscle, strength trends, food and weight. It can propose plan changes (add, change or remove exercises), which only take effect when you tap Apply, and writes a weekly check-in (what improved, what's missing, next week's goal). Runs through Vercel AI Gateway with a daily message limit per user.
 - **Muscle tracking.** A weekly body map coloured by how many sets each of 14 muscles got (helper muscles count as half a set), measured against the 10–20 sets/week range, with a "give these some work" hint for neglected muscles and a week-by-week history. Plus a strength trend per muscle group over 8 weeks, where each exercise is scored against your own first session.
 - **Smart meal planner.** Builds a full day (breakfast, lunch, dinner, snack) sized to your calories and protein, shows protein per meal, swaps any food for an equivalent (same protein, or same calories), and respects a budget level plus foods you like or want to avoid. Log the whole plan in one tap.
 - **Meal tracking.** A built-in food database with common Arabic and Gulf foods (kabsa, foul, labneh, dates, hummus…), meal logging by day, remaining calories and macros, and private custom foods.
@@ -133,6 +134,10 @@ tests/
 | GET / PUT / DELETE | `/api/weights` | Body weight (one entry per day) |
 | GET | `/api/adaptive` | Measured daily burn (or progress toward enough data) |
 | GET | `/api/progress?today=` | Dashboard: weekly weight, lifts, adherence, last 7 days of nutrition |
+| GET | `/api/coach?today=&lang=` | Coach chat history, messages left today, this week's check-in |
+| POST | `/api/coach/chat` | Ask the coach (may return proposed plan changes) |
+| POST | `/api/coach/messages/{id}/apply` | Apply the plan changes from a coach message |
+| POST | `/api/coach/weekly` | Write (once) and return this week's check-in |
 | GET | `/api/progress/muscles?today=&weeks_ago=` | Sets per muscle for a week, strength trend per muscle group |
 | POST | `/api/meal-plan` | Generate a day of meals for your targets |
 | POST | `/api/meal-plan/alternatives` | Swaps for one food in the plan |
@@ -154,6 +159,7 @@ tests/
 - **Food values are stored per 100 g.** Any amount can then be calculated the same way.
 - **SQLite behaves like Postgres in tests.** Foreign keys are enforced in SQLite too, and the suite also runs against real Postgres; this caught delete-order bugs that plain SQLite would have hidden.
 - **Adaptive calories are guarded.** The estimate needs at least 8 weigh-ins over 14+ days and 10 fully-logged days; days under 800 kcal are treated as incomplete and ignored, and results are clamped to ±30% of the formula so one bad week can't produce extreme targets.
+- **The AI coach can only suggest.** The model proposes plan changes through a tool call; the server drops anything that isn't a real exercise or the user's own day/exercise, stores the rest, and re-checks ownership again when the user taps Apply. Tests swap the model for a fake, so the suite never calls the network. On Vercel the gateway is authenticated with the per-request OIDC token, so there is no API key to leak.
 - **The meal planner is rule-based, not a black box.** Each built-in food has a role (protein, carb, vegetable, fat, fruit), the meals it suits, a price tier and natural portion steps (one egg, half a pita). Protein is sized first, carbs fill the remaining calories, then portions are nudged until the day is within a few percent of the targets. Prices vary by country, so budget is only cheap / medium / any.
 - **Privacy first in the social features.** Search never matches emails, a private account's workouts return `404` to others (even for likes), and the feed uses keyset paging (`before_id`) so new posts don't shift pages.
 
@@ -185,6 +191,7 @@ tests/
 - **اقتراح زيادة الوزن:** إذا وصلت لأعلى عدد تكرارات في كل المجموعات، يقترح عليك تزيد 2.5 كغ في التمرين الجاي.
 - **رسم بياني للتقدم:** يوضح تطور أقصى وزن متوقع (1RM) لكل تمرين.
 - **لوحة التقدّم:** صفحة وحدة فيها نسبة التزامك بالتمارين، ووزنك الأسبوعي واتجاهه، وسعراتك وبروتينك آخر 7 أيام مقارنة بهدفك، وكم تطورت أوزانك.
+- **مدرب شخصي بالذكاء الاصطناعي:** محادثة مع مدرب يعرف بياناتك (جدولك، تمارينك، عضلاتك، أكلك، وزنك)، ويقترح تعديلات على جدولك تنطبق بس لما تضغط "طبّق"، ويكتب لك ملخص كل أسبوع.
 - **متابعة العضلات:** خريطة جسم أسبوعية تتلون حسب عدد المجموعات لكل عضلة من 14 عضلة، مقارنة بالمثالي (10 إلى 20 مجموعة بالأسبوع)، وتنبيه للعضلات اللي ناقصها شغل، وتقدر ترجع للأسابيع اللي قبل. ومعها تطور قوة كل عضلة خلال 8 أسابيع.
 - **مخطط الوجبات الذكي:** يبني لك يوم أكل كامل على قد سعراتك وبروتينك، ويوريك البروتين بكل وجبة، وتقدر تبدّل أي أكلة ببديل يعطي نفس البروتين أو السعرات، وياخذ بعين الاعتبار ميزانيتك والأكل اللي تحبه أو ما تبيه.
 - **تنظيم الأكل:** قاعدة أطعمة فيها أكلات عربية وخليجية (كبسة، فول، لبنة، تمر، حمص…)، وتسجيل الوجبات لكل يوم، ويوريك كم باقي لك. وتقدر تضيف أكلاتك الخاصة.

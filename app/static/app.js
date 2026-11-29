@@ -7,7 +7,16 @@ const I18N = {
     login: "تسجيل الدخول", register: "إنشاء حساب", name: "الاسم", email: "البريد الإلكتروني",
     password: "كلمة المرور", showPassword: "إظهار", hidePassword: "إخفاء",
     arabicPassword: "كلمة المرور فيها حروف عربية. إذا سجلت حسابك بكيبورد إنجليزي، غيّر لغة الكيبورد.", noAccount: "ما عندك حساب؟", haveAccount: "عندك حساب؟",
-    today: "اليوم", plan: "الجدول", food: "الأكل", profile: "ملفي", social: "المجتمع",
+    today: "اليوم", plan: "الجدول", food: "الأكل", profile: "ملفي", social: "المجتمع", coach: "المدرب",
+    coachSub: "مدربك الشخصي، يعرف جدولك وتمارينك وأكلك ووزنك.", coachWeekly: "ملخص الأسبوع", coachWeeklyMake: "اكتب لي ملخص هالأسبوع",
+    coachWeeklyHint: "كل أسبوع يكتب لك المدرب شو تحسّن، وشو ناقص، وهدفك للأسبوع الجاي.", coachChat: "اسأل مدربك",
+    coachPlaceholder: "اكتب سؤالك…", coachSend: "إرسال", coachTyping: "المدرب عم يكتب…", coachLeft: "باقي لك {n} رسالة اليوم",
+    coachLimit: "خلصت رسايل اليوم. ارجع بكرة.", coachUnavailable: "المدرب مو متاح حالياً، جرّب بعد شوي.",
+    coachDisclaimer: "المدرب ذكاء اصطناعي وممكن يغلط، ومو بديل عن الطبيب. إذا عندك ألم أو إصابة راجع مختص.",
+    coachApply: "طبّق التغييرات", coachApplied: "انطبّقت على جدولك", coachAppliedToast: "تعدّل جدولك",
+    coachChanges: "تغييرات مقترحة على جدولك", actAdd: "إضافة", actUpdate: "تعديل", actRemove: "حذف", coachClear: "مسح المحادثة",
+    coachStart1: "كيف أسبوعي لحد الحين؟", coachStart2: "زبّط جدولي للعضلات الناقصة", coachStart3: "شو آكل اليوم عشان أوصل للبروتين؟",
+    coachStart4: "وزني ما عم ينزل، ليش؟", coachEmpty: "جرّب تسأل:", onDay: "يوم {d}",
     hello: "هلا", todaysWorkout: "تمرين اليوم", restDay: "يوم راحة", restText: "العضلات تكبر وقت الراحة. اشرب ماي ونام زين.",
     noPlan: "ما عندك جدول تمارين للحين", createPlan: "سوّ جدولك", done: "تم اليوم ✓",
     kg: "كغ", reps: "تكرار", set: "#", last: "آخر مرة", tryWeight: "جرّب", saveWorkout: "حفظ التمرين",
@@ -123,7 +132,16 @@ const I18N = {
     login: "Log in", register: "Sign up", name: "Name", email: "Email",
     password: "Password", showPassword: "Show", hidePassword: "Hide",
     arabicPassword: "Your password has Arabic letters. If you signed up on an English keyboard, switch the keyboard language.", noAccount: "No account?", haveAccount: "Have an account?",
-    today: "Today", plan: "Plan", food: "Food", profile: "Profile", social: "Community",
+    today: "Today", plan: "Plan", food: "Food", profile: "Profile", social: "Community", coach: "Coach",
+    coachSub: "Your personal trainer. Knows your plan, workouts, food and weight.", coachWeekly: "Weekly check-in", coachWeeklyMake: "Write this week's check-in",
+    coachWeeklyHint: "Each week the coach writes what improved, what's missing, and your goal for next week.", coachChat: "Ask your coach",
+    coachPlaceholder: "Type your question…", coachSend: "Send", coachTyping: "Coach is typing…", coachLeft: "{n} messages left today",
+    coachLimit: "You've used today's messages. Come back tomorrow.", coachUnavailable: "The coach isn't available right now. Try again soon.",
+    coachDisclaimer: "The coach is AI and can make mistakes. It's not a doctor: for pain or injury, see a professional.",
+    coachApply: "Apply changes", coachApplied: "Applied to your plan", coachAppliedToast: "Plan updated",
+    coachChanges: "Suggested changes to your plan", actAdd: "Add", actUpdate: "Change", actRemove: "Remove", coachClear: "Clear chat",
+    coachStart1: "How's my week going?", coachStart2: "Adjust my plan for the muscles I'm missing", coachStart3: "What should I eat today to hit my protein?",
+    coachStart4: "My weight isn't dropping. Why?", coachEmpty: "Try asking:", onDay: "on {d}",
     hello: "Hi", todaysWorkout: "Today's workout", restDay: "Rest day", restText: "Muscles grow while you rest. Hydrate and sleep well.",
     noPlan: "You don't have a workout plan yet", createPlan: "Create your plan", done: "Done today ✓",
     kg: "kg", reps: "reps", set: "#", last: "Last time", tryWeight: "Try", saveWorkout: "Save workout",
@@ -382,6 +400,7 @@ const ICONS = {
   today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>',
   food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M3 3v8a2 2 0 0 0 2 2M17 21V3c2 0 4 2 4 6s-2 5-4 5"/></svg>',
+  coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>',
   social: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.6-.3 4.6 1.4 5.5 4.4"/></svg>',
   profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
 };
@@ -401,7 +420,7 @@ function header() {
 
 function nav() {
   return `<nav class="nav"><div class="nav-inner">
-    ${["today", "plan", "food", "social", "profile"].map((k) => `
+    ${["today", "plan", "food", "coach", "social", "profile"].map((k) => `
       <button class="${state.tab === k ? "active" : ""}" data-tab="${k}">${ICONS[k]}<span>${t(k)}</span></button>`).join("")}
   </div></nav>`;
 }
@@ -413,7 +432,7 @@ async function render() {
   if (!state.token) return renderAuth();
   try {
     if (!state.user) state.user = await api("/api/auth/me");
-    const views = { today: viewToday, plan: viewPlan, food: viewFood, social: viewSocial, profile: viewProfile };
+    const views = { today: viewToday, plan: viewPlan, food: viewFood, coach: viewCoach, social: viewSocial, profile: viewProfile };
     const body = await views[state.tab]();
     $app.innerHTML = `<div class="shell">${header()}${body}</div>${nav()}`;
     afterRender[state.tab]?.();
@@ -673,6 +692,14 @@ async function viewToday() {
 }
 
 const afterRender = {
+  coach() {
+    const form = document.getElementById("coach-form");
+    const box = form.querySelector("textarea");
+    form.onsubmit = (ev) => { ev.preventDefault(); coachSend(box.value); };
+    // Enter sends, Shift+Enter adds a new line (like most chat apps)
+    box.onkeydown = (ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); coachSend(box.value); } };
+    scrollChat();
+  },
   today() {
     const form = document.getElementById("log-form");
     if (!form) return;
@@ -1222,6 +1249,78 @@ async function viewFood() {
       </form></details></div>`;
 }
 
+
+
+// ---------------------------------------------------------------- AI coach
+const richText = (txt) => esc(txt).replace(/\n/g, "<br>");
+
+function actionLine(a) {
+  const name = esc(isAr() ? a.name_ar : a.name_en);
+  const day = tf("onDay", { d: I18N[state.lang].days[a.weekday] });
+  if (a.type === "add_exercise") return `<span class="act add">${t("actAdd")}</span>${name} <bdi dir="ltr">${num(a.sets)} × ${esc(a.reps)}</bdi> <span class="muted">${day}</span>`;
+  if (a.type === "remove_exercise") return `<span class="act remove">${t("actRemove")}</span>${name} <span class="muted">${day}</span>`;
+  return `<span class="act">${t("actUpdate")}</span>${name}: <bdi dir="ltr">${num(a.old_sets)} × ${esc(a.old_reps)} → ${num(a.sets)} × ${esc(a.reps)}</bdi> <span class="muted">${day}</span>`;
+}
+
+function bubble(m) {
+  const changes = m.actions?.length ? `<div class="changes"><div class="sub-label">${t("coachChanges")}</div>
+    <ul>${m.actions.map((a) => `<li>${actionLine(a)}</li>`).join("")}</ul>
+    ${m.applied ? `<p class="applied">${ICONS.check}${t("coachApplied")}</p>`
+      : `<button class="btn small" data-action="coach-apply" data-id="${m.id}">${t("coachApply")}</button>`}</div>` : "";
+  return `<div class="bubble ${m.role}">${m.content ? `<div>${richText(m.content)}</div>` : ""}${changes}</div>`;
+}
+
+function weeklyText(text) {
+  // Lines that are just a label ("What improved", "شو تحسّن") become small headings.
+  return text.split("\n").filter((l) => l.trim()).map((l) => {
+    const line = l.trim().replace(/^[*#\-\s]+|[*:]+$/g, "");
+    return line.length < 28 && !/[.!؟?]$/.test(line) ? `<h3>${esc(line)}</h3>` : `<p>${esc(l.trim())}</p>`;
+  }).join("");
+}
+
+async function viewCoach() {
+  const c = await api(`/api/coach?today=${localISO()}&lang=${state.lang}`);
+  state.coach = c;
+  const busy = state.coachBusy;
+  const weekly = c.weekly ? `<div class="weekly-text">${weeklyText(c.weekly.text)}</div>`
+    : `<p class="sub">${t("coachWeeklyHint")}</p><button class="btn small" data-action="coach-weekly" ${busy ? "disabled" : ""}>${t("coachWeeklyMake")}</button>`;
+  const starters = [1, 2, 3, 4].map((i) => `<button class="chip" data-action="coach-ask" data-q="${esc(t("coachStart" + i))}">${t("coachStart" + i)}</button>`).join("");
+  const pending = state.coachPending ? `<div class="bubble user"><div>${richText(state.coachPending)}</div></div><div class="bubble assistant typing">${t("coachTyping")}</div>` : "";
+  const out = c.remaining_today === 0;
+  return `<h1>${t("coach")}</h1><p class="sub">${t("coachSub")}</p>
+    <div class="card coach-weekly"><h2>${t("coachWeekly")}</h2>${weekly}</div>
+    <div class="card">
+      <div class="card-head"><h2>${t("coachChat")}</h2>${c.messages.length ? `<button class="link" data-action="coach-clear">${t("coachClear")}</button>` : ""}</div>
+      <div class="chat" id="chat">
+        ${!c.messages.length && !pending ? `<p class="sub" style="margin:0 0 8px">${t("coachEmpty")}</p><div class="chips starters">${starters}</div>` : ""}
+        ${c.messages.map(bubble).join("")}${pending}
+      </div>
+      <form id="coach-form" class="coach-form">
+        <textarea class="input" name="message" rows="2" maxlength="1000" placeholder="${t("coachPlaceholder")}" ${out || busy ? "disabled" : ""} required></textarea>
+        <button class="btn" type="submit" ${out || busy ? "disabled" : ""}>${t("coachSend")}</button>
+      </form>
+      <p class="note">${out ? t("coachLimit") : tf("coachLeft", { n: num(c.remaining_today) })}</p>
+      <p class="note">${t("coachDisclaimer")}</p>
+    </div>`;
+}
+
+async function coachSend(text) {
+  if (state.coachBusy || !text.trim()) return;
+  state.coachBusy = true; state.coachPending = text.trim();
+  await render(); scrollChat();
+  try {
+    await api("/api/coach/chat", { method: "POST", body: { message: text.trim(), today: localISO(), lang: state.lang } });
+  } catch (e) {
+    toast(e.status === 503 ? t("coachUnavailable") : e.status === 429 ? t("coachLimit") : e.message);
+  }
+  state.coachBusy = false; state.coachPending = null;
+  await render(); scrollChat();
+}
+
+function scrollChat() {
+  const chat = document.getElementById("chat");
+  if (chat) chat.scrollTop = chat.scrollHeight;
+}
 
 // ---------------------------------------------------------------- meal planner
 function saveMealPlan() {
@@ -1830,6 +1929,17 @@ document.addEventListener("click", async (ev) => {
     else if (a === "rest-add") { timer.left += 30; drawRest(); }
     else if (a === "guide") await showGuide(el.dataset.key);
     else if (a === "open-user") await openUser(el.dataset.u);
+    else if (a === "coach-ask") coachSend(el.dataset.q);
+    else if (a === "coach-apply") {
+      try { await api(`/api/coach/messages/${el.dataset.id}/apply`, { method: "POST" }); toast(t("coachAppliedToast")); render(); }
+      catch (e) { toast(e.message); }
+    } else if (a === "coach-clear") { await api(`/api/coach/messages?today=${localISO()}`, { method: "DELETE" }); render(); }
+    else if (a === "coach-weekly") {
+      state.coachBusy = true; el.textContent = t("coachTyping"); el.disabled = true;
+      try { await api("/api/coach/weekly", { method: "POST", body: { today: localISO(), lang: state.lang } }); }
+      catch (e) { toast(e.status === 503 ? t("coachUnavailable") : e.message); }
+      state.coachBusy = false; render();
+    }
     else if (a === "mp-make") await makeMealPlan();
     else if (a === "mp-clear") { state.mealPlan = null; saveMealPlan(); render(); }
     else if (a === "mp-prefs") await openMealPrefs();

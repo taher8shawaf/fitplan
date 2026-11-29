@@ -200,3 +200,26 @@ class MealPlanPrefs(SQLModel, table=True):
     budget: int = 2
     liked: str = ""  # comma-separated food ids
     disliked: str = ""
+
+
+class CoachMessage(SQLModel, table=True):
+    """One message in the AI coach chat. Assistant messages may carry proposed plan changes."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True)
+    role: str  # "user" or "assistant"
+    content: str
+    actions: str = ""  # JSON list of proposed plan changes (assistant only)
+    applied: bool = False
+    day: date  # the user's local date, for the daily message limit
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class CoachWeekly(SQLModel, table=True):
+    """The coach's weekly check-in, written once per week and language."""
+
+    user_id: int = Field(foreign_key="user.id", primary_key=True)
+    week_start: date = Field(primary_key=True)
+    lang: str = Field(primary_key=True)
+    text: str
+    created_at: datetime = Field(default_factory=utcnow)

@@ -233,6 +233,30 @@ CREATE TABLE mealplanprefs (
 	FOREIGN KEY(user_id) REFERENCES "user" (id)
 );
 
+CREATE TABLE coachmessage (
+	id SERIAL NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	role VARCHAR NOT NULL, 
+	content VARCHAR NOT NULL, 
+	actions VARCHAR NOT NULL, 
+	applied BOOLEAN NOT NULL, 
+	day DATE NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES "user" (id)
+);
+CREATE INDEX ix_coachmessage_user_id ON coachmessage (user_id);
+
+CREATE TABLE coachweekly (
+	user_id INTEGER NOT NULL, 
+	week_start DATE NOT NULL, 
+	lang VARCHAR NOT NULL, 
+	text VARCHAR NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (user_id, week_start, lang), 
+	FOREIGN KEY(user_id) REFERENCES "user" (id)
+);
+
 -- Supabase: the app connects as the table owner. Block the public API roles completely
 -- (these tables hold password hashes): RLS on with no policies, and no grants.
 
@@ -274,3 +298,7 @@ ALTER TABLE "workoutlike" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "workoutlike" FROM anon, authenticated;
 ALTER TABLE "mealplanprefs" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "mealplanprefs" FROM anon, authenticated;
+ALTER TABLE "coachmessage" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "coachmessage" FROM anon, authenticated;
+ALTER TABLE "coachweekly" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "coachweekly" FROM anon, authenticated;
