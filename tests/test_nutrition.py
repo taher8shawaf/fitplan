@@ -74,10 +74,12 @@ def test_arabic_food_search(client, auth):
 
 
 def test_custom_food_is_private(client, auth, other_auth):
-    food = {"name_ar": "مندي", "name_en": "Mandi", "calories": 180, "protein": 10, "carbs": 20, "fat": 6}
+    food = {"name_ar": "مندي أم سارة", "name_en": "Sara's mum mandi"}
+    food |= {"calories": 180, "protein": 10, "carbs": 20, "fat": 6}
     created = client.post("/api/foods", json=food, headers=auth).json()
     assert created["is_custom"] is True
-    assert client.get("/api/foods", params={"q": "Mandi"}, headers=other_auth).json() == []
+    seen = [f["id"] for f in client.get("/api/foods", params={"q": "mandi"}, headers=other_auth).json()]
+    assert seen and created["id"] not in seen  # finds the built-in mandi, not Sara's
     meal = {"day": "2026-01-10", "meal_type": "dinner", "food_id": created["id"], "grams": 100}
     assert client.post("/api/meals", json=meal, headers=other_auth).status_code == 404
 

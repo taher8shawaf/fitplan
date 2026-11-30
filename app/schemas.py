@@ -252,6 +252,7 @@ class FoodOut(FoodIn):
     id: int
     is_custom: bool
     kind: str = "food"
+    category: str = ""
 
 
 class BatchItemIn(BaseModel):

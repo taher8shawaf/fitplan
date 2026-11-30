@@ -14,6 +14,8 @@ from app.schemas import (
     MealEntryOut,
     MealIn,
 )
+from app.seed import CATEGORIES
+from app.services import food_search
 from app.services.nutrition import calculate_targets, macros_for
 
 router = APIRouter(tags=["nutrition"])
@@ -32,15 +34,20 @@ def visible_food(session, user, food_id: int) -> Food:
 
 # ---------- foods ----------
 @router.get("/api/foods", response_model=list[FoodOut])
-def search_foods(user: CurrentUser, session: SessionDep, q: str = Query("", max_length=50)):
+def search_foods(
+    user: CurrentUser,
+    session: SessionDep,
+    q: str = Query("", max_length=50),
+    category: str = Query("", pattern=f"^({'|'.join(CATEGORIES)}|mine)?$"),
+):
     stmt = select(Food).where(
         or_(Food.owner_id == None, Food.owner_id == user.id),  # noqa: E711
         Food.kind != "quick",
     )
-    if q.strip():
-        pattern = f"%{q.strip()}%"
-        stmt = stmt.where(or_(col(Food.name_ar).ilike(pattern), col(Food.name_en).ilike(pattern)))
-    return [food_out(f) for f in session.exec(stmt.order_by(col(Food.id)).limit(50))]
+    if category == "mine":
+        stmt = stmt.where(Food.owner_id == user.id)
+        category = ""
+    return [food_out(f) for f in food_search.search(list(session.exec(stmt)), q, category)]
 
 
 @router.get("/api/foods/recent", response_model=list[FoodOut])

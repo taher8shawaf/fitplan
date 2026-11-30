@@ -16,12 +16,12 @@ def day_totals(client, auth, day=DAY):
 
 # ---------- quick add ----------
 def test_quick_add_logs_exact_numbers_and_stays_out_of_search(client, auth):
-    body = {"day": DAY, "meal_type": "dinner", "name": "Burger", "calories": 750, "protein": 35, "fat": 40}
+    body = {"day": DAY, "meal_type": "dinner", "name": "Late night burger", "calories": 750, "protein": 35, "fat": 40}
     res = client.post("/api/meals/quick", json=body, headers=auth)
     assert res.status_code == 201
     assert res.json()["macros"] == {"calories": 750.0, "protein": 35.0, "carbs": 0.0, "fat": 40.0}
     assert day_totals(client, auth)["totals"]["calories"] == 750
-    assert client.get("/api/foods", params={"q": "Burger"}, headers=auth).json() == []
+    assert client.get("/api/foods", params={"q": "Late night"}, headers=auth).json() == []
     assert client.get("/api/foods/recent", headers=auth).json() == []
 
 

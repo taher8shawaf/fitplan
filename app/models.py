@@ -132,6 +132,7 @@ class Food(SQLModel, table=True):
     serving_en: str = "100 g"
     owner_id: int | None = Field(default=None, foreign_key="user.id", index=True)  # None = built-in
     kind: str = "food"  # "food", "recipe" (built from ingredients) or "quick" (quick-add, hidden from search)
+    category: str = ""  # built-in foods only: see app.seed.CATEGORIES
 
 
 class MealEntry(SQLModel, table=True):

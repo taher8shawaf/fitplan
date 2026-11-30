@@ -69,6 +69,10 @@ const I18N = {
     customExercise: "تمرين مو موجود؟ أضفه بنفسك", muscle: "العضلة", createExercise: "حفظ التمرين",
     myExercises: "تماريني",
     theme: "تبديل المظهر", rest: "راحة", restDone: "يلا المجموعة الجاية", setsWord: "مجموعة",
+    cat_all: "الكل", cat_protein: "لحوم وبيض", cat_dairy: "ألبان وأجبان", cat_grains: "خبز ونشويات", cat_legumes: "بقوليات",
+    cat_veg: "خضار", cat_fruit: "فواكه", cat_nuts: "مكسرات وبذور", cat_fats: "زيوت وإضافات", cat_dishes: "أطباق",
+    cat_fastfood: "وجبات سريعة", cat_snacks: "سناكات وحلويات", cat_drinks: "مشروبات", cat_supplements: "مكملات", cat_mine: "أكلاتي",
+    approxNote: "قيم الأطباق تقريبية لأنها تختلف من مطبخ لمطبخ.", noFoodMatch: "ما لقينا شي. جرّب كلمة ثانية أو أضفه كأكل خاص.", proteinShort: "بروتين",
     tapCheck: "اضغط ✓ بعد ما تخلص كل مجموعة", recentFoods: "أكلت قبل", serving: "حصة", total: "المجموع",
     markOne: "علّم مجموعة وحدة على الأقل ✓", warmupNote: "اقتراح",
     eatFor_cut: "عشان تنشّف، كُل", eatFor_maintain: "عشان تثبت على وزنك، كُل", eatFor_bulk: "عشان تضخّم، كُل",
@@ -216,6 +220,10 @@ const I18N = {
     customExercise: "Missing an exercise? Add your own", muscle: "Muscle", createExercise: "Save exercise",
     myExercises: "My exercises",
     theme: "Toggle theme", rest: "Rest", restDone: "Next set", setsWord: "sets",
+    cat_all: "All", cat_protein: "Meat & eggs", cat_dairy: "Dairy", cat_grains: "Bread & grains", cat_legumes: "Legumes",
+    cat_veg: "Vegetables", cat_fruit: "Fruit", cat_nuts: "Nuts & seeds", cat_fats: "Oils & extras", cat_dishes: "Dishes",
+    cat_fastfood: "Fast food", cat_snacks: "Snacks & sweets", cat_drinks: "Drinks", cat_supplements: "Supplements", cat_mine: "My foods",
+    approxNote: "Dish values are approximate: they vary from kitchen to kitchen.", noFoodMatch: "Nothing found. Try another word or add it as a custom food.", proteinShort: "protein",
     tapCheck: "Tap ✓ after you finish each set", recentFoods: "Recent", serving: "serving", total: "Total",
     markOne: "Check off at least one set ✓", warmupNote: "Suggested",
     eatFor_cut: "To lose fat, eat", eatFor_maintain: "To keep your weight, eat", eatFor_bulk: "To build muscle, eat",
@@ -1147,11 +1155,17 @@ function bindSelectedFood() {
 async function refreshResults() {
   const box = document.getElementById("food-results");
   if (!box) return;
-  const foods = await api(`/api/foods?q=${encodeURIComponent(state.foodQuery)}`);
+  const cat = state.foodCat || "";
+  const foods = await api(`/api/foods?q=${encodeURIComponent(state.foodQuery)}&category=${cat}`);
+  if ((state.foodCat || "") !== cat) return; // a newer category was picked while this loaded
   state._foods = foods;
-  box.innerHTML = foods.map((f) => `<div class="result ${state.selectedFood?.id === f.id ? "sel" : ""}" data-action="pick-food" data-id="${f.id}">
-      <span>${esc(nm(f))}</span><span class="m">${num(Math.round(f.calories * f.serving_g / 100))} ${t("kcal")} / ${esc(nm(f, "serving"))}</span></div>`).join("")
-    || `<div class="empty">—</div>`;
+  const note = document.getElementById("food-cat-note");
+  if (note) note.hidden = !APPROX_CATS.includes(cat);
+  box.innerHTML = foods.map((f) => {
+    const k = f.serving_g / 100;
+    return `<div class="result ${state.selectedFood?.id === f.id ? "sel" : ""}" data-action="pick-food" data-id="${f.id}">
+      <span>${esc(nm(f))}</span><span class="m">${num(Math.round(f.calories * k))} ${t("kcal")}${isAr() ? "،" : ","} <span class="p">${num(Math.round(f.protein * k))}${t("g")} ${t("proteinShort")}</span> / ${esc(nm(f, "serving"))}</span></div>`;
+  }).join("") || `<div class="empty">${state.foodQuery ? t("noFoodMatch") : "—"}</div>`;
 }
 
 function selectedFoodForm() {
@@ -1246,9 +1260,15 @@ function quickTab() {
     <button class="btn block" type="submit">+ ${t("add")}</button></form>`;
 }
 
+const FOOD_CATS = ["", "protein", "dairy", "grains", "legumes", "veg", "fruit", "nuts", "fats",
+  "dishes", "fastfood", "snacks", "drinks", "supplements", "mine"];
+const APPROX_CATS = ["dishes", "fastfood"];
+
 function searchTab(recent) {
   return `${recent.length ? `<label>${t("recentFoods")}</label><div class="recent">${recent.map((f) => `<button data-action="pick-recent" data-id="${f.id}">${esc(nm(f))}</button>`).join("")}</div>` : ""}
       <input class="input" id="food-q" placeholder="${t("searchFood")}" value="${esc(state.foodQuery)}" autocomplete="off">
+      <div class="cat-chips" role="tablist">${FOOD_CATS.map((c) => `<button type="button" role="tab" aria-selected="${(state.foodCat || "") === c}" class="${(state.foodCat || "") === c ? "on" : ""}" data-action="food-cat" data-cat="${c}">${t("cat_" + (c || "all"))}</button>`).join("")}</div>
+      <p class="sub cat-note" id="food-cat-note" ${APPROX_CATS.includes(state.foodCat || "") ? "" : "hidden"}>${t("approxNote")}</p>
       <div class="results" id="food-results"></div>
       <div id="selected-food">${selectedFoodForm()}</div>`;
 }
@@ -2230,6 +2250,14 @@ document.addEventListener("click", async (ev) => {
     else if (a === "muscle-week") { state.muscleWeeksAgo = Math.max(0, state.muscleWeeksAgo + Number(el.dataset.d)); render(); }
     else if (a === "profile-tab") { state.profileTab = el.dataset.tabId; render(); }
     else if (a === "food-tab") { state.foodTab = el.dataset.tabId; state.selectedFood = null; render(); }
+    else if (a === "food-cat") {
+      state.foodCat = el.dataset.cat; state.selectedFood = null;
+      document.querySelectorAll("[data-action=food-cat]").forEach((b) => {
+        const on = b === el; b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
+      });
+      document.getElementById("selected-food").innerHTML = "";
+      refreshResults();
+    }
     else if (a === "water") {
       const card = document.getElementById("water-card");
       const w = await api("/api/water", { method: "POST", body: { day: card.dataset.day, ml: Number(el.dataset.ml) } });

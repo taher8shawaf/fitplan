@@ -29,7 +29,7 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
 - **AI personal trainer.** A coach chat that knows your profile, targets, plan, recent workouts, weekly sets per muscle, strength trends, food and weight. It can propose plan changes (add, change or remove exercises), which only take effect when you tap Apply, and writes a weekly check-in (what improved, what's missing, next week's goal). Runs through Vercel AI Gateway with a daily message limit per user.
 - **Muscle tracking.** A weekly body map coloured by how many sets each of 14 muscles got (helper muscles count as half a set), measured against the 10–20 sets/week range, with a "give these some work" hint for neglected muscles and a week-by-week history. Plus a strength trend per muscle group over 8 weeks, where each exercise is scored against your own first session.
 - **Smart meal planner.** Builds a full day (breakfast, lunch, dinner, snack) sized to your calories and protein, shows protein per meal, swaps any food for an equivalent (same protein, or same calories), and respects a budget level plus foods you like or want to avoid. Log the whole plan in one tap.
-- **Meal tracking.** A built-in food database with common Arabic and Gulf foods (kabsa, foul, labneh, dates, hummus…), meal logging by day, remaining calories and macros, and private custom foods.
+- **Meal tracking.** A built-in database of 220+ foods in 13 categories (meat and eggs, dairy, grains, legumes, vegetables, fruit, nuts, oils, dishes, fast food, sweets, drinks, supplements), with Gulf, Levantine, Egyptian, Moroccan and Turkish dishes (mandi, mansaf, maqluba, koshari, harira, tagine, lahmacun, kunafa…). Search forgives Arabic spelling differences (ة/ه, أ/ا, ى/ي, tashkeel). Meal logging by day, remaining calories and macros, and private custom foods.
 - **Exercise guides.** Every exercise has step-by-step instructions, a safety tip, a front/back muscle map of the muscles it works, and a link to video demos.
 - **Community.** Every user gets an @username. Find friends by name or username (emails are never exposed), follow them, see their workouts in a feed with sets, total volume and best sets, and give them a 💪. A private mode hides your workouts from everyone.
 - **Gym-friendly controls.** +/− steppers for weight and reps, tick off each set as you go, and a rest timer starts automatically.
@@ -123,7 +123,7 @@ tests/
 | PATCH / DELETE | `/api/workouts/plan/exercises/{id}` | Edit or remove an exercise |
 | POST / GET | `/api/workouts/logs` | Log a workout, list history |
 | GET | `/api/workouts/progress/{exercise}` | Estimated 1RM over time |
-| GET / POST | `/api/foods` | Search foods, add a custom food |
+| GET / POST | `/api/foods` | Search foods (`q`, optional `category`), add a custom food |
 | POST | `/api/meals` | Log food |
 | GET | `/api/meals?day=` | A day's meals, totals and remaining macros |
 | DELETE | `/api/meals/{id}` | Remove a logged food |

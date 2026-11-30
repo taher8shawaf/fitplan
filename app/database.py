@@ -51,7 +51,7 @@ def init_db() -> None:
 NEW_COLUMNS = {
     "planday": {"title": "VARCHAR"},
     "user": {"username": "VARCHAR", "is_private": "BOOLEAN NOT NULL DEFAULT FALSE"},
-    "food": {"kind": "VARCHAR NOT NULL DEFAULT 'food'"},
+    "food": {"kind": "VARCHAR NOT NULL DEFAULT 'food'", "category": "VARCHAR NOT NULL DEFAULT ''"},
     "profile": {"tdee_override": "INTEGER"},
 }
 

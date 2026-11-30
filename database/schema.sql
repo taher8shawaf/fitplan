@@ -54,6 +54,7 @@ CREATE TABLE food (
 	serving_en VARCHAR NOT NULL, 
 	owner_id INTEGER, 
 	kind VARCHAR NOT NULL, 
+	category VARCHAR NOT NULL, 
 	PRIMARY KEY (id), 
 	FOREIGN KEY(owner_id) REFERENCES "user" (id)
 );
