@@ -4,7 +4,8 @@ version = "1.0.0"
 description = "Gym workout scheduling and meal tracking API (Arabic / English)"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.115",
+    # 0.165.1 crashes on Vercel (its telemetry calls opentelemetry with the wrong arguments)
+    "fastapi>=0.115,<0.165.1",
     "sqlmodel>=0.0.22",
     "bcrypt>=4.2",
     "pyjwt>=2.9",
