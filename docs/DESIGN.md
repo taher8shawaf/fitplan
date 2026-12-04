@@ -21,15 +21,16 @@ A third colour marks training: **turf green**, after the sled track on a gym flo
 Streaks get their own **flame orange** (`#e4560a` light, `#ff8a3d` dark), used only for the streak flame, the "ends tonight" warning and nudges, so a flame always means a streak.
 
 ## Type
-- **Readex Pro** for everything (Arabic and Latin), weights 300–700.
+- **Changa** (500–800) for page titles, card titles and big numbers. Its squared letters read like a scoreboard or a team jersey, in Arabic and Latin alike.
+- **Readex Pro** (300–700) for everything else: body text, labels, inputs.
 - Scale, ratio 1.25: 12.8 / 14 / 16 / 20 / 25 / 31 / 39 / 49 px.
 - Numbers always use Western digits (0-9) and tabular figures, so columns line up.
-- The type itself does the work on the Today page: the session name is set large (39 px) instead of being boxed in a card.
+- The type itself does the work on the Today page: the session name is set at 49 px on the chalkboard.
 
 ## Layout
 - Panels only wrap things that are used together (logging a workout, adding food). Lists inside them are separated by rules, not more cards.
-- Radius follows hierarchy: 18 px panels, 12 px controls, 8 px small controls, pills for chips.
-- No drop shadows; one 1 px border.
+- Radius follows hierarchy: 26 px the chalkboard, 20 px panels, 12 px controls, 8 px small controls, pills for chips.
+- No drop shadows. Panels have no border: the surface colour alone separates them from the page, so they don't all look like the same boxed card.
 - Facts are spaced apart in a row (`meta()` helper), never joined with dots.
 - No emoji in headings or labels. The only emoji is the 💪 reaction, because it is the reaction itself.
 
@@ -39,7 +40,9 @@ Streaks get their own **flame orange** (`#e4560a` light, `#ff8a3d` dark), used o
 - Editing is a separate mode behind **Edit**, so the page you look at every day isn't a wall of inputs. A day with no exercises opens in edit mode.
 
 ## The one bold element
-**The plate calculator.** Under every barbell exercise, a drawing of one side of the bar shows which plates to load, in plate colours, and updates live as the weight changes. It is decoration that does a job lifters actually need.
+**The chalkboard.** Today's session sits on a board that inverts the page: a dark iron board on the light chalk page, a light chalk board on the dark rubber floor. The session name is set large in Changa. Under it there is one chalk mark per set, grouped by exercise, like the tally marks lifters scratch on a gym whiteboard. Ticking a set fills its own mark in turf green, so you see where you are in the session at a glance. The sign-in page uses the same board, so the app's look starts at the first screen.
+
+**The plate calculator** does a similar job inside each exercise. Under every barbell exercise, a drawing of one side of the bar shows which plates to load, in plate colours, and updates live as the weight changes. It is decoration that does a job lifters actually need.
 
 ## Writing
 - Plain verbs, sentence case, the user's words: "Save workout", "Copy yesterday".

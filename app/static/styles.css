@@ -30,6 +30,7 @@
   --tint: rgba(29, 35, 39, 0.06);
   --nav-bg: rgba(236, 238, 235, 0.92);
   --overlay: rgba(29, 35, 39, 0.4);
+  --board-accent: #c2ec55; /* chalk-green on the dark board */
 }
 
 [data-theme="dark"] {
@@ -55,6 +56,7 @@
   --tint: rgba(232, 235, 231, 0.06);
   --nav-bg: rgba(27, 31, 34, 0.92);
   --overlay: rgba(0, 0, 0, 0.55);
+  --board-accent: #4a7a0c; /* turf green on the light board */
 }
 
 :root {
@@ -62,6 +64,8 @@
   --r-md: 12px;   /* controls */
   --r-sm: 8px;    /* small controls */
   --font: "Readex Pro", system-ui, sans-serif;
+  /* Changa: squared, scoreboard-like letters in Arabic and Latin. Titles and big numbers only. */
+  --display: "Changa", "Readex Pro", system-ui, sans-serif;
   /* type scale, ratio 1.25 */
   --t-xs: 12.8px;
   --t-sm: 14px;
@@ -84,8 +88,8 @@ b, strong { font-weight: 600; }
 
 .shell { max-width: 640px; margin: 0 auto; padding: 18px 18px 124px; }
 
-h1 { font-size: var(--t-2xl); line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
-h2 { font-size: var(--t-lg); line-height: 1.3; margin: 0 0 14px; font-weight: 600; }
+h1 { font-family: var(--display); font-size: var(--t-3xl); line-height: 1.1; margin: 0; font-weight: 700; }
+h2 { font-family: var(--display); font-size: var(--t-xl); line-height: 1.2; margin: 0 0 14px; font-weight: 700; }
 h3 { font-size: var(--t-md); margin: 0; font-weight: 600; }
 .sub { color: var(--muted); margin: 0 0 18px; font-size: var(--t-sm); }
 .note { font-size: var(--t-xs); color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
@@ -99,10 +103,10 @@ h3 { font-size: var(--t-md); margin: 0; font-weight: 600; }
 
 /* ------------------------------------------------------------------ header */
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: var(--t-lg); }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: var(--t-xl); line-height: 1; }
 .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; }
 .brand-mark svg { width: 20px; height: 20px; }
-.brand b { font-weight: 300; }
+.brand b { font-weight: 500; }
 .top-actions { display: flex; gap: 6px; }
 .round-btn {
   width: 40px; height: 40px; border-radius: var(--r-md); border: 1px solid var(--border); background: transparent;
@@ -116,7 +120,7 @@ h3 { font-size: var(--t-md); margin: 0; font-weight: 600; }
 
 /* ------------------------------------------------------------------ panels
    Panels only wrap things you act on together. No drop shadows; one border. */
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; margin-bottom: 16px; }
+.card { background: var(--surface); border-radius: 20px; padding: 20px; margin-bottom: 14px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
 .card-head h2 { margin: 0; }
 .pill { font-size: var(--t-xs); padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; font-weight: 500; }
@@ -191,9 +195,12 @@ select option, select optgroup { background: var(--surface); color: var(--text);
 .switch-row input:focus-visible + .switch-ui { outline: 2px solid var(--water); outline-offset: 2px; }
 
 /* ------------------------------------------------------------------ auth */
-.auth { max-width: 400px; margin: 7vh auto 0; }
-.auth .brand { justify-content: center; font-size: var(--t-xl); margin-bottom: 10px; }
-.auth .tagline { text-align: center; color: var(--muted); margin-bottom: 28px; }
+.auth { max-width: 420px; margin: 4vh auto 0; }
+.auth .brand { margin-bottom: 18px; }
+.auth-board { padding: 26px 24px 24px; margin-bottom: 26px; }
+.auth-board .board-title { font-size: var(--t-3xl); line-height: 1.12; margin: 0 0 26px; }
+.auth-board .tally i.on { animation: none; }
+.auth-form { padding: 0 2px; }
 .switch { text-align: center; margin-top: 16px; color: var(--muted); font-size: var(--t-sm); }
 
 /* ------------------------------------------------------------------ bottom nav */
@@ -215,15 +222,35 @@ select option, select optgroup { background: var(--surface); color: var(--text);
 /* ------------------------------------------------------------------ today: greeting + session */
 .greet { margin-bottom: 22px; }
 .greet .sub { margin: 0; }
-.session-title { font-size: var(--t-3xl); line-height: 1.15; font-weight: 600; margin: 2px 0 4px; letter-spacing: -0.015em; }
-.session-sub { color: var(--muted); font-size: var(--t-sm); }
+/* today's session: a chalkboard. It inverts the page (dark board on chalk, light board on the
+   rubber floor) so it is always the first thing you see. */
+.board {
+  background: var(--ink); color: var(--ink-text); border-radius: 26px; padding: 22px 22px 20px; margin-bottom: 14px;
+}
+.board-label { font-size: var(--t-sm); opacity: .72; display: flex; align-items: center; gap: 10px; }
+.board-done { display: inline-flex; align-items: center; gap: 4px; color: var(--board-accent); opacity: 1; font-weight: 600; }
+.board-done svg { width: 16px; height: 16px; }
+.board-title { font-family: var(--display); font-size: var(--t-4xl); font-weight: 800; line-height: 1.02; margin: 6px 0 6px; overflow-wrap: anywhere; }
+.board-sub { font-size: var(--t-sm); opacity: .72; }
+.board-tally { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 20px; }
+.tally { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.tally span { display: flex; gap: 5px; }
+.tally i { width: 5px; height: 26px; border-radius: 3px; background: currentColor; opacity: .22; transition: opacity .2s, background-color .2s, transform .25s; }
+.tally i:nth-child(2n) { transform: rotate(4deg); }
+.tally i:nth-child(3n) { transform: rotate(-3deg); height: 24px; }
+.tally i.on, .board.is-done .tally i { background: var(--board-accent); opacity: 1; }
+.tally i.on { animation: chalk .3s ease-out; }
+@keyframes chalk { from { transform: scaleY(.3); } }
+.tally-count { font-family: var(--display); font-size: var(--t-lg); white-space: nowrap; opacity: .9; font-variant-numeric: tabular-nums; }
+.tally-count b { font-size: var(--t-2xl); font-weight: 700; }
+.log-card .tip { margin-bottom: 18px; }
 
 /* nutrition summary */
 .macros { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
 .ring-wrap { position: relative; width: 140px; height: 140px; margin: 0 auto; }
 .ring-wrap svg { transform: rotate(-90deg); }
 .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.ring-center .big { font-size: var(--t-xl); font-weight: 700; line-height: 1.1; }
+.ring-center .big { font-family: var(--display); font-size: var(--t-2xl); font-weight: 700; line-height: 1; }
 .ring-center .small { font-size: var(--t-xs); color: var(--muted); }
 .bars { display: flex; flex-direction: column; gap: 14px; }
 .bar-label { display: flex; justify-content: space-between; font-size: var(--t-sm); margin-bottom: 6px; }
@@ -232,12 +259,12 @@ select option, select optgroup { background: var(--surface); color: var(--text);
 .bar > i { display: block; height: 100%; border-radius: 99px; transition: width .5s ease; }
 
 /* ------------------------------------------------------------------ today: logging sets */
-.progress-line { height: 4px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: -6px 0 14px; }
-.progress-line i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
 .tip { font-size: var(--t-sm); color: var(--muted); margin: 0 0 14px; }
 .ex { padding: 16px 0; border-top: 1px solid var(--border); }
 .ex:first-of-type { border-top: 0; padding-top: 0; }
-.ex-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+.ex-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+.ex-head .ex-name { flex: 1; }
+.ex-no { font-family: var(--display); font-weight: 700; font-size: var(--t-lg); color: var(--accent); min-width: 14px; line-height: 1; }
 .ex-name { font-weight: 600; font-size: var(--t-md); }
 .ex-meta { color: var(--muted); font-size: var(--t-sm); white-space: nowrap; }
 .hint { font-size: var(--t-xs); color: var(--muted); margin-bottom: 6px; }
@@ -430,7 +457,7 @@ details[open] summary { margin-bottom: 14px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .stats.two { grid-template-columns: 1fr 1fr; }
 .stat { border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px; }
-.stat .v { font-size: var(--t-xl); font-weight: 700; line-height: 1.2; }
+.stat .v { font-family: var(--display); font-size: var(--t-2xl); font-weight: 700; line-height: 1.1; }
 .stat .l { font-size: var(--t-xs); color: var(--muted); line-height: 1.5; margin-top: 2px; }
 .calc { background: var(--surface-2); border-radius: var(--r-md); padding: 12px 14px; font-size: var(--t-sm); line-height: 1.9; }
 .weight-row { margin-bottom: 18px; }
@@ -500,9 +527,11 @@ details[open] summary { margin-bottom: 14px; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
 /* ------------------------------------------------------------------ small screens */
+@media (max-width: 360px) {
+  .board-title { font-size: var(--t-3xl); }
+}
 @media (max-width: 520px) {
   .shell { padding: 14px 14px 124px; }
-  .session-title { font-size: var(--t-2xl); }
   .hero-num { font-size: var(--t-3xl); }
   .macros { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -528,7 +557,7 @@ details[open] summary { margin-bottom: 14px; }
 .sub-label { font-size: var(--t-xs); color: var(--muted); margin: 14px 0 6px; }
 .stat-row .sub-label, .stat-pair .sub-label { margin-top: 0; }
 .stat-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-.big-stat { font-size: var(--t-3xl); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.big-stat { font-family: var(--display); font-size: var(--t-4xl); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .big-stat small { font-size: var(--t-lg); font-weight: 500; color: var(--muted); margin-inline-start: 3px; }
 .mid-stat { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mid-stat small { font-size: var(--t-sm); font-weight: 500; color: var(--muted); }

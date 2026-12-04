@@ -506,8 +506,11 @@ function renderAuth() {
   $app.innerHTML = `<div class="shell"><div style="display:flex;justify-content:flex-end">${topActions()}</div>
     <div class="auth">
       ${brand()}
-      <p class="tagline">${t("tagline")}</p>
-      <form class="card" id="auth-form">
+      <section class="board auth-board">
+        <h1 class="board-title">${t("tagline")}</h1>
+        <div class="tally" aria-hidden="true">${[3, 4, 3, 4].map((n, g) => `<span>${Array.from({ length: n }, (_, i) => `<i class="${g < 2 || (g === 2 && i < 1) ? "on" : ""}"></i>`).join("")}</span>`).join("")}</div>
+      </section>
+      <form id="auth-form" class="auth-form">
         ${reg ? `<div class="field"><label>${t("name")}</label><input class="input" name="name" required maxlength="80" autocomplete="name"></div>` : ""}
         <div class="field"><label>${t("email")}</label><input class="input" name="email" type="email" required autocomplete="email" dir="ltr"></div>
         <div class="field"><label for="auth-pw">${t("password")}</label>
@@ -587,11 +590,19 @@ function stepper(name, value, step, placeholder, decimal) {
   </div>`;
 }
 
-function sessionHead(title, sub, done) {
-  return `<section class="session">
-    <div class="session-sub">${t("todaysWorkout")}</div>
-    <div class="session-title">${title}</div>
-    <div class="session-sub">${sub}${done ? ` <span class="pill ok">${t("done")}</span>` : ""}</div>
+// Today's session as a gym chalkboard. `groups` = sets per exercise: one chalk mark per set,
+// a gap between exercises. Marks fill in as you tick sets below.
+function sessionHead(title, sub, done, groups = []) {
+  const total = groups.reduce((a, b) => a + b, 0);
+  const tally = total ? `<div class="board-tally">
+      <div class="tally" aria-hidden="true">${groups.map((n) => `<span>${"<i></i>".repeat(n)}</span>`).join("")}</div>
+      ${done ? "" : `<div class="tally-count" dir="ltr"><b id="sets-count">${num(0)}</b> / ${num(total)}</div>`}
+    </div>` : "";
+  return `<section class="board ${done ? "is-done" : ""}">
+    <div class="board-label">${t("todaysWorkout")}${done ? ` <span class="board-done">${ICONS.check}${t("done")}</span>` : ""}</div>
+    <div class="board-title">${title}</div>
+    <div class="board-sub">${sub}</div>
+    ${tally}
   </section>`;
 }
 
@@ -602,17 +613,16 @@ function workoutCard(w) {
   }
   const d = w.day;
   const totalSets = d.exercises.reduce((n, e) => n + e.sets, 0);
-  const head = sessionHead(esc(nm(d, "title")), `${num(d.exercises.length)} ${t("exercisesWord")}، ${num(totalSets)} ${t("setsWord")}`, w.logged);
+  const head = sessionHead(esc(nm(d, "title")), `${num(d.exercises.length)} ${t("exercisesWord")}${isAr() ? "، " : ", "}${num(totalSets)} ${t("setsWord")}`,
+    w.logged, d.exercises.map((e) => e.sets));
   if (!d.exercises.length) {
     return `${head}<div class="card" style="margin-top:16px"><p class="empty">${t("emptyDay")}</p>
       <button class="btn ghost small" data-tab="plan">${t("plan")}</button></div>`;
   }
-  return `${head}<div class="card" style="margin-top:16px">
-    <div class="card-head" style="margin-bottom:10px"><span class="tip" style="margin:0">${t("tapCheck")}</span>
-      ${w.logged ? "" : `<span class="pill" id="sets-count" dir="ltr">${num(0)} / ${num(totalSets)}</span>`}</div>
-    <div class="progress-line"><i id="sets-bar" style="width:0%"></i></div>
+  return `${head}<div class="card log-card">
+    ${w.logged ? "" : `<p class="tip">${t("tapCheck")}</p>`}
     <form id="log-form">
-      ${d.exercises.map((e) => {
+      ${d.exercises.map((e, idx) => {
         const last = e.last_sets.length ? `${t("last")}: <bdi dir="ltr">${e.last_sets.map((s) => `${s.weight_kg}×${s.reps}`).join("  ")}</bdi>` : "";
         const next = e.suggested_weight_kg != null ? `${t("tryWeight")} <b>${num(e.suggested_weight_kg)} ${t("kg")}</b>` : "";
         const rows = Array.from({ length: e.sets }, (_, i) => `
@@ -623,7 +633,7 @@ function workoutCard(w) {
             <button type="button" class="check" data-action="toggle-set" aria-label="done">${ICONS.check}</button>
           </div>`).join("");
         return `<div class="ex">
-          <div class="ex-head"><button type="button" class="ex-name linkish" data-action="guide" data-key="${e.exercise_key}">${esc(nm(e))}<span class="info">i</span></button><span class="ex-meta"><bdi dir="ltr">${num(e.sets)} × ${esc(e.reps)}</bdi></span></div>
+          <div class="ex-head"><span class="ex-no">${num(idx + 1)}</span><button type="button" class="ex-name linkish" data-action="guide" data-key="${e.exercise_key}">${esc(nm(e))}<span class="info">i</span></button><span class="ex-meta"><bdi dir="ltr">${num(e.sets)} × ${esc(e.reps)}</bdi></span></div>
           ${e.swapped_from ? `<div class="swapped">${tf("swappedFrom", { name: esc(nm(e.swapped_from)) })}${e.suggested_weight_kg ? ` <span class="muted">${tf("startWith", { w: num(e.suggested_weight_kg), kg: t("kg") })}${e.per_hand ? ` ${t("perHand")}` : ""}</span>` : ""}
             <button type="button" class="link" data-action="swap-undo" data-id="${e.id}">${t("undoSwap")}</button></div>`
             : w.logged ? "" : `<button type="button" class="busy-btn" data-action="busy" data-id="${e.id}">${ICONS.swap}${t("busy")}</button>`}
@@ -682,9 +692,10 @@ function updateSetsCount() {
   const all = document.querySelectorAll(".set-row").length;
   const done = document.querySelectorAll(".set-row.done").length;
   const label = document.getElementById("sets-count");
-  if (label) label.textContent = `${num(done)} / ${num(all)}`;
-  const barEl = document.getElementById("sets-bar");
-  if (barEl) barEl.style.width = `${all ? (done / all) * 100 : 0}%`;
+  if (label) label.textContent = num(done);
+  // marks follow the set rows in order, so a ticked set lights its own mark
+  const marks = document.querySelectorAll(".tally i");
+  document.querySelectorAll(".set-row").forEach((row, i) => marks[i]?.classList.toggle("on", row.classList.contains("done")));
 }
 
 // Changing a set's weight fills the same weight into the later, unticked sets of that exercise.
@@ -737,7 +748,7 @@ function drawRest(finished = false) {
   el.innerHTML = finished
     ? `<span class="label" style="opacity:1">${t("restDone")}</span><button data-action="rest-stop">✕</button>`
     : `<span class="label">⏱ ${t("rest")}</span><span class="time" dir="ltr">${m}:${sec}</span>
-       <button data-action="rest-add">+30</button><button data-action="rest-stop" aria-label="stop">✕</button>`;
+       <button data-action="rest-add"><bdi dir="ltr">+30</bdi></button><button data-action="rest-stop" aria-label="stop">✕</button>`;
 }
 
 async function viewToday() {
