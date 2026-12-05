@@ -1530,7 +1530,7 @@ async function makeMealPlan() {
   } catch (e) { toast(e.status === 400 ? t("mpNeedProfile") : e.message); }
 }
 
-async function openSwaps(mi, ii) {
+async function openMealSwaps(mi, ii) {
   const m = state.mealPlan.meals[mi], it = m.items[ii];
   const swaps = await api("/api/meal-plan/alternatives", { method: "POST", body: { food_id: it.food.id, grams: it.grams, meal_type: m.meal_type } });
   state._swaps = { mi, ii, swaps };
@@ -1740,7 +1740,7 @@ function applySwaps(w, day) {
   }
 }
 
-async function openSwaps(id) {
+async function openGymSwaps(id) {
   const e = state._today.day.exercises.find((x) => x.id === id);
   const current = Number(document.querySelector(`[name="w-${e.exercise_key}-1"]`)?.value) || e.suggested_weight_kg || "";
   const exclude = state._today.day.exercises.map((x) => x.exercise_key).join(",");
@@ -2211,7 +2211,7 @@ document.addEventListener("click", async (ev) => {
         toast(tf("nudgeSent", { name: el.dataset.name })); render();
       } catch (e) { toast(e.message); }
     } else if (a === "streak-help") streakHelp();
-    else if (a === "busy") await openSwaps(Number(el.dataset.id));
+    else if (a === "busy") await openGymSwaps(Number(el.dataset.id));
     else if (a === "fit-open") openFit();
     else if (a === "fit-add") {
       const { options, meal } = state._fit;
@@ -2241,7 +2241,7 @@ document.addEventListener("click", async (ev) => {
     else if (a === "mp-make") await makeMealPlan();
     else if (a === "mp-clear") { state.mealPlan = null; saveMealPlan(); render(); }
     else if (a === "mp-prefs") await openMealPrefs();
-    else if (a === "mp-swap") await openSwaps(Number(el.dataset.meal), Number(el.dataset.item));
+    else if (a === "mp-swap") await openMealSwaps(Number(el.dataset.meal), Number(el.dataset.item));
     else if (a === "mp-pick") {
       const { mi, ii, swaps } = state._swaps;
       state.mealPlan.meals[mi].items[ii] = swaps[Number(el.dataset.i)];

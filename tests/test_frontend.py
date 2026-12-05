@@ -88,3 +88,10 @@ def test_index_links_versioned_assets():
     assert res.status_code == 200
     assert res.headers["cache-control"] == "no-cache"
     assert "/static/app.js?v=" in res.text and "/static/styles.css?v=" in res.text
+
+
+def test_no_two_functions_share_a_name():
+    # A second `function x()` silently replaces the first one, so the first one's callers run the wrong code.
+    # This once made the meal planner's "swap" button open the gym swap sheet.
+    names = re.findall(r"^(?:async\s+)?function\s+(\w+)\s*\(", JS, re.M)
+    assert sorted({n for n in names if names.count(n) > 1}) == []
