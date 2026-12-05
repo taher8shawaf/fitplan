@@ -30,7 +30,9 @@
   --tint: rgba(29, 35, 39, 0.06);
   --nav-bg: rgba(236, 238, 235, 0.92);
   --overlay: rgba(29, 35, 39, 0.4);
-  --board-accent: #c2ec55; /* chalk-green on the dark board */
+  --board-bg: #1d2327;     /* iron board on the chalk page */
+  --board-text: #f8f9f7;
+  --board-accent: #c2ec55;
 }
 
 [data-theme="dark"] {
@@ -40,9 +42,9 @@
   --surface-2: #2c3237;
   --surface-3: #373e44;
   --border: #353c42;
-  --text: #e8ebe7;        /* chalk */
+  --text: #e2e6e1;        /* chalk, a touch dimmer than white so long reading is easier */
   --muted: #9aa3a8;
-  --ink: #e8ebe7;
+  --ink: #d4dad3;         /* primary buttons: light, but not glaring white */
   --ink-text: #1b1f22;
   --protein: #e06a6e;
   --carbs: #e6bd4c;
@@ -56,7 +58,9 @@
   --tint: rgba(232, 235, 231, 0.06);
   --nav-bg: rgba(27, 31, 34, 0.92);
   --overlay: rgba(0, 0, 0, 0.55);
-  --board-accent: #4a7a0c; /* turf green on the light board */
+  --board-bg: #273120;     /* turf at night: stands out from the grey panels without glare */
+  --board-text: #eaf1df;
+  --board-accent: #c2ec55;
 }
 
 :root {
@@ -89,7 +93,7 @@ b, strong { font-weight: 600; }
 .shell { max-width: 640px; margin: 0 auto; padding: 18px 18px 124px; }
 
 h1 { font-family: var(--display); font-size: var(--t-3xl); line-height: 1.1; margin: 0; font-weight: 700; }
-h2 { font-family: var(--display); font-size: var(--t-xl); line-height: 1.2; margin: 0 0 14px; font-weight: 700; }
+h2 { font-size: var(--t-lg); line-height: 1.3; margin: 0 0 14px; font-weight: 600; }
 h3 { font-size: var(--t-md); margin: 0; font-weight: 600; }
 .sub { color: var(--muted); margin: 0 0 18px; font-size: var(--t-sm); }
 .note { font-size: var(--t-xs); color: var(--muted); margin: 12px 0 0; line-height: 1.7; }
@@ -116,6 +120,9 @@ h3 { font-size: var(--t-md); margin: 0; font-weight: 600; }
 .round-btn svg { width: 18px; height: 18px; }
 
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.page-head > :first-child { min-width: 0; }
+.page-head h1 { font-size: clamp(var(--t-2xl), 10vw, var(--t-3xl)); }
+.page-head .btn { white-space: nowrap; flex: none; }
 .page-head .sub { margin: 4px 0 0; }
 
 /* ------------------------------------------------------------------ panels
@@ -225,7 +232,7 @@ select option, select optgroup { background: var(--surface); color: var(--text);
 /* today's session: a chalkboard. It inverts the page (dark board on chalk, light board on the
    rubber floor) so it is always the first thing you see. */
 .board {
-  background: var(--ink); color: var(--ink-text); border-radius: 26px; padding: 22px 22px 20px; margin-bottom: 14px;
+  background: var(--board-bg); color: var(--board-text); border-radius: 26px; padding: 22px 22px 20px; margin-bottom: 14px;
 }
 .board-label { font-size: var(--t-sm); opacity: .72; display: flex; align-items: center; gap: 10px; }
 .board-done { display: inline-flex; align-items: center; gap: 4px; color: var(--board-accent); opacity: 1; font-weight: 600; }
@@ -467,7 +474,7 @@ details[open] summary { margin-bottom: 14px; }
 .handle-input .input { background: none; padding-inline-start: 4px; }
 
 /* ------------------------------------------------------------------ community */
-.avatar { width: 42px; height: 42px; border-radius: 50%; border: 0; flex: none; cursor: pointer; background: var(--ink); color: var(--ink-text); font-weight: 600; font-size: 17px; display: grid; place-items: center; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; border: 0; flex: none; cursor: pointer; background: var(--accent-soft); color: var(--accent); font-family: var(--display); font-weight: 700; font-size: 18px; display: grid; place-items: center; }
 .avatar.lg { width: 60px; height: 60px; font-size: 24px; }
 .post-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .post-who { display: flex; flex-direction: column; line-height: 1.35; }

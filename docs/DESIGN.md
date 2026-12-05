@@ -3,6 +3,7 @@
 Direction: **iron & chalk**. The interface borrows from the gym itself instead of generic app styling.
 
 ## Colour
+- Dark mode text is a slightly dimmed chalk (#e2e6e1), and primary buttons and selected states are a dimmed chalk too (#d4dad3), so a dark screen has no pure-white glare.
 Colours come from competition weight plates, and every colour carries a meaning in the app:
 
 | Plate | Light | Dark | Means |
@@ -21,7 +22,7 @@ A third colour marks training: **turf green**, after the sled track on a gym flo
 Streaks get their own **flame orange** (`#e4560a` light, `#ff8a3d` dark), used only for the streak flame, the "ends tonight" warning and nudges, so a flame always means a streak.
 
 ## Type
-- **Changa** (500–800) for page titles, card titles and big numbers. Its squared letters read like a scoreboard or a team jersey, in Arabic and Latin alike.
+- **Changa** (500–800) for page titles, the board and big numbers. Card titles stay in Readex Pro 600, so only one thing per screen shouts. Its squared letters read like a scoreboard or a team jersey, in Arabic and Latin alike.
 - **Readex Pro** (300–700) for everything else: body text, labels, inputs.
 - Scale, ratio 1.25: 12.8 / 14 / 16 / 20 / 25 / 31 / 39 / 49 px.
 - Numbers always use Western digits (0-9) and tabular figures, so columns line up.
@@ -40,7 +41,7 @@ Streaks get their own **flame orange** (`#e4560a` light, `#ff8a3d` dark), used o
 - Editing is a separate mode behind **Edit**, so the page you look at every day isn't a wall of inputs. A day with no exercises opens in edit mode.
 
 ## The one bold element
-**The chalkboard.** Today's session sits on a board that inverts the page: a dark iron board on the light chalk page, a light chalk board on the dark rubber floor. The session name is set large in Changa. Under it there is one chalk mark per set, grouped by exercise, like the tally marks lifters scratch on a gym whiteboard. Ticking a set fills its own mark in turf green, so you see where you are in the session at a glance. The sign-in page uses the same board, so the app's look starts at the first screen.
+**The chalkboard.** Today's session sits on its own board: dark iron on the light chalk page, and deep turf green ("turf at night") on the dark rubber floor. A light board in dark mode was tried and dropped: a big bright block at night is tiring to look at. The session name is set large in Changa. Under it there is one chalk mark per set, grouped by exercise, like the tally marks lifters scratch on a gym whiteboard. Ticking a set fills its own mark in turf green, so you see where you are in the session at a glance. The sign-in page uses the same board, so the app's look starts at the first screen.
 
 **The plate calculator** does a similar job inside each exercise. Under every barbell exercise, a drawing of one side of the bar shows which plates to load, in plate colours, and updates live as the weight changes. It is decoration that does a job lifters actually need.
 
