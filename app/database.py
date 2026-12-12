@@ -50,7 +50,12 @@ def init_db() -> None:
 # so older databases get these columns added here. (A bigger project would use Alembic.)
 NEW_COLUMNS = {
     "planday": {"title": "VARCHAR"},
-    "user": {"username": "VARCHAR", "is_private": "BOOLEAN NOT NULL DEFAULT FALSE", "recovery_hash": "VARCHAR"},
+    "user": {
+        "username": "VARCHAR",
+        "is_private": "BOOLEAN NOT NULL DEFAULT FALSE",
+        "recovery_hash": "VARCHAR",
+        "token_version": "INTEGER NOT NULL DEFAULT 0",
+    },
     "food": {"kind": "VARCHAR NOT NULL DEFAULT 'food'", "category": "VARCHAR NOT NULL DEFAULT ''"},
     "profile": {"tdee_override": "INTEGER"},
 }

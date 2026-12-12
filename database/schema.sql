@@ -7,6 +7,15 @@ CREATE TYPE activitylevel AS ENUM ('sedentary', 'light', 'moderate', 'active', '
 CREATE TYPE goal AS ENUM ('cut', 'maintain', 'bulk');
 CREATE TYPE mealtype AS ENUM ('breakfast', 'lunch', 'dinner', 'snack');
 
+CREATE TABLE authattempt (
+	id SERIAL NOT NULL, 
+	key VARCHAR(64) NOT NULL, 
+	at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id)
+);
+CREATE INDEX ix_authattempt_at ON authattempt (at);
+CREATE INDEX ix_authattempt_key ON authattempt (key);
+
 CREATE TABLE "user" (
 	id SERIAL NOT NULL, 
 	email VARCHAR NOT NULL, 
@@ -14,11 +23,37 @@ CREATE TABLE "user" (
 	hashed_password VARCHAR NOT NULL, 
 	username VARCHAR, 
 	is_private BOOLEAN NOT NULL, 
+	recovery_hash VARCHAR, 
+	token_version INTEGER NOT NULL, 
 	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
 	PRIMARY KEY (id)
 );
 CREATE UNIQUE INDEX ix_user_email ON "user" (email);
 CREATE UNIQUE INDEX ix_user_username ON "user" (username);
+
+CREATE TABLE coachmessage (
+	id SERIAL NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	role VARCHAR NOT NULL, 
+	content VARCHAR NOT NULL, 
+	actions VARCHAR NOT NULL, 
+	applied BOOLEAN NOT NULL, 
+	day DATE NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES "user" (id)
+);
+CREATE INDEX ix_coachmessage_user_id ON coachmessage (user_id);
+
+CREATE TABLE coachweekly (
+	user_id INTEGER NOT NULL, 
+	week_start DATE NOT NULL, 
+	lang VARCHAR NOT NULL, 
+	text VARCHAR NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (user_id, week_start, lang), 
+	FOREIGN KEY(user_id) REFERENCES "user" (id)
+);
 
 CREATE TABLE customexercise (
 	id SERIAL NOT NULL, 
@@ -59,6 +94,27 @@ CREATE TABLE food (
 	FOREIGN KEY(owner_id) REFERENCES "user" (id)
 );
 CREATE INDEX ix_food_owner_id ON food (owner_id);
+
+CREATE TABLE mealplanprefs (
+	user_id INTEGER NOT NULL, 
+	budget INTEGER NOT NULL, 
+	liked VARCHAR NOT NULL, 
+	disliked VARCHAR NOT NULL, 
+	PRIMARY KEY (user_id), 
+	FOREIGN KEY(user_id) REFERENCES "user" (id)
+);
+
+CREATE TABLE nudge (
+	from_id INTEGER NOT NULL, 
+	to_id INTEGER NOT NULL, 
+	day DATE NOT NULL, 
+	seen BOOLEAN NOT NULL, 
+	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	PRIMARY KEY (from_id, to_id, day), 
+	FOREIGN KEY(from_id) REFERENCES "user" (id), 
+	FOREIGN KEY(to_id) REFERENCES "user" (id)
+);
+CREATE INDEX ix_nudge_to_id ON nudge (to_id);
 
 CREATE TABLE profile (
 	user_id INTEGER NOT NULL, 
@@ -225,62 +281,25 @@ CREATE TABLE workoutlike (
 );
 CREATE INDEX ix_workoutlike_workout_log_id ON workoutlike (workout_log_id);
 
-CREATE TABLE mealplanprefs (
-	user_id INTEGER NOT NULL, 
-	budget INTEGER NOT NULL, 
-	liked VARCHAR NOT NULL, 
-	disliked VARCHAR NOT NULL, 
-	PRIMARY KEY (user_id), 
-	FOREIGN KEY(user_id) REFERENCES "user" (id)
-);
-
-CREATE TABLE coachmessage (
-	id SERIAL NOT NULL, 
-	user_id INTEGER NOT NULL, 
-	role VARCHAR NOT NULL, 
-	content VARCHAR NOT NULL, 
-	actions VARCHAR NOT NULL, 
-	applied BOOLEAN NOT NULL, 
-	day DATE NOT NULL, 
-	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (id), 
-	FOREIGN KEY(user_id) REFERENCES "user" (id)
-);
-CREATE INDEX ix_coachmessage_user_id ON coachmessage (user_id);
-
-CREATE TABLE coachweekly (
-	user_id INTEGER NOT NULL, 
-	week_start DATE NOT NULL, 
-	lang VARCHAR NOT NULL, 
-	text VARCHAR NOT NULL, 
-	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (user_id, week_start, lang), 
-	FOREIGN KEY(user_id) REFERENCES "user" (id)
-);
-
-CREATE TABLE nudge (
-	from_id INTEGER NOT NULL, 
-	to_id INTEGER NOT NULL, 
-	day DATE NOT NULL, 
-	seen BOOLEAN NOT NULL, 
-	created_at TIMESTAMP WITH TIME ZONE NOT NULL, 
-	PRIMARY KEY (from_id, to_id, day), 
-	FOREIGN KEY(from_id) REFERENCES "user" (id), 
-	FOREIGN KEY(to_id) REFERENCES "user" (id)
-);
-CREATE INDEX ix_nudge_to_id ON nudge (to_id);
-
--- Supabase: the app connects as the table owner. Block the public API roles completely
--- (these tables hold password hashes): RLS on with no policies, and no grants.
-
+-- Only this app may read the data: Supabase's public API roles get nothing (see database.py).
+ALTER TABLE "authattempt" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "authattempt" FROM anon, authenticated;
 ALTER TABLE "user" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "user" FROM anon, authenticated;
+ALTER TABLE "coachmessage" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "coachmessage" FROM anon, authenticated;
+ALTER TABLE "coachweekly" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "coachweekly" FROM anon, authenticated;
 ALTER TABLE "customexercise" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "customexercise" FROM anon, authenticated;
 ALTER TABLE "follow" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "follow" FROM anon, authenticated;
 ALTER TABLE "food" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "food" FROM anon, authenticated;
+ALTER TABLE "mealplanprefs" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "mealplanprefs" FROM anon, authenticated;
+ALTER TABLE "nudge" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE "nudge" FROM anon, authenticated;
 ALTER TABLE "profile" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "profile" FROM anon, authenticated;
 ALTER TABLE "savedmeal" ENABLE ROW LEVEL SECURITY;
@@ -309,11 +328,3 @@ ALTER TABLE "setlog" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "setlog" FROM anon, authenticated;
 ALTER TABLE "workoutlike" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE "workoutlike" FROM anon, authenticated;
-ALTER TABLE "mealplanprefs" ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE "mealplanprefs" FROM anon, authenticated;
-ALTER TABLE "coachmessage" ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE "coachmessage" FROM anon, authenticated;
-ALTER TABLE "coachweekly" ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE "coachweekly" FROM anon, authenticated;
-ALTER TABLE "nudge" ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON TABLE "nudge" FROM anon, authenticated;

@@ -59,8 +59,9 @@ def set_recovery_code(user: User) -> str:
     return code
 
 
-def check_recovery_code(user: User, code: str) -> bool:
-    return bool(user.recovery_hash) and verify_password(normalize_code(code), user.recovery_hash)
+def check_recovery_code(user: User | None, code: str) -> bool:
+    """Always runs one bcrypt check, even with no user or no code, so the answer time gives nothing away."""
+    return verify_password(normalize_code(code), user.recovery_hash if user else None)
 
 
 def delete_account(session: Session, user: User) -> None:

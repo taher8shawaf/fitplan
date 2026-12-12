@@ -43,7 +43,20 @@ class User(SQLModel, table=True):
     username: str | None = Field(default=None, index=True, unique=True)  # public @handle
     is_private: bool = False  # hide workouts from everyone else
     recovery_hash: str | None = None  # bcrypt hash of the one-time code that resets a forgotten password
+    # Goes up by one on a password change, a reset or "sign out everywhere": every older login token stops working.
+    token_version: int = 0
     created_at: datetime = Field(default_factory=utcnow)
+
+
+class AuthAttempt(SQLModel, table=True):
+    """One counted try at a login, reset or sign-up, kept a day to slow down password guessing.
+
+    The key is a hash of what is limited (an email or an IP address), never the email or the address itself.
+    """
+
+    id: int | None = Field(default=None, primary_key=True)
+    key: str = Field(index=True, max_length=64)
+    at: datetime = Field(default_factory=utcnow, index=True)
 
 
 class Follow(SQLModel, table=True):

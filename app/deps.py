@@ -24,11 +24,13 @@ def get_current_user(
     )
     if creds is None:
         raise unauthorized
-    user_id = decode_access_token(creds.credentials)
-    if user_id is None:
+    decoded = decode_access_token(creds.credentials)
+    if decoded is None:
         raise unauthorized
+    user_id, token_version = decoded
     user = session.get(User, user_id)
-    if user is None:
+    # An older version means the password changed or the user signed out everywhere since this token was made.
+    if user is None or token_version != user.token_version:
         raise unauthorized
     return user
 

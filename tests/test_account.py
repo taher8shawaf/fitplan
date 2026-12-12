@@ -84,10 +84,11 @@ def test_recover_sets_a_new_password_and_uses_up_the_code(client, session):
 def test_recover_gives_one_answer_for_wrong_code_and_unknown_email(client):
     register(client)
     wrong_code = client.post(
-        "/api/auth/recover", json={"email": EMAIL, "code": "AAAA-BBBB-CCCC", "new_password": "x" * 8}
+        "/api/auth/recover", json={"email": EMAIL, "code": "AAAA-BBBB-CCCC", "new_password": "Fresh-pass-42"}
     )
     no_user = client.post(
-        "/api/auth/recover", json={"email": "nobody@example.com", "code": "AAAA-BBBB-CCCC", "new_password": "x" * 8}
+        "/api/auth/recover",
+        json={"email": "nobody@example.com", "code": "AAAA-BBBB-CCCC", "new_password": "Fresh-pass-42"},
     )
     assert wrong_code.status_code == no_user.status_code == 401
     assert wrong_code.json() == no_user.json()
@@ -106,11 +107,11 @@ def test_new_code_needs_the_password_and_replaces_the_old_one(client):
     res = client.post("/api/auth/recovery-code", json={"password": PASSWORD}, headers=headers)
     assert res.status_code == 200
     old = client.post(
-        "/api/auth/recover", json={"email": EMAIL, "code": body["recovery_code"], "new_password": "x" * 8}
+        "/api/auth/recover", json={"email": EMAIL, "code": body["recovery_code"], "new_password": "Fresh-pass-42"}
     )
     assert old.status_code == 401
     new = client.post(
-        "/api/auth/recover", json={"email": EMAIL, "code": res.json()["recovery_code"], "new_password": "x" * 8}
+        "/api/auth/recover", json={"email": EMAIL, "code": res.json()["recovery_code"], "new_password": "Fresh-pass-42"}
     )
     assert new.status_code == 200
 

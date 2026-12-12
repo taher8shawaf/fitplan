@@ -28,5 +28,8 @@ class Settings:
 
 settings = Settings()
 
+if os.getenv("VERCEL") and (settings.secret_key == DEFAULT_SECRET or len(settings.secret_key) < 32):
+    # Anyone who knows the key can sign in as any user, so a live server never starts with a weak one.
+    raise RuntimeError("SECRET_KEY must be set to a random value of at least 32 characters.")
 if settings.secret_key == DEFAULT_SECRET:
     warnings.warn("SECRET_KEY is not set; using an insecure development key.", stacklevel=1)

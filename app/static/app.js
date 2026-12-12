@@ -80,6 +80,15 @@ const I18N = {
     saveCodeHint: "إذا نسيت كلمة السر، هالكود بيخليك تختار وحدة جديدة. بيشتغل مرة وحدة وما منقدر نعرضه مرة ثانية، فخذله صورة شاشة أو اكتبه.",
     copyCode: "انسخ الكود", codeSaved: "حفظته", codeCopied: "تم نسخ الكود",
     wrongPassword: "كلمة السر غلط.", wrongCode: "الإيميل أو كود الاسترجاع غلط. تأكد من الكود يلي حفظته.",
+    tooManyTries: "محاولات كتير. استنى شوي (حوالي ربع ساعة) وجرّب مرة تانية.",
+    pwTooLong: "كلمة السر طويلة كتير. خليها أقصر (حتى 36 حرف عربي أو 72 حرف إنجليزي).",
+    pwWeak: "كلمة السر سهلة كتير ينحزر. استعمل كلمة أطول فيها أحرف وأرقام مختلفة.",
+    pwSame: "كلمة السر الجديدة نفس القديمة.",
+    badLogin: "الإيميل أو كلمة السر غلط.",
+    passwordTitle: "تغيير كلمة السر", currentPassword: "كلمة السر الحالية", changePassword: "غيّر كلمة السر",
+    passwordChanged: "تغيّرت كلمة السر، وطلعت من كل الأجهزة التانية.",
+    devicesTitle: "الأجهزة", devicesHint: "إذا ضاع موبايلك أو فتحت حسابك على جهاز مو إلك، اطلع منه من هون.",
+    logoutAll: "اطلع من كل الأجهزة التانية", loggedOutAll: "طلعت من كل الأجهزة التانية.",
     accountTitle: "الحساب", codeHave: "عندك كود استرجاع. إذا عملت كود جديد، القديم بيوقف.", codeMissing: "ما عندك كود استرجاع. اعمل واحد هلق حتى ترجع لحسابك إذا نسيت كلمة السر.",
     newCode: "اعمل كود جديد", makeCode: "اعمل كود استرجاع",
     deleteTitle: "حذف الحساب", deleteHint: "بيحذف حسابك وجدولك وتمارينك وأكلك وستريكك نهائياً. ما في رجعة.",
@@ -246,6 +255,15 @@ const I18N = {
     saveCodeHint: "If you forget your password, this code lets you set a new one. It works once and can't be shown again, so take a screenshot or write it down.",
     copyCode: "Copy the code", codeSaved: "I saved it", codeCopied: "Code copied",
     wrongPassword: "Wrong password.", wrongCode: "Wrong email or recovery code. Check the code you saved.",
+    tooManyTries: "Too many tries. Wait about 15 minutes and try again.",
+    pwTooLong: "That password is too long. Keep it under 72 English or 36 Arabic letters.",
+    pwWeak: "That password is too easy to guess. Use a longer one with different letters and numbers.",
+    pwSame: "The new password is the same as the old one.",
+    badLogin: "Wrong email or password.",
+    passwordTitle: "Change password", currentPassword: "Current password", changePassword: "Change password",
+    passwordChanged: "Password changed. Every other device is signed out.",
+    devicesTitle: "Devices", devicesHint: "Lost your phone, or signed in on a computer that isn't yours? Sign it out from here.",
+    logoutAll: "Sign out every other device", loggedOutAll: "Every other device is signed out.",
     accountTitle: "Account", codeHave: "You have a recovery code. Making a new one stops the old one.", codeMissing: "You have no recovery code. Make one now so you can get back in if you forget your password.",
     newCode: "Make a new code", makeCode: "Make a recovery code",
     deleteTitle: "Delete account", deleteHint: "Deletes your account, plan, workouts, meals and streaks for good. This can't be undone.",
@@ -401,6 +419,21 @@ async function api(path, opts = {}) {
   try { return await request(path, opts); } finally { inflight--; releaseForms(); }
 }
 
+// Server messages the app shows in the user's language (the server always answers in English).
+const SERVER_MESSAGES = {
+  "Too many tries. Wait a few minutes and try again.": "tooManyTries",
+  "Password is too long": "pwTooLong",
+  "Password is too easy to guess": "pwWeak",
+  "New password is the same as the old one": "pwSame",
+  "Invalid email or password": "badLogin",
+  "Wrong password": "wrongPassword",
+  "Wrong email or recovery code": "wrongCode",
+};
+const serverMessage = (msg) => {
+  const clean = String(msg ?? "").replace(/^Value error, /, "");
+  return SERVER_MESSAGES[clean] ? t(SERVER_MESSAGES[clean]) : clean;
+};
+
 async function request(path, { method = "GET", body } = {}) {
   const headers = { "Content-Type": "application/json" };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
@@ -416,8 +449,8 @@ async function request(path, { method = "GET", body } = {}) {
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const detail = data?.detail;
-    const msg = Array.isArray(detail) ? detail.map((d) => d.msg).join("، ")
-      : detail || t(res.status >= 500 ? "serverError" : "error");
+    const msg = Array.isArray(detail) ? detail.map((d) => serverMessage(d.msg)).join("، ")
+      : detail ? serverMessage(detail) : t(res.status >= 500 ? "serverError" : "error");
     const err = new Error(msg); err.status = res.status; throw err;
   }
   return data;
@@ -637,7 +670,7 @@ function renderRecover() {
       state.authMode = "login"; state.tab = "today";
       await render();
       showRecoveryCode(res.recovery_code, "codeAfterReset");
-    } catch (e) { document.getElementById("auth-error").textContent = e.status === 401 ? t("wrongCode") : e.message; }
+    } catch (e) { document.getElementById("auth-error").textContent = e.message; }
   };
 }
 
@@ -964,7 +997,17 @@ const afterRender = {
         state.user.has_recovery_code = true;
         await render();
         showRecoveryCode(res.recovery_code, "codeAfterNew");
-      } catch (e) { document.getElementById("code-error").textContent = e.status === 403 ? t("wrongPassword") : e.message; }
+      } catch (e) { document.getElementById("code-error").textContent = e.message; }
+    };
+    const pwForm = document.getElementById("password-form");
+    if (pwForm) pwForm.onsubmit = async (ev) => {
+      ev.preventDefault();
+      try {
+        const res = await api("/api/auth/password", { method: "POST", body: Object.fromEntries(new FormData(pwForm)) });
+        state.token = res.access_token; store.set("token", res.access_token);
+        pwForm.reset(); document.getElementById("password-error").textContent = "";
+        toast(t("passwordChanged"));
+      } catch (e) { document.getElementById("password-error").textContent = e.message; }
     };
     const delForm = document.getElementById("delete-form");
     if (delForm) delForm.onsubmit = async (ev) => {
@@ -977,7 +1020,7 @@ const afterRender = {
         logout();
         toast(t("accountDeleted"));
       } catch (e) {
-        document.getElementById("delete-error").textContent = e.status === 403 ? t("wrongPassword") : e.message;
+        document.getElementById("delete-error").textContent = e.message;
         btn.classList.remove("armed"); btn.textContent = t("deleteAccount");
       }
     };
@@ -2296,6 +2339,18 @@ function accountCard() {
       <div class="error" id="code-error"></div>
       <button class="btn ghost block" type="submit">${t(has ? "newCode" : "makeCode")}</button>
     </form>
+    <form id="password-form" class="stack-form">
+      <h3>${t("passwordTitle")}</h3>
+      <div class="field"><label for="cur-pw">${t("currentPassword")}</label><input class="input" id="cur-pw" name="current_password" type="password" required autocomplete="current-password" dir="ltr"></div>
+      <div class="field"><label for="new-pw">${t("newPassword")}</label><input class="input" id="new-pw" name="new_password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" dir="ltr"></div>
+      <div class="error" id="password-error"></div>
+      <button class="btn ghost block" type="submit">${t("changePassword")}</button>
+    </form>
+    <div class="stack-form">
+      <h3>${t("devicesTitle")}</h3>
+      <p class="sub">${t("devicesHint")}</p>
+      <button class="btn ghost block" type="button" data-action="logout-all">${t("logoutAll")}</button>
+    </div>
     <form id="delete-form" class="stack-form danger-zone">
       <h3>${t("deleteTitle")}</h3>
       <p class="sub">${t("deleteHint")}</p>
@@ -2504,6 +2559,13 @@ document.addEventListener("click", async (ev) => {
       catch { const box = document.getElementById("code-box"); getSelection().selectAllChildren(box); }
     }
     else if (a === "logout") logout();
+    else if (a === "logout-all") {
+      try {
+        const res = await api("/api/auth/logout-all", { method: "POST" });
+        state.token = res.access_token; store.set("token", res.access_token);
+        toast(t("loggedOutAll"));
+      } catch (e) { toast(e.message); }
+    }
     else if (a === "pick-day") {
       const d = Number(el.dataset.day);
       state.pickedDays = state.pickedDays.includes(d) ? state.pickedDays.filter((x) => x !== d) : [...state.pickedDays, d];

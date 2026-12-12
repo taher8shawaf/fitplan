@@ -5,18 +5,46 @@ from pydantic import BaseModel, EmailStr, Field, field_validator, model_validato
 
 from app.models import ActivityLevel, Goal, MealType, Sex
 
-
 # ---------- Auth ----------
+# The passwords guessed first in every leak. Rejecting them stops the easiest attacks.
+COMMON_PASSWORDS = frozenset(
+    """12345678 123456789 1234567890 0123456789 87654321 11111111 00000000 12341234 12121212 11223344
+    password password1 password12 password123 passw0rd p@ssw0rd qwertyui qwerty123 qwertyuiop 1q2w3e4r
+    1q2w3e4r5t 1qaz2wsx zaq12wsx asdfghjk asdf1234 abcd1234 abc12345 abcdefgh iloveyou princess sunshine
+    football baseball superman batman123 welcome1 letmein1 trustno1 starwars dragon12 monkey12 master12
+    whatever computer internet freedom1 changeme fitplan1 fitplan123 gym12345 bodybuilding 1234qwer
+    aa123456 a1234567 a12345678 q1w2e3r4 123qweasd qweasdzxc 55555555 66666666 77777777 88888888
+    99999999 22222222 33333333 44444444 123123123 12344321 147258369 987654321 13579246 31415926""".split()  # noqa: SIM905  (easier to read as one block)
+)
+
+
+def strong_password(password: str) -> str:
+    """Rules for a new password, on top of 8-128 characters. Each message is also a key the app translates."""
+    if len(password.encode()) > 72:  # bcrypt's limit; an Arabic letter takes 2 bytes
+        raise ValueError("Password is too long")
+    if password.lower() in COMMON_PASSWORDS or len(set(password)) < 4:
+        raise ValueError("Password is too easy to guess")
+    return password
+
+
 class RegisterIn(BaseModel):
     email: EmailStr
     name: str = Field(min_length=1, max_length=80)
     password: str = Field(min_length=8, max_length=128)
     username: str | None = Field(default=None, max_length=21)
 
+    _check_password = field_validator("password")(strong_password)
+
+    @model_validator(mode="after")
+    def password_not_email(self):
+        if self.password.lower() in {str(self.email).lower(), str(self.email).split("@")[0].lower()}:
+            raise ValueError("Password is too easy to guess")
+        return self
+
 
 class LoginIn(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=1, max_length=128)
 
 
 class TokenOut(BaseModel):
@@ -36,6 +64,15 @@ class RecoverIn(BaseModel):
     email: EmailStr
     code: str = Field(min_length=12, max_length=40)
     new_password: str = Field(min_length=8, max_length=128)
+
+    _check_password = field_validator("new_password")(strong_password)
+
+
+class ChangePasswordIn(BaseModel):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+    _check_password = field_validator("new_password")(strong_password)
 
 
 class RecoveryCodeOut(BaseModel):
@@ -215,7 +252,7 @@ class TodayOut(BaseModel):
 
 
 class ExerciseAddIn(BaseModel):
-    exercise_key: str
+    exercise_key: str = Field(min_length=1, max_length=60)
     sets: int = Field(default=3, ge=1, le=15)
     reps: str = Field(default="8-12", min_length=1, max_length=20)
 
@@ -226,7 +263,7 @@ class ExerciseUpdateIn(BaseModel):
 
 
 class SetIn(BaseModel):
-    exercise_key: str
+    exercise_key: str = Field(min_length=1, max_length=60)
     set_number: int = Field(ge=1, le=20)
     weight_kg: float = Field(ge=0, le=600)
     reps: int = Field(ge=0, le=100)
@@ -236,7 +273,7 @@ class WorkoutLogIn(BaseModel):
     day: date
     plan_day_id: int | None = None
     notes: str | None = Field(default=None, max_length=500)
-    sets: list[SetIn] = Field(min_length=1)
+    sets: list[SetIn] = Field(min_length=1, max_length=200)
 
 
 class WorkoutLogOut(BaseModel):
@@ -263,8 +300,8 @@ class FoodIn(BaseModel):
     carbs: float = Field(ge=0, le=100)
     fat: float = Field(ge=0, le=100)
     serving_g: float = Field(default=100, gt=0, le=2000)
-    serving_ar: str = "100 غ"
-    serving_en: str = "100 g"
+    serving_ar: str = Field(default="100 غ", max_length=60)
+    serving_en: str = Field(default="100 g", max_length=60)
 
 
 class FoodOut(FoodIn):

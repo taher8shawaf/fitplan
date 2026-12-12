@@ -56,6 +56,28 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
   [terms of use](https://fitplan-iota-eight.vercel.app/welcome/terms.html)** in English and Arabic, linked from
   sign-up, Settings and the landing page.
 
+### Security
+
+- **Passwords:** bcrypt, at least 8 characters, and the most common passwords (or the email itself) are refused.
+  bcrypt reads only 72 bytes, so longer passwords get a clear message instead of a crash (an Arabic letter is
+  2 bytes).
+- **Guessing limits:** 5 wrong passwords for one account in 15 minutes, or 20 from one IP address, and sign-in waits
+  (`429` with `Retry-After`). The same applies to recovery codes (5 an hour), retyping the password in Settings,
+  and sign-ups (10 an hour per IP). Vercel runs many short-lived copies of the app, so the tries are counted in the
+  database, keyed by a one-way hash: no email or IP address is stored.
+- **Login tokens:** signed JWTs that expire after 7 days. Each user has a token version; changing the password,
+  resetting it with the recovery code, or "Sign out every other device" raises it, and every older token stops
+  working. A wrong email and a wrong password get the same message and take the same time.
+- **One user can't reach another's data:** every lookup checks the owner and answers `404` for someone else's
+  id. A test fills every table for one user and tries every endpoint with an id in its path as a second user:
+  nothing may change and none of the private text may come back.
+- **The browser:** a strict Content-Security-Policy only lets the app's own scripts run (inline scripts are allowed
+  by hash), so a name like `<img onerror=...>` stays text even if it slipped past the escaping. Also
+  `X-Frame-Options: DENY`, `nosniff`, HSTS, and `Cache-Control: no-store` on the API.
+- **The database:** on Supabase, Row Level Security is on for every table and the public API roles have no access.
+- **Secrets:** only in environment variables; the live server refuses to start without a strong `SECRET_KEY`.
+- **Libraries:** checked with `uvx pip-audit` (no known vulnerabilities as of December 2026).
+
 ### Landing page
 
 Visitors who are not signed in see a landing page at [`/welcome/`](https://fitplan-iota-eight.vercel.app/welcome/) that
@@ -132,6 +154,11 @@ tests/
 |---|---|---|
 | POST | `/api/auth/register` | Create an account |
 | POST | `/api/auth/login` | Get an access token |
+| POST | `/api/auth/recover` | New password with the recovery code |
+| POST | `/api/auth/password` | Change the password (signs out other devices) |
+| POST | `/api/auth/logout-all` | Sign out every other device |
+| POST | `/api/auth/recovery-code` | A new recovery code (needs the password) |
+| DELETE | `/api/auth/me` | Delete the account and all its data (needs the password) |
 | GET / PUT | `/api/profile` | Read or update your profile and targets |
 | POST | `/api/workouts/plan` | Generate a plan from training days |
 | POST | `/api/workouts/plan/custom` | Start an empty plan to build by hand |
