@@ -73,6 +73,9 @@ const I18N = {
     cat_veg: "خضار", cat_fruit: "فواكه", cat_nuts: "مكسرات وبذور", cat_fats: "زيوت وإضافات", cat_dishes: "أطباق",
     cat_fastfood: "وجبات سريعة", cat_snacks: "سناكات وحلويات", cat_drinks: "مشروبات", cat_supplements: "مكملات", cat_mine: "أكلاتي",
     approxNote: "قيم الأطباق تقريبية لأنها تختلف من مطبخ لمطبخ.", noFoodMatch: "ما لقينا شي. جرّب كلمة ثانية أو أضفه كأكل خاص.", proteinShort: "بروتين",
+    offline: "ما في اتصال بالإنترنت. تأكد من الشبكة وجرّب مرة ثانية.",
+    network: "ما قدرنا نوصل للسيرفر. جرّب مرة ثانية بعد شوي.",
+    serverError: "صار خطأ عندنا بالسيرفر، مو منك. جرّب مرة ثانية بعد شوي.",
     tapCheck: "اضغط ✓ بعد ما تخلص كل مجموعة", recentFoods: "أكلت قبل", serving: "حصة", total: "المجموع",
     markOne: "علّم مجموعة وحدة على الأقل ✓", warmupNote: "اقتراح",
     eatFor_cut: "عشان تنشّف، كُل", eatFor_maintain: "عشان تثبت على وزنك، كُل", eatFor_bulk: "عشان تضخّم، كُل",
@@ -224,6 +227,9 @@ const I18N = {
     cat_veg: "Vegetables", cat_fruit: "Fruit", cat_nuts: "Nuts & seeds", cat_fats: "Oils & extras", cat_dishes: "Dishes",
     cat_fastfood: "Fast food", cat_snacks: "Snacks & sweets", cat_drinks: "Drinks", cat_supplements: "Supplements", cat_mine: "My foods",
     approxNote: "Dish values are approximate: they vary from kitchen to kitchen.", noFoodMatch: "Nothing found. Try another word or add it as a custom food.", proteinShort: "protein",
+    offline: "You're offline. Check your connection and try again.",
+    network: "Couldn't reach the server. Try again in a moment.",
+    serverError: "Something went wrong on our side, not yours. Try again in a moment.",
     tapCheck: "Tap ✓ after you finish each set", recentFoods: "Recent", serving: "serving", total: "Total",
     markOne: "Check off at least one set ✓", warmupNote: "Suggested",
     eatFor_cut: "To lose fat, eat", eatFor_maintain: "To keep your weight, eat", eatFor_bulk: "To build muscle, eat",
@@ -356,20 +362,51 @@ function localISO(d = new Date()) {
 const pyWeekday = (iso) => (new Date(iso + "T12:00:00").getDay() + 6) % 7; // JS Sun=0 -> Python Mon=0
 
 // ---------------------------------------------------------------- api
-async function api(path, { method = "GET", body } = {}) {
+// Requests in flight; forms being submitted wait for them (see the submit guard below).
+let inflight = 0;
+const busyForms = new Set();
+function releaseForms() {
+  if (inflight) return;
+  busyForms.forEach((f) => delete f.dataset.busy);
+  busyForms.clear();
+}
+
+async function api(path, opts = {}) {
+  inflight++;
+  try { return await request(path, opts); } finally { inflight--; releaseForms(); }
+}
+
+async function request(path, { method = "GET", body } = {}) {
   const headers = { "Content-Type": "application/json" };
   if (state.token) headers.Authorization = `Bearer ${state.token}`;
-  const res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  let res;
+  try {
+    res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  } catch {
+    // fetch only rejects when the request never got an answer: offline, DNS, dropped connection
+    throw new Error(t(navigator.onLine === false ? "offline" : "network"));
+  }
   if (res.status === 401 && state.token) { logout(); throw new Error("unauthorized"); }
   if (res.status === 204) return null;
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const detail = data?.detail;
-    const msg = Array.isArray(detail) ? detail.map((d) => d.msg).join("، ") : detail || t("error");
+    const msg = Array.isArray(detail) ? detail.map((d) => d.msg).join("، ")
+      : detail || t(res.status >= 500 ? "serverError" : "error");
     const err = new Error(msg); err.status = res.status; throw err;
   }
   return data;
 }
+
+// A double tap on a save button would send the form twice. Ignore a submit while that form's
+// requests are still in flight; the guard lifts as soon as they finish.
+document.addEventListener("submit", (ev) => {
+  const form = ev.target;
+  if (form.dataset.busy) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+  form.dataset.busy = "1";
+  busyForms.add(form);
+  setTimeout(releaseForms, 0); // handlers that make no request release right away
+}, true);
 
 // Confetti from both bottom corners when a workout is saved (in the app's own colours).
 // Plain canvas, no library; skipped when the user prefers reduced motion.
@@ -1225,7 +1262,7 @@ function waterCard(w, day) {
   return `<div class="card water" id="water-card" data-day="${day}">
     <div class="card-head"><h2>${t("water")}</h2><span class="pill ${done ? "ok" : ""}"><bdi>${num(w.ml)} / ${num(w.goal_ml)}</bdi> ${t("ml")}</span></div>
     <div class="glasses">${Array.from({ length: glasses }, (_, i) => `<i class="${i < filled ? "on" : ""}"></i>`).join("")}</div>
-    ${done ? `<p class="sub" style="margin:0 0 10px;color:var(--water)">${t("waterGoalDone")}</p>` : ""}
+    ${done ? `<p class="sub" style="margin:0 0 10px;color:var(--water-ink)">${t("waterGoalDone")}</p>` : ""}
     <div class="water-btns">
       <button class="btn ghost small" data-action="water" data-ml="-250" aria-label="−250">−</button>
       <button class="btn small" data-action="water" data-ml="250">+ ${t("glass")} <bdi>250</bdi></button>
@@ -1910,8 +1947,8 @@ function targetsCards(p) {
   <div class="card">
     <h2>${t("carbsFat")}</h2>
     <div class="stats two">
-      <div class="stat"><div class="v" style="color:var(--carbs)">${num(T.carbs_g)} ${t("g")}</div><div class="l">${t("carbs")}<br>${t("carbsRest")}</div></div>
-      <div class="stat"><div class="v" style="color:var(--fat)">${num(T.fat_g)} ${t("g")}</div><div class="l">${t("fat")}<br>${tf("fatRange", { min: num(T.fat_min_g), max: num(T.fat_max_g) })}</div></div>
+      <div class="stat"><div class="v" style="color:var(--carbs-ink)">${num(T.carbs_g)} ${t("g")}</div><div class="l">${t("carbs")}<br>${t("carbsRest")}</div></div>
+      <div class="stat"><div class="v" style="color:var(--fat-ink)">${num(T.fat_g)} ${t("g")}</div><div class="l">${t("fat")}<br>${tf("fatRange", { min: num(T.fat_min_g), max: num(T.fat_max_g) })}</div></div>
     </div>
     <details style="margin-top:14px"><summary>${t("howCalc")}</summary>
       <div class="calc">

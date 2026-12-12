@@ -3,6 +3,7 @@
 Direction: **iron & chalk**. The interface borrows from the gym itself instead of generic app styling.
 
 ## Colour
+- Plate yellow and green are too pale to read as text on light surfaces, so text uses darker "ink" versions (`--carbs-ink`, `--fat-ink`, `--protein-ink`, `--water-ink`). Bars and fills keep the plate colours. In dark mode the ink versions equal the plate colours.
 - Dark mode text is a slightly dimmed chalk (#e2e6e1), and primary buttons and selected states are a dimmed chalk too (#d4dad3), so a dark screen has no pure-white glare.
 Colours come from competition weight plates, and every colour carries a meaning in the app:
 
@@ -48,3 +49,13 @@ Streaks get their own **flame orange** (`#e4560a` light, `#ff8a3d` dark), used o
 ## Writing
 - Plain verbs, sentence case, the user's words: "Save workout", "Copy yesterday".
 - Empty states say what to do next.
+
+## Checks (Impeccable audit, December 2026)
+- Impeccable's detector runs on every page as a logged-in user with real data, in Arabic dark and English light: 0 findings.
+- Touch targets are at least 44 px (WCAG asks for 24 px; 44 px is the comfortable size for a thumb). The +/- steppers are 32 px wide but 44 px tall, with space around them.
+- Inputs use 16 px text, so iOS does not zoom in when one is tapped.
+- Figures inside a panel are split by hairlines, not boxed, so there is never a card inside a card.
+- User text (names) wraps or clamps to two lines; nothing pushes the page sideways at 360 px.
+- A form can't be sent twice by a double tap: a submit is ignored while that form's requests are in flight.
+- Offline and server errors say what happened and what to do, in both languages.
+
