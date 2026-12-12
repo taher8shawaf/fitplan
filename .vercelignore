@@ -1,0 +1,7 @@
+# Files for working on the code, not for running the app.
+# Keeps them out of the Vercel deployment so the server stays small and starts fast.
+.claude/
+skills-lock.json
+tests/
+docs/
+scripts/
