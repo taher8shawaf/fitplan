@@ -78,7 +78,14 @@ def update_social_settings(data: SocialSettingsIn, user: CurrentUser, session: S
     session.add(user)
     session.commit()
     session.refresh(user)
-    return UserOut(id=user.id, email=user.email, name=user.name, username=user.username, is_private=user.is_private)
+    return UserOut(
+        id=user.id,
+        email=user.email,
+        name=user.name,
+        username=user.username,
+        is_private=user.is_private,
+        has_recovery_code=bool(user.recovery_hash),
+    )
 
 
 # ---------- people ----------

@@ -160,6 +160,24 @@ p, li, .sub { text-wrap: pretty; }
 .btn:disabled { opacity: .4; cursor: default; }
 .btn.block { width: 100%; }
 .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.btn.danger.armed { background: var(--danger); color: #fff; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-row .btn { flex: 1 1 140px; }
+
+/* account: recovery code and deletion */
+.forgot-link { margin-top: 8px; font-size: var(--t-sm); }
+.legal-line { text-align: center; font-size: var(--t-sm); margin: 14px 0 0; }
+.legal-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.recover-title { font-size: var(--t-2xl); margin: 18px 0 6px; }
+.code-input { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.code-box { font: 600 clamp(22px, 7vw, 30px)/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .1em; text-align: center; padding: 18px 12px; margin: 16px 0; border: 1px dashed var(--border); border-radius: var(--r-md); background: var(--surface-2); user-select: all; overflow-wrap: anywhere; }
+.stack-form { display: grid; gap: 10px; }
+.stack-form h3 { margin-top: 4px; }
+.stack-form p { margin: 0; }
+.stack-form .field, .stack-form .error { margin: 0; }
+.note-warn { color: var(--text); background: color-mix(in oklab, var(--flame) 14%, transparent); border-radius: var(--r-sm); padding: 10px 12px; font-size: var(--t-sm); }
+.danger-zone { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
 .btn.ghost:hover { background: var(--tint); }
 .btn.small { min-height: 44px; padding: 7px 14px; font-size: var(--t-sm); border-radius: var(--r-sm); }
 .icon-btn { background: none; border: 0; color: var(--muted); cursor: pointer; min-width: 44px; min-height: 44px; border-radius: var(--r-sm); font-size: 15px; line-height: 1; }

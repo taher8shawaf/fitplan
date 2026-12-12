@@ -73,6 +73,18 @@ const I18N = {
     cat_veg: "خضار", cat_fruit: "فواكه", cat_nuts: "مكسرات وبذور", cat_fats: "زيوت وإضافات", cat_dishes: "أطباق",
     cat_fastfood: "وجبات سريعة", cat_snacks: "سناكات وحلويات", cat_drinks: "مشروبات", cat_supplements: "مكملات", cat_mine: "أكلاتي",
     approxNote: "قيم الأطباق تقريبية لأنها تختلف من مطبخ لمطبخ.", noFoodMatch: "ما لقينا شي. جرّب كلمة ثانية أو أضفه كأكل خاص.", proteinShort: "بروتين",
+    forgotPassword: "نسيت كلمة السر؟", recoverTitle: "رجّع حسابك", recoverHint: "اكتب إيميلك وكود الاسترجاع يلي حفظته وقت عملت الحساب، واختار كلمة سر جديدة.",
+    recoveryCode: "كود الاسترجاع", newPassword: "كلمة السر الجديدة", setNewPassword: "احفظ كلمة السر الجديدة", backToLogin: "رجوع لتسجيل الدخول",
+    noCodeHelp: "ما عندك الكود؟ للأسف ما منقدر نرجّع الحساب بدونه، لأننا ما منبعت إيميلات. فيك تعمل حساب جديد.",
+    saveCodeTitle: "احفظ كود الاسترجاع", codeAfterSignup: "حسابك جاهز.", codeAfterReset: "تغيّرت كلمة السر، والكود القديم ما عاد يشتغل.", codeAfterNew: "هاد كودك الجديد، والقديم ما عاد يشتغل.",
+    saveCodeHint: "إذا نسيت كلمة السر، هالكود بيخليك تختار وحدة جديدة. بيشتغل مرة وحدة وما منقدر نعرضه مرة ثانية، فخذله صورة شاشة أو اكتبه.",
+    copyCode: "انسخ الكود", codeSaved: "حفظته", codeCopied: "تم نسخ الكود",
+    wrongPassword: "كلمة السر غلط.", wrongCode: "الإيميل أو كود الاسترجاع غلط. تأكد من الكود يلي حفظته.",
+    accountTitle: "الحساب", codeHave: "عندك كود استرجاع. إذا عملت كود جديد، القديم بيوقف.", codeMissing: "ما عندك كود استرجاع. اعمل واحد هلق حتى ترجع لحسابك إذا نسيت كلمة السر.",
+    newCode: "اعمل كود جديد", makeCode: "اعمل كود استرجاع",
+    deleteTitle: "حذف الحساب", deleteHint: "بيحذف حسابك وجدولك وتمارينك وأكلك وستريكك نهائياً. ما في رجعة.",
+    deleteAccount: "احذف حسابي", deleteConfirm: "اضغط مرة ثانية للحذف النهائي", accountDeleted: "انحذف حسابك",
+    termsLink: "شروط الاستخدام", privacyLink: "سياسة الخصوصية", agreeTerms: "بإنشاء الحساب بتوافق على {terms} و{privacy}.", legalLine: "{privacy}، {terms}",
     offline: "ما في اتصال بالإنترنت. تأكد من الشبكة وجرّب مرة ثانية.",
     network: "ما قدرنا نوصل للسيرفر. جرّب مرة ثانية بعد شوي.",
     serverError: "صار خطأ عندنا بالسيرفر، مو منك. جرّب مرة ثانية بعد شوي.",
@@ -227,6 +239,18 @@ const I18N = {
     cat_veg: "Vegetables", cat_fruit: "Fruit", cat_nuts: "Nuts & seeds", cat_fats: "Oils & extras", cat_dishes: "Dishes",
     cat_fastfood: "Fast food", cat_snacks: "Snacks & sweets", cat_drinks: "Drinks", cat_supplements: "Supplements", cat_mine: "My foods",
     approxNote: "Dish values are approximate: they vary from kitchen to kitchen.", noFoodMatch: "Nothing found. Try another word or add it as a custom food.", proteinShort: "protein",
+    forgotPassword: "Forgot your password?", recoverTitle: "Get back into your account", recoverHint: "Enter your email, the recovery code you saved when you signed up, and a new password.",
+    recoveryCode: "Recovery code", newPassword: "New password", setNewPassword: "Save the new password", backToLogin: "Back to sign in",
+    noCodeHelp: "No code? We can't recover the account without it, because FitPlan sends no emails. You can make a new account.",
+    saveCodeTitle: "Save your recovery code", codeAfterSignup: "Your account is ready.", codeAfterReset: "Your password is changed, and the old code no longer works.", codeAfterNew: "This is your new code; the old one no longer works.",
+    saveCodeHint: "If you forget your password, this code lets you set a new one. It works once and can't be shown again, so take a screenshot or write it down.",
+    copyCode: "Copy the code", codeSaved: "I saved it", codeCopied: "Code copied",
+    wrongPassword: "Wrong password.", wrongCode: "Wrong email or recovery code. Check the code you saved.",
+    accountTitle: "Account", codeHave: "You have a recovery code. Making a new one stops the old one.", codeMissing: "You have no recovery code. Make one now so you can get back in if you forget your password.",
+    newCode: "Make a new code", makeCode: "Make a recovery code",
+    deleteTitle: "Delete account", deleteHint: "Deletes your account, plan, workouts, meals and streaks for good. This can't be undone.",
+    deleteAccount: "Delete my account", deleteConfirm: "Tap again to delete for good", accountDeleted: "Your account is deleted",
+    termsLink: "Terms of use", privacyLink: "Privacy policy", agreeTerms: "By signing up you agree to the {terms} and the {privacy}.", legalLine: "{privacy}, {terms}",
     offline: "You're offline. Check your connection and try again.",
     network: "Couldn't reach the server. Try again in a moment.",
     serverError: "Something went wrong on our side, not yours. Try again in a moment.",
@@ -540,6 +564,7 @@ async function render() {
 const ARABIC_LETTERS = /[\u0600-\u06FF]/;
 
 function renderAuth() {
+  if (state.authMode === "recover") return renderRecover();
   const reg = state.authMode === "register";
   $app.innerHTML = `<div class="shell"><div style="display:flex;justify-content:flex-end">${topActions()}</div>
     <div class="auth">
@@ -554,9 +579,11 @@ function renderAuth() {
         <div class="field"><label for="auth-pw">${t("password")}</label>
           <div class="pw-wrap" dir="ltr"><input class="input" id="auth-pw" name="password" type="password" required minlength="${reg ? 8 : 1}" autocomplete="${reg ? "new-password" : "current-password"}" dir="ltr">
             <button type="button" class="pw-toggle" data-action="toggle-pw" aria-pressed="false">${t("showPassword")}</button></div>
-          <p class="pw-warn" id="pw-warn" hidden>${t("arabicPassword")}</p></div>
+          <p class="pw-warn" id="pw-warn" hidden>${t("arabicPassword")}</p>
+          ${reg ? "" : `<button type="button" class="link forgot-link" data-action="auth-recover">${t("forgotPassword")}</button>`}</div>
         <div class="error" id="auth-error"></div>
         <button class="btn block" type="submit">${reg ? t("register") : t("login")}</button>
+        ${reg ? `<p class="sub legal-line">${legalLinks("agreeTerms")}</p>` : ""}
       </form>
       <div class="switch">${reg ? t("haveAccount") : t("noAccount")}
         <button class="link" data-action="auth-switch">${reg ? t("login") : t("register")}</button></div>
@@ -573,9 +600,59 @@ function renderAuth() {
       const res = await api(`/api/auth/${reg ? "register" : "login"}`, { method: "POST", body: f });
       state.token = res.access_token; store.set("token", res.access_token);
       state.tab = reg ? "profile" : "today";
-      render();
+      await render();
+      if (res.recovery_code) showRecoveryCode(res.recovery_code, "codeAfterSignup");
     } catch (e) { document.getElementById("auth-error").textContent = e.message; }
   };
+}
+
+// A forgotten password: the email, the recovery code saved at sign-up, and a new password.
+function renderRecover() {
+  $app.innerHTML = `<div class="shell"><div style="display:flex;justify-content:flex-end">${topActions()}</div>
+    <div class="auth">
+      ${brand()}
+      <h1 class="recover-title">${t("recoverTitle")}</h1>
+      <p class="sub">${t("recoverHint")}</p>
+      <form id="recover-form" class="auth-form">
+        <div class="field"><label for="rc-email">${t("email")}</label><input class="input" id="rc-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+        <div class="field"><label for="rc-code">${t("recoveryCode")}</label><input class="input code-input" id="rc-code" name="code" required minlength="12" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="XXXX-XXXX-XXXX"></div>
+        <div class="field"><label for="rc-pw">${t("newPassword")}</label><input class="input" id="rc-pw" name="new_password" type="password" required minlength="8" autocomplete="new-password" dir="ltr">
+          <p class="pw-warn" id="pw-warn" hidden>${t("arabicPassword")}</p></div>
+        <div class="error" id="auth-error"></div>
+        <button class="btn block" type="submit">${t("setNewPassword")}</button>
+      </form>
+      <div class="switch"><button class="link" data-action="auth-login">${t("backToLogin")}</button></div>
+      <p class="sub legal-line">${t("noCodeHelp")}</p>
+    </div></div>`;
+  document.getElementById("rc-pw").addEventListener("input", (ev) => {
+    document.getElementById("pw-warn").hidden = !ARABIC_LETTERS.test(ev.target.value);
+  });
+  document.getElementById("recover-form").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(ev.target));
+    f.email = f.email.trim();
+    try {
+      const res = await api("/api/auth/recover", { method: "POST", body: f });
+      state.token = res.access_token; store.set("token", res.access_token);
+      state.authMode = "login"; state.tab = "today";
+      await render();
+      showRecoveryCode(res.recovery_code, "codeAfterReset");
+    } catch (e) { document.getElementById("auth-error").textContent = e.status === 401 ? t("wrongCode") : e.message; }
+  };
+}
+
+const legalLinks = (key) => tf(key, {
+  terms: `<a href="/welcome/terms.html" target="_blank" rel="noopener">${t("termsLink")}</a>`,
+  privacy: `<a href="/welcome/privacy.html" target="_blank" rel="noopener">${t("privacyLink")}</a>`,
+});
+
+// The one time a recovery code is shown: after sign-up, after a reset, or when a new one is made.
+function showRecoveryCode(code, introKey) {
+  openSheet(`<h2>${t("saveCodeTitle")}</h2>
+    <p class="sub">${t(introKey)} ${t("saveCodeHint")}</p>
+    <div class="code-box" dir="ltr" id="code-box">${esc(code)}</div>
+    <div class="btn-row"><button class="btn ghost" data-action="copy-code" data-code="${esc(code)}">${t("copyCode")}</button>
+      <button class="btn" data-action="close-sheet">${t("codeSaved")}</button></div>`);
 }
 
 // ---------------------------------------------------------------- today
@@ -879,6 +956,31 @@ const afterRender = {
     };
   },
   profile() {
+    const codeForm = document.getElementById("code-form");
+    if (codeForm) codeForm.onsubmit = async (ev) => {
+      ev.preventDefault();
+      try {
+        const res = await api("/api/auth/recovery-code", { method: "POST", body: Object.fromEntries(new FormData(codeForm)) });
+        state.user.has_recovery_code = true;
+        await render();
+        showRecoveryCode(res.recovery_code, "codeAfterNew");
+      } catch (e) { document.getElementById("code-error").textContent = e.status === 403 ? t("wrongPassword") : e.message; }
+    };
+    const delForm = document.getElementById("delete-form");
+    if (delForm) delForm.onsubmit = async (ev) => {
+      ev.preventDefault();
+      const btn = document.getElementById("delete-btn");
+      // two steps: the first tap arms the button, the second deletes
+      if (!btn.classList.contains("armed")) { btn.classList.add("armed"); btn.textContent = t("deleteConfirm"); return; }
+      try {
+        await api("/api/auth/me", { method: "DELETE", body: Object.fromEntries(new FormData(delForm)) });
+        logout();
+        toast(t("accountDeleted"));
+      } catch (e) {
+        document.getElementById("delete-error").textContent = e.status === 403 ? t("wrongPassword") : e.message;
+        btn.classList.remove("armed"); btn.textContent = t("deleteAccount");
+      }
+    };
     const social = document.getElementById("social-form");
     if (social) social.onsubmit = async (ev) => {
       ev.preventDefault();
@@ -2182,9 +2284,34 @@ function profileForm(p) {
     </form>`;
 }
 
+// Recovery code and account deletion. Both ask for the password: a phone left unlocked is not enough.
+function accountCard() {
+  const has = state.user.has_recovery_code;
+  return `<div class="card">
+    <h2>${t("accountTitle")}</h2>
+    <form id="code-form" class="stack-form">
+      <h3>${t("recoveryCode")}</h3>
+      <p class="${has ? "sub" : "note-warn"}">${t(has ? "codeHave" : "codeMissing")}</p>
+      <div class="field"><label for="code-pw">${t("password")}</label><input class="input" id="code-pw" name="password" type="password" required autocomplete="current-password" dir="ltr"></div>
+      <div class="error" id="code-error"></div>
+      <button class="btn ghost block" type="submit">${t(has ? "newCode" : "makeCode")}</button>
+    </form>
+    <form id="delete-form" class="stack-form danger-zone">
+      <h3>${t("deleteTitle")}</h3>
+      <p class="sub">${t("deleteHint")}</p>
+      <div class="field"><label for="del-pw">${t("password")}</label><input class="input" id="del-pw" name="password" type="password" required autocomplete="current-password" dir="ltr"></div>
+      <div class="error" id="delete-error"></div>
+      <button class="btn danger block" type="submit" id="delete-btn">${t("deleteAccount")}</button>
+    </form>
+  </div>`;
+}
+
 function renderProfilePage(p, tab, data) {
   if (!p) {
-    return `<h1>${t("profile")}</h1><p class="sub">${t("setupProfile")}</p>${profileForm(null)}`;
+    // no profile yet: the form first, but the account controls and sign-out stay reachable
+    return `<h1>${t("profile")}</h1><p class="sub">${t("setupProfile")}</p>${profileForm(null)}${accountCard()}
+      <button class="btn ghost block" data-action="logout">${t("logout")}</button>
+      <p class="sub legal-line">${legalLinks("legalLine")}</p>`;
   }
   const tabs = `<div class="segmented page-seg three">${["progress", "targets", "settings"].map((k) =>
     `<button class="${tab === k ? "on" : ""}" data-action="profile-tab" data-tab-id="${k}">${t(k + "Tab")}</button>`).join("")}</div>`;
@@ -2200,8 +2327,10 @@ function renderProfilePage(p, tab, data) {
         <input type="checkbox" name="is_private" ${state.user.is_private ? "checked" : ""}><i class="switch-ui"></i></label>
       <button class="btn block ghost" type="submit">${t("save")}</button>
     </form>
+    ${accountCard()}
     <p class="sub" style="text-align:center;margin:4px 0 12px"><span dir="ltr">${esc(state.user.email)}</span></p>
-    <button class="btn ghost block" data-action="logout">${t("logout")}</button>`;
+    <button class="btn ghost block" data-action="logout">${t("logout")}</button>
+    <p class="sub legal-line">${legalLinks("legalLine")}</p>`;
 }
 
 // ---------------------------------------------------------------- events
@@ -2368,6 +2497,12 @@ document.addEventListener("click", async (ev) => {
       el.textContent = show ? t("hidePassword") : t("showPassword");
     }
     else if (a === "auth-switch") { state.authMode = state.authMode === "login" ? "register" : "login"; render(); }
+    else if (a === "auth-recover") { state.authMode = "recover"; render(); }
+    else if (a === "auth-login") { state.authMode = "login"; render(); }
+    else if (a === "copy-code") {
+      try { await navigator.clipboard.writeText(el.dataset.code); toast(t("codeCopied")); }
+      catch { const box = document.getElementById("code-box"); getSelection().selectAllChildren(box); }
+    }
     else if (a === "logout") logout();
     else if (a === "pick-day") {
       const d = Number(el.dataset.day);

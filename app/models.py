@@ -42,6 +42,7 @@ class User(SQLModel, table=True):
     hashed_password: str
     username: str | None = Field(default=None, index=True, unique=True)  # public @handle
     is_private: bool = False  # hide workouts from everyone else
+    recovery_hash: str | None = None  # bcrypt hash of the one-time code that resets a forgotten password
     created_at: datetime = Field(default_factory=utcnow)
 
 

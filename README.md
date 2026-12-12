@@ -43,6 +43,19 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
 - **Easy on the eyes.** An "iron & chalk" design: colours taken from competition weight plates, each with one meaning (red protein, yellow carbs, green fat, blue water), light and dark themes, large touch targets. See [docs/DESIGN.md](docs/DESIGN.md).
 - **Bilingual UI.** Full Arabic (RTL) and English (LTR), switchable at any time. Numbers always use Western digits (0-9) for readability. Works on mobile and can be installed as a PWA.
 
+### Accounts and privacy
+
+- **Forgot password, without email.** At sign-up every user gets a one-time recovery code
+  (`K7QM-2XWD-RP9F`, about 59 bits). It resets the password at "Forgot your password?", and a new code replaces it.
+  Only a bcrypt hash is stored. A new code can be made in Settings with the password.
+- **Delete account.** Settings, then Delete account (password and a second tap) removes the user and every row that
+  belongs to them, across 20 tables, children before parents. A test fills every table for two users, deletes one
+  and checks nothing of theirs is left and the other is untouched; another fails if a new table points at a user and
+  the deletion misses it.
+- **[Privacy policy](https://fitplan-iota-eight.vercel.app/welcome/privacy.html) and
+  [terms of use](https://fitplan-iota-eight.vercel.app/welcome/terms.html)** in English and Arabic, linked from
+  sign-up, Settings and the landing page.
+
 ### Landing page
 
 Visitors who are not signed in see a landing page at [`/welcome/`](https://fitplan-iota-eight.vercel.app/welcome/) that

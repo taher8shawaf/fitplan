@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FitPlan: privacy policy</title>
+<meta name="description" content="What FitPlan stores about you, where it is kept, who sees it and how to delete it.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eceeeb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="bar"><a class="logo" href="./"><img src="favicon.svg" alt="" width="28" height="28">FitPlan</a><a href="#ar" lang="ar">العربية</a></header>
+<main>
+<article lang="en">
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated 13 December 2026</p>
+  <p>FitPlan is a free gym and food planner, run as a personal open-source project. This page says what it stores about you, why, where, and how to delete it. The code is public on <a href="https://github.com/taher8shawaf/fitplan">GitHub</a>, so you can check every line of it.</p>
+
+  <h2>What FitPlan stores</h2>
+  <ul>
+    <li><b>Your account:</b> name, email, username, and your password and recovery code as bcrypt hashes (never in plain text).</li>
+    <li><b>Your profile:</b> sex, age, height, weight, activity level and goal, used to work out your calories and protein.</li>
+    <li><b>Your training:</b> your plan, the workouts you log, each set's weight and reps, and your own exercises.</li>
+    <li><b>Your food:</b> the meals you log, your own foods, recipes and saved meals, water and weight entries.</li>
+    <li><b>Friends:</b> who you follow, likes, nudges, and whether your profile is private.</li>
+    <li><b>The coach:</b> the messages you send the AI coach and its answers.</li>
+  </ul>
+  <p>It stores nothing else: no location, no contacts, no device ID, no analytics and no ads.</p>
+
+  <h2>Where it is kept</h2>
+  <p>The database runs on Supabase in Frankfurt, Germany. The app runs on Vercel, also in Frankfurt; Vercel keeps a short request log (about an hour) to run the service. The app loads its fonts from Google Fonts, which sees your IP address when it sends them.</p>
+
+  <h2>Who sees what</h2>
+  <ul>
+    <li>Other users can find you by name or username and see your streak. They see your workouts unless you turn on a private profile in Settings.</li>
+    <li>Your food, weight, profile numbers, recovery code and coach chat are never shown to anyone else.</li>
+    <li>When you use the AI coach, your message and a summary of your profile, plan and recent training are sent to an AI model through Vercel AI Gateway to write the answer.</li>
+    <li>FitPlan never sells or rents your data and shares it with no one else.</li>
+  </ul>
+
+  <h2>In your browser</h2>
+  <p>FitPlan keeps your sign-in token, theme and language in your browser's local storage. It sets no cookies.</p>
+
+  <h2>Deleting your data</h2>
+  <p>In the app, open Profile, then Settings, then Delete account. Your account and everything listed above are deleted from the database at once, and it can't be undone. To get a copy of your data first, or for any other request, <a href="https://github.com/taher8shawaf/fitplan/issues">open an issue on GitHub</a>.</p>
+
+  <h2>Age</h2>
+  <p>FitPlan is for people aged 16 and over.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version is posted here with a new date.</p>
+</article>
+
+<article lang="ar" dir="rtl" id="ar">
+  <h1>سياسة الخصوصية</h1>
+  <p class="meta">آخر تحديث: 13 ديسمبر 2026</p>
+  <p>FitPlan تطبيق مجاني لجدول الجيم والأكل، وهو مشروع شخصي مفتوح المصدر. هالصفحة بتشرح شو بيحفظ عنك، وليش، ووين، وكيف تحذفه. الكود موجود على <a href="https://github.com/taher8shawaf/fitplan">GitHub</a>، فيك تتأكد من كل سطر فيه.</p>
+
+  <h2>شو بيحفظ التطبيق</h2>
+  <ul>
+    <li><b>حسابك:</b> الاسم والإيميل واسم المستخدم، وكلمة السر وكود الاسترجاع كتشفير bcrypt (أبداً مو كنص عادي).</li>
+    <li><b>ملفك:</b> الجنس والعمر والطول والوزن والنشاط والهدف، لحساب سعراتك وبروتينك.</li>
+    <li><b>تمرينك:</b> جدولك، والتمارين يلي بتسجلها، والوزن والتكرار لكل مجموعة، وتمارينك الخاصة.</li>
+    <li><b>أكلك:</b> الوجبات يلي بتسجلها، وأكلاتك الخاصة ووصفاتك ووجباتك المحفوظة، والمي والوزن.</li>
+    <li><b>الأصحاب:</b> مين بتتابع، والإعجابات، والتنبيهات، وإذا ملفك خاص.</li>
+    <li><b>المدرب:</b> الرسائل يلي بتبعتها للمدرب الذكي وردوده.</li>
+  </ul>
+  <p>وما بيحفظ شي غير هيك: لا موقعك، ولا جهات اتصالك، ولا رقم جهازك، ولا إحصائيات تتبع، ولا إعلانات.</p>
+
+  <h2>وين بتنحفظ</h2>
+  <p>قاعدة البيانات على Supabase بفرانكفورت بألمانيا. التطبيق شغّال على Vercel بفرانكفورت كمان، وVercel بيحفظ سجل قصير للطلبات (حوالي ساعة) ليشغّل الخدمة. التطبيق بيحمّل خطوطه من Google Fonts، فجوجل بتشوف عنوان IP تبعك وقت ترسل الخطوط.</p>
+
+  <h2>مين بيشوف شو</h2>
+  <ul>
+    <li>المستخدمين التانيين بيقدروا يلاقوك بالاسم أو اسم المستخدم ويشوفوا الستريك تبعك، وبيشوفوا تمارينك إلا إذا شغّلت "الملف الخاص" من الإعدادات.</li>
+    <li>أكلك ووزنك وأرقام ملفك وكود الاسترجاع ومحادثة المدرب ما بتنعرض لحدا أبداً.</li>
+    <li>لما تستخدم المدرب الذكي، رسالتك وملخص عن ملفك وجدولك وتمارينك الأخيرة بينبعتوا لنموذج ذكاء اصطناعي عن طريق Vercel AI Gateway ليكتب الرد.</li>
+    <li>FitPlan ما بيبيع ولا بيأجّر بياناتك، وما بيشاركها مع حدا تاني.</li>
+  </ul>
+
+  <h2>بمتصفحك</h2>
+  <p>التطبيق بيحفظ رمز تسجيل الدخول والمظهر واللغة بذاكرة المتصفح المحلية، وما بيستخدم كوكيز.</p>
+
+  <h2>حذف بياناتك</h2>
+  <p>من التطبيق: ملفي، ثم الإعدادات، ثم "احذف حسابي". حسابك وكل شي مذكور فوق بينحذف من قاعدة البيانات فوراً، وما في رجعة. إذا بدك نسخة من بياناتك قبل، أو عندك أي طلب، <a href="https://github.com/taher8shawaf/fitplan/issues">افتح طلب على GitHub</a>.</p>
+
+  <h2>العمر</h2>
+  <p>FitPlan للناس يلي عمرهم 16 سنة أو أكثر.</p>
+
+  <h2>التغييرات</h2>
+  <p>إذا تغيّرت هالسياسة، النسخة الجديدة بتنحط هون مع تاريخ جديد.</p>
+</article>
+</main>
+<footer class="foot"><a href="./">FitPlan</a> <a href="terms.html">Terms of use</a> <a href="/?login">Sign in</a></footer>
+</body>
+</html>
