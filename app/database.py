@@ -1,7 +1,9 @@
+import time
 from collections.abc import Generator
 
 from sqlalchemy import event, inspect, text
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import IntegrityError, ProgrammingError
 from sqlalchemy.pool import NullPool
 from sqlmodel import Session, SQLModel, create_engine
 
@@ -38,6 +40,19 @@ engine = make_engine(settings.database_url)
 
 
 def init_db() -> None:
+    """Create and update the tables. Vercel may start several copies of the app at the same moment, and
+    two of them can race to add the same table or column; the loser just tries again, by then it exists."""
+    for attempt in range(3):
+        try:
+            _init_db()
+            return
+        except (ProgrammingError, IntegrityError):
+            if attempt == 2:
+                raise
+            time.sleep(1 + attempt)
+
+
+def _init_db() -> None:
     from app import models  # noqa: F401  (register tables)
 
     SQLModel.metadata.create_all(engine)
@@ -78,7 +93,9 @@ def _add_missing_columns() -> None:
             existing = {c["name"] for c in inspector.get_columns(table)}
             for name, sql_type in columns.items():
                 if name not in existing:
-                    conn.execute(text(f'ALTER TABLE "{table}" ADD COLUMN {name} {sql_type}'))
+                    # IF NOT EXISTS (Postgres only): another copy of the app may have just added it
+                    guard = "IF NOT EXISTS " if engine.dialect.name == "postgresql" else ""
+                    conn.execute(text(f'ALTER TABLE "{table}" ADD COLUMN {guard}{name} {sql_type}'))
         conn.execute(text('CREATE UNIQUE INDEX IF NOT EXISTS ix_user_username ON "user" (username)'))
         for table, column in NEW_FK_INDEXES:
             conn.execute(text(f"CREATE INDEX IF NOT EXISTS ix_{table}_{column} ON {table} ({column})"))
