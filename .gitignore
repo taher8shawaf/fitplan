@@ -7,3 +7,6 @@ venv/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+# the Taste skill's working files for the landing page (checker shots, history, Chrome profiles)
+landing/.taste-skill/
+landing/shots/

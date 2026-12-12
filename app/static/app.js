@@ -325,7 +325,8 @@ const state = {
   theme: store.get("theme") || (window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark"),
   token: store.get("token"),
   tab: "today",
-  authMode: "login",
+  // the landing page's "Start your plan" opens sign-up (/?signup), its "Sign in" opens sign-in (/?login)
+  authMode: new URLSearchParams(location.search).has("signup") ? "register" : "login",
   editDay: null,
   // today's "machine taken" swaps: { "<date>:<plan exercise id>": swap }
   swaps: (() => { try { return JSON.parse(localStorage.getItem("swaps")) || {}; } catch { return {}; } })(),

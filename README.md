@@ -43,6 +43,15 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
 - **Easy on the eyes.** An "iron & chalk" design: colours taken from competition weight plates, each with one meaning (red protein, yellow carbs, green fat, blue water), light and dark themes, large touch targets. See [docs/DESIGN.md](docs/DESIGN.md).
 - **Bilingual UI.** Full Arabic (RTL) and English (LTR), switchable at any time. Numbers always use Western digits (0-9) for readability. Works on mobile and can be installed as a PWA.
 
+### Landing page
+
+Visitors who are not signed in see a landing page at [`/welcome/`](https://fitplan-iota-eight.vercel.app/welcome/) that
+explains the app and links to sign-up and sign-in. It lives in `landing/` as plain HTML and CSS, built with the
+[Taste skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) and checked by its gate: layout at
+five screen sizes, copy, contrast, keyboard access and speed. It shows FitPlan's real screens drawn as live HTML, with
+numbers taken from the app (102 exercises, 224 foods, the gym-swap weights). Only the 22 kit files it loads are kept,
+and the fonts are served from the folder, so the page makes no third-party requests.
+
 ### Tech stack
 | Layer | Tools |
 |---|---|

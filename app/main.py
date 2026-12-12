@@ -12,6 +12,8 @@ from app.routers import auth, coach, meal_planner, meals, profile, progress, soc
 from app.seed import seed_foods
 
 STATIC_DIR = Path(__file__).parent / "static"
+# The public landing page (landing/index.html), built with the Taste skill. Logged-out visitors land on it.
+LANDING_DIR = Path(__file__).parent.parent / "landing"
 
 
 @asynccontextmanager
@@ -47,6 +49,7 @@ def health():
 
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/welcome", StaticFiles(directory=LANDING_DIR, html=True), name="welcome")
 
 
 def _versioned_index() -> str:
