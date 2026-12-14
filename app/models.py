@@ -41,6 +41,9 @@ class User(SQLModel, table=True):
     name: str
     hashed_password: str
     username: str | None = Field(default=None, index=True, unique=True)  # public @handle
+    # The username as it reads at a glance (no . or _, 0 as o, 1 as l), also unique: nobody can take
+    # "taher_8" or "tahe1" when "taher8" or "tahel" exists, so nobody can pass for someone else.
+    username_key: str | None = Field(default=None, index=True, unique=True)
     is_private: bool = False  # hide workouts from everyone else
     # Forgotten password: a 6-digit code sent by email, kept only as a bcrypt hash, for 15 minutes and 5 tries.
     reset_code_hash: str | None = None

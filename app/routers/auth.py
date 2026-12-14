@@ -3,6 +3,7 @@ import random
 import time
 
 from fastapi import APIRouter, HTTPException, Request, status
+from sqlalchemy.exc import IntegrityError
 from sqlmodel import select
 
 from app.deps import CurrentUser, SessionDep
@@ -12,7 +13,7 @@ from app.security import create_access_token, hash_password, verify_password
 from app.services import mailer
 from app.services import ratelimit as rl
 from app.services.account import check_reset_code, clear_reset, delete_account, start_reset
-from app.services.social import normalize_username, unique_username, valid_username
+from app.services.social import normalize_username, set_username, unique_username, username_taken, valid_username
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 log = logging.getLogger("fitplan.auth")
@@ -50,13 +51,18 @@ def register(data: RegisterIn, request: Request, session: SessionDep):
         username = normalize_username(data.username)
         if not valid_username(username):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Username: 3-20 letters, numbers, _ or .")
-        if session.exec(select(User).where(User.username == username)).first():
+        if username_taken(session, username):
             raise HTTPException(status.HTTP_409_CONFLICT, "Username already taken")
     else:
         username = unique_username(session, email.split("@")[0])
-    user = User(email=email, name=data.name.strip(), hashed_password=hash_password(data.password), username=username)
+    user = User(email=email, name=data.name.strip(), hashed_password=hash_password(data.password))
+    set_username(user, username)
     session.add(user)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError:  # two sign-ups with the same email or username in the same second
+        session.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "Email or username already taken") from None
     session.refresh(user)
     return TokenOut(access_token=token_for(user))
 

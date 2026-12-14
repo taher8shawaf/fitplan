@@ -73,6 +73,7 @@ NEW_COLUMNS = {
         "reset_attempts": "INTEGER NOT NULL DEFAULT 0",
         "token_version": "INTEGER NOT NULL DEFAULT 0",
         "notifications_seen_at": "TIMESTAMP WITH TIME ZONE",
+        "username_key": "VARCHAR",
     },
     "food": {"kind": "VARCHAR NOT NULL DEFAULT 'food'", "category": "VARCHAR NOT NULL DEFAULT ''"},
     "profile": {"tdee_override": "INTEGER"},
@@ -103,6 +104,8 @@ def _add_missing_columns() -> None:
         for table, column in NEW_FK_INDEXES:
             conn.execute(text(f"CREATE INDEX IF NOT EXISTS ix_{table}_{column} ON {table} ({column})"))
     _backfill_usernames()
+    with engine.begin() as conn:  # after the backfill, so every user already has a key
+        conn.execute(text('CREATE UNIQUE INDEX IF NOT EXISTS ix_user_username_key ON "user" (username_key)'))
     with engine.begin() as conn:  # older versions saved this default with Arabic-Indic digits
         conn.execute(text("UPDATE food SET serving_ar = '100 غ' WHERE serving_ar = '١٠٠ غ'"))
 
@@ -111,13 +114,17 @@ def _backfill_usernames() -> None:
     from sqlmodel import select
 
     from app.models import User
-    from app.services.social import unique_username
+    from app.services.social import set_username, unique_username, username_key
 
     with Session(engine) as session:
         for user in list(session.exec(select(User).where(User.username == None))):  # noqa: E711
-            user.username = unique_username(session, user.email.split("@")[0])
+            set_username(user, unique_username(session, user.email.split("@")[0]))
             session.add(user)
             session.commit()
+        for user in list(session.exec(select(User).where(User.username_key == None))):  # noqa: E711
+            user.username_key = username_key(user.username)
+            session.add(user)
+        session.commit()
 
 
 def get_session() -> Generator[Session, None, None]:

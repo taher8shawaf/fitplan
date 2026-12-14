@@ -6,12 +6,13 @@ Privacy rules:
 """
 
 from fastapi import APIRouter, HTTPException, Query, status
+from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, col, func, or_, select
 
 from app.deps import CurrentUser, SessionDep
 from app.models import Follow, User, WorkoutLike, WorkoutLog
 from app.schemas import FeedItem, ProfileView, PublicUser, SocialSettingsIn, UserOut
-from app.services.social import normalize_username, valid_username, workout_summary
+from app.services.social import normalize_username, set_username, username_taken, valid_username, workout_summary
 
 router = APIRouter(tags=["social"])
 NOT_FOUND = HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
@@ -69,14 +70,17 @@ def update_social_settings(data: SocialSettingsIn, user: CurrentUser, session: S
         username = normalize_username(data.username)
         if not valid_username(username):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Username: 3-20 letters, numbers, _ or .")
-        taken = session.exec(select(User).where(User.username == username, User.id != user.id)).first()
-        if taken:
+        if username_taken(session, username, user.id):
             raise HTTPException(status.HTTP_409_CONFLICT, "Username already taken")
-        user.username = username
+        set_username(user, username)
     if data.is_private is not None:
         user.is_private = data.is_private
     session.add(user)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError:  # someone took it in the same second; the database's unique index has the last word
+        session.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "Username already taken") from None
     session.refresh(user)
     return UserOut(
         id=user.id,

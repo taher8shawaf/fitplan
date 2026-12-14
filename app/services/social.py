@@ -10,6 +10,25 @@ from app.services.workouts import CUSTOM_PREFIX, DAY_TYPES, EXERCISES
 
 USERNAME_RE = re.compile(r"^[a-z0-9_.]{3,20}$")
 RESERVED = {"me", "search", "admin", "api"}
+LOOKALIKE = str.maketrans({".": None, "_": None, "0": "o", "1": "l"})
+
+
+def username_key(username: str) -> str:
+    """How a username reads at a glance: 'Taher_8', 'taher.8' and 'taher8' are all 'taher8', 'tahe1' is 'tahel'.
+    Two users can't share a key, so nobody can pick a name that passes for someone else's."""
+    return username.lower().translate(LOOKALIKE)
+
+
+def set_username(user: User, username: str) -> None:
+    user.username = username
+    user.username_key = username_key(username)
+
+
+def username_taken(session: Session, username: str, me_id: int | None = None) -> bool:
+    query = select(User.id).where(User.username_key == username_key(username))
+    if me_id is not None:
+        query = query.where(User.id != me_id)
+    return session.exec(query).first() is not None
 
 
 def valid_username(username: str) -> bool:
@@ -28,7 +47,7 @@ def unique_username(session: Session, seed: str) -> str:
     if base in RESERVED:
         base = f"{base}fit"
     candidate = base
-    while session.exec(select(User.id).where(User.username == candidate)).first() is not None:
+    while username_taken(session, candidate):
         candidate = f"{base}{secrets.randbelow(10_000)}"
     return candidate
 
