@@ -68,7 +68,9 @@ NEW_COLUMNS = {
     "user": {
         "username": "VARCHAR",
         "is_private": "BOOLEAN NOT NULL DEFAULT FALSE",
-        "recovery_hash": "VARCHAR",
+        "reset_code_hash": "VARCHAR",
+        "reset_expires_at": "TIMESTAMP WITH TIME ZONE",
+        "reset_attempts": "INTEGER NOT NULL DEFAULT 0",
         "token_version": "INTEGER NOT NULL DEFAULT 0",
         "notifications_seen_at": "TIMESTAMP WITH TIME ZONE",
     },

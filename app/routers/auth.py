@@ -1,24 +1,21 @@
+import logging
+import random
+import time
+
 from fastapi import APIRouter, HTTPException, Request, status
 from sqlmodel import select
 
 from app.deps import CurrentUser, SessionDep
 from app.models import User
-from app.schemas import (
-    ChangePasswordIn,
-    LoginIn,
-    PasswordIn,
-    RecoverIn,
-    RecoveryCodeOut,
-    RegisterIn,
-    TokenOut,
-    UserOut,
-)
+from app.schemas import ChangePasswordIn, ForgotIn, LoginIn, PasswordIn, RegisterIn, ResetIn, TokenOut, UserOut
 from app.security import create_access_token, hash_password, verify_password
+from app.services import mailer
 from app.services import ratelimit as rl
-from app.services.account import check_recovery_code, delete_account, set_recovery_code
+from app.services.account import check_reset_code, clear_reset, delete_account, start_reset
 from app.services.social import normalize_username, unique_username, valid_username
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+log = logging.getLogger("fitplan.auth")
 
 
 def token_for(user: User) -> str:
@@ -58,11 +55,10 @@ def register(data: RegisterIn, request: Request, session: SessionDep):
     else:
         username = unique_username(session, email.split("@")[0])
     user = User(email=email, name=data.name.strip(), hashed_password=hash_password(data.password), username=username)
-    code = set_recovery_code(user)
     session.add(user)
     session.commit()
     session.refresh(user)
-    return TokenOut(access_token=token_for(user), recovery_code=code)
+    return TokenOut(access_token=token_for(user))
 
 
 @router.post("/login", response_model=TokenOut)
@@ -88,30 +84,57 @@ def me(user: CurrentUser):
         name=user.name,
         username=user.username,
         is_private=user.is_private,
-        has_recovery_code=bool(user.recovery_hash),
     )
 
 
-@router.post("/recover", response_model=TokenOut)
-def recover(data: RecoverIn, request: Request, session: SessionDep):
-    """Set a new password with the recovery code. The code is used up: a new one comes back to save.
-    Every other device is signed out, in case someone else was using the account."""
+SENT = {"detail": "If that email has an account, a code is on its way."}
+
+
+@router.post("/forgot", status_code=status.HTTP_202_ACCEPTED)
+def forgot_password(data: ForgotIn, request: Request, session: SessionDep):
+    """Email a 6-digit code to reset the password. The answer is the same whether or not the email has an
+    account, so this can't be used to find out who uses FitPlan."""
+    if not mailer.email_configured():
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Password reset by email isn't set up yet")
     email = data.email.lower()
-    account, ip = (rl.RECOVER_ACCOUNT, email), (rl.RECOVER_IP, rl.client_ip(request))
+    account, ip = (rl.FORGOT_ACCOUNT, email), (rl.FORGOT_IP, rl.client_ip(request))
+    rl.check(session, account, ip)
+    rl.record(session, account, ip)  # every request counts: each one sends an email
+    user = session.exec(select(User).where(User.email == email)).first()
+    if user is None:
+        time.sleep(random.uniform(0.8, 1.6))  # about as long as sending an email takes
+        return SENT
+    code = start_reset(user)
+    session.add(user)
+    session.commit()
+    try:
+        mailer.send_reset_code(user.email, user.name, code, data.lang)
+    except Exception:  # the owner sees "sent" either way; the reason goes to the server log for us to fix
+        log.exception("Could not send the password reset email")
+    return SENT
+
+
+@router.post("/reset", response_model=TokenOut)
+def reset_password(data: ResetIn, request: Request, session: SessionDep):
+    """Set a new password with the emailed code. Every other device is signed out."""
+    email = data.email.lower()
+    account, ip = (rl.RESET_ACCOUNT, email), (rl.RESET_IP, rl.client_ip(request))
     rl.check(session, account, ip)
     user = session.exec(select(User).where(User.email == email)).first()
-    # One answer for an unknown email and a wrong code, like login.
-    if not check_recovery_code(user, data.code) or user is None:
+    if not check_reset_code(user, data.code) or user is None:
+        if user is not None:
+            session.add(user)  # keeps the used-up try
+            session.commit()
         rl.record(session, account, ip)
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong email or recovery code")
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Wrong or expired code")
     rl.clear(session, *account)
     rl.clear(session, rl.LOGIN_ACCOUNT, email)  # a locked-out owner can sign in again right away
     user.hashed_password = hash_password(data.new_password)
+    clear_reset(user)
     sign_out_everywhere(user)
-    code = set_recovery_code(user)
     session.add(user)
     session.commit()
-    return TokenOut(access_token=token_for(user), recovery_code=code)
+    return TokenOut(access_token=token_for(user))
 
 
 @router.post("/password", response_model=TokenOut)
@@ -134,16 +157,6 @@ def logout_all(user: CurrentUser, session: SessionDep):
     session.add(user)
     session.commit()
     return TokenOut(access_token=token_for(user))
-
-
-@router.post("/recovery-code", response_model=RecoveryCodeOut)
-def new_recovery_code(data: PasswordIn, user: CurrentUser, session: SessionDep):
-    """A fresh code (the old one stops working). Asks for the password, so a phone left open can't make one."""
-    confirm_password(session, user, data.password)
-    code = set_recovery_code(user)
-    session.add(user)
-    session.commit()
-    return RecoveryCodeOut(recovery_code=code)
 
 
 @router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)

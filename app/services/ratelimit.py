@@ -29,8 +29,10 @@ class Limit:
 
 LOGIN_ACCOUNT = Limit("login-email", 5, timedelta(minutes=15))
 LOGIN_IP = Limit("login-ip", 20, timedelta(minutes=15))
-RECOVER_ACCOUNT = Limit("recover-email", 5, timedelta(hours=1))
-RECOVER_IP = Limit("recover-ip", 10, timedelta(hours=1))
+FORGOT_ACCOUNT = Limit("forgot-email", 3, timedelta(hours=1))  # emails with a code, so nobody floods an inbox
+FORGOT_IP = Limit("forgot-ip", 10, timedelta(hours=1))
+RESET_ACCOUNT = Limit("reset-email", 5, timedelta(hours=1))  # wrong codes
+RESET_IP = Limit("reset-ip", 10, timedelta(hours=1))
 REGISTER_IP = Limit("register-ip", 10, timedelta(hours=1))
 PASSWORD_CHECK = Limit("password-user", 5, timedelta(minutes=15))  # retyping the password in Settings
 

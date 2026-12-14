@@ -190,8 +190,7 @@ p, li, .sub { text-wrap: pretty; }
 .legal-line { text-align: center; font-size: var(--t-sm); margin: 14px 0 0; }
 .legal-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .recover-title { font-size: var(--t-2xl); margin: 18px 0 6px; }
-.code-input { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
-.code-box { font: 600 clamp(22px, 7vw, 30px)/1.2 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .1em; text-align: center; padding: 18px 12px; margin: 16px 0; border: 1px dashed var(--border); border-radius: var(--r-md); background: var(--surface-2); user-select: all; overflow-wrap: anywhere; }
+.code-input { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: var(--t-xl); letter-spacing: .3em; text-align: center; }
 .stack-form { display: grid; gap: 10px; }
 .stack-form h3 { margin-top: 4px; }
 .stack-form p { margin: 0; }

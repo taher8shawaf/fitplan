@@ -1,4 +1,4 @@
-"""Recovery codes (reset a forgotten password without email) and deleting an account."""
+"""Deleting an account with everything in it."""
 
 from datetime import date
 from pathlib import Path
@@ -29,7 +29,6 @@ from app.models import (
     WorkoutLog,
     WorkoutPlan,
 )
-from app.services.account import ALPHABET, new_recovery_code, normalize_code
 
 EMAIL, PASSWORD = "lina@example.com", "strongpass1"
 
@@ -42,86 +41,6 @@ def register(client, email=EMAIL):
 
 def bearer(token):
     return {"Authorization": f"Bearer {token}"}
-
-
-# ---------------------------------------------------------------- recovery codes
-
-
-def test_codes_are_readable_and_random():
-    codes = {new_recovery_code() for _ in range(200)}
-    assert len(codes) == 200
-    for code in codes:
-        assert len(code) == 14 and code[4] == code[9] == "-"
-        assert set(code.replace("-", "")) <= set(ALPHABET)
-    assert normalize_code(" k7qm 2xwd-rp9f ") == "K7QM2XWDRP9F"
-
-
-def test_sign_up_returns_a_recovery_code_once(client):
-    body = register(client)
-    assert body["recovery_code"]
-    me = client.get("/api/auth/me", headers=bearer(body["access_token"])).json()
-    assert me["has_recovery_code"] is True
-    login = client.post("/api/auth/login", json={"email": EMAIL, "password": PASSWORD}).json()
-    assert login.get("recovery_code") is None  # never shown again
-
-
-def test_recover_sets_a_new_password_and_uses_up_the_code(client, session):
-    code = register(client)["recovery_code"]
-    res = client.post(
-        "/api/auth/recover", json={"email": EMAIL, "code": code.lower().replace("-", " "), "new_password": "newpass123"}
-    )
-    assert res.status_code == 200
-    new_code = res.json()["recovery_code"]
-    assert new_code and new_code != code
-    assert client.post("/api/auth/login", json={"email": EMAIL, "password": "newpass123"}).status_code == 200
-    assert client.post("/api/auth/login", json={"email": EMAIL, "password": PASSWORD}).status_code == 401
-    # the old code is used up
-    again = client.post("/api/auth/recover", json={"email": EMAIL, "code": code, "new_password": "another123"})
-    assert again.status_code == 401
-    assert "recovery_code" not in str(session.get(User, 1).recovery_hash)  # only a hash is stored
-
-
-def test_recover_gives_one_answer_for_wrong_code_and_unknown_email(client):
-    register(client)
-    wrong_code = client.post(
-        "/api/auth/recover", json={"email": EMAIL, "code": "AAAA-BBBB-CCCC", "new_password": "Fresh-pass-42"}
-    )
-    no_user = client.post(
-        "/api/auth/recover",
-        json={"email": "nobody@example.com", "code": "AAAA-BBBB-CCCC", "new_password": "Fresh-pass-42"},
-    )
-    assert wrong_code.status_code == no_user.status_code == 401
-    assert wrong_code.json() == no_user.json()
-
-
-def test_recover_validates_the_new_password(client):
-    code = register(client)["recovery_code"]
-    res = client.post("/api/auth/recover", json={"email": EMAIL, "code": code, "new_password": "short"})
-    assert res.status_code == 422
-
-
-def test_new_code_needs_the_password_and_replaces_the_old_one(client):
-    body = register(client)
-    headers = bearer(body["access_token"])
-    assert client.post("/api/auth/recovery-code", json={"password": "wrong"}, headers=headers).status_code == 403
-    res = client.post("/api/auth/recovery-code", json={"password": PASSWORD}, headers=headers)
-    assert res.status_code == 200
-    old = client.post(
-        "/api/auth/recover", json={"email": EMAIL, "code": body["recovery_code"], "new_password": "Fresh-pass-42"}
-    )
-    assert old.status_code == 401
-    new = client.post(
-        "/api/auth/recover", json={"email": EMAIL, "code": res.json()["recovery_code"], "new_password": "Fresh-pass-42"}
-    )
-    assert new.status_code == 200
-
-
-def test_account_from_before_codes_has_none(client, session):
-    body = register(client)
-    user = session.get(User, 1)
-    user.recovery_hash = None
-    session.commit()
-    assert client.get("/api/auth/me", headers=bearer(body["access_token"])).json()["has_recovery_code"] is False
 
 
 # ---------------------------------------------------------------- deleting an account
@@ -233,10 +152,3 @@ def test_the_email_can_sign_up_again_after_deleting(client):
     me = register(client)
     client.request("DELETE", "/api/auth/me", json={"password": PASSWORD}, headers=bearer(me["access_token"]))
     assert register(client)["access_token"]
-
-
-def test_saving_social_settings_keeps_the_recovery_code_flag(client):
-    headers = bearer(register(client)["access_token"])
-    res = client.patch("/api/me/social", json={"is_private": True}, headers=headers)
-    assert res.status_code == 200, res.text
-    assert res.json()["has_recovery_code"] is True

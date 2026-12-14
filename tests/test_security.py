@@ -99,16 +99,6 @@ def test_sign_out_everywhere_keeps_only_this_device(client):
     assert client.get("/api/auth/me", headers=bearer(res.json()["access_token"])).status_code == 200
 
 
-def test_a_reset_with_the_recovery_code_signs_out_other_devices(client):
-    body = register(client).json()
-    res = client.post(
-        "/api/auth/recover",
-        json={"email": "sara@example.com", "code": body["recovery_code"], "new_password": "Better-pass-77"},
-    )
-    assert res.status_code == 200
-    assert client.get("/api/auth/me", headers=bearer(body["access_token"])).status_code == 401
-
-
 def test_tokens_from_before_versions_still_work(client, session):
     """Users signed in before this change keep their session (their token has no version: it counts as 0)."""
     register(client)
@@ -191,21 +181,6 @@ def test_the_lock_ends_after_its_window(client, session):
     assert login(client).status_code == 200
 
 
-def test_recovery_codes_cannot_be_guessed_over_and_over(client):
-    register(client)
-    for _ in range(5):
-        res = client.post(
-            "/api/auth/recover",
-            json={"email": "sara@example.com", "code": "AAAA-BBBB-CCCC", "new_password": "Better-pass-77"},
-        )
-        assert res.status_code == 401
-    res = client.post(
-        "/api/auth/recover",
-        json={"email": "sara@example.com", "code": "AAAA-BBBB-CCCC", "new_password": "Better-pass-77"},
-    )
-    assert res.status_code == 429
-
-
 def test_one_address_cannot_make_endless_accounts(client):
     for i in range(10):
         assert register(client, email=f"bot{i}@example.com").status_code == 201
@@ -215,8 +190,8 @@ def test_one_address_cannot_make_endless_accounts(client):
 def test_settings_password_checks_are_limited(client):
     token = register(client).json()["access_token"]
     for _ in range(5):
-        res = client.post("/api/auth/recovery-code", json={"password": "wrong-guess"}, headers=bearer(token))
-        assert res.status_code == 403
+        body = {"current_password": "wrong-guess", "new_password": "Better-pass-77"}
+        assert client.post("/api/auth/password", json=body, headers=bearer(token)).status_code == 403
     assert (
         client.request("DELETE", "/api/auth/me", json={"password": PASSWORD}, headers=bearer(token)).status_code == 429
     )

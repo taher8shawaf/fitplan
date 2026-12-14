@@ -42,7 +42,10 @@ class User(SQLModel, table=True):
     hashed_password: str
     username: str | None = Field(default=None, index=True, unique=True)  # public @handle
     is_private: bool = False  # hide workouts from everyone else
-    recovery_hash: str | None = None  # bcrypt hash of the one-time code that resets a forgotten password
+    # Forgotten password: a 6-digit code sent by email, kept only as a bcrypt hash, for 15 minutes and 5 tries.
+    reset_code_hash: str | None = None
+    reset_expires_at: datetime | None = None
+    reset_attempts: int = 0
     # Goes up by one on a password change, a reset or "sign out everywhere": every older login token stops working.
     token_version: int = 0
     # When the user last opened their notifications: anything newer shows as unread.

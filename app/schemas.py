@@ -50,19 +50,22 @@ class LoginIn(BaseModel):
 class TokenOut(BaseModel):
     access_token: str
     token_type: str = "bearer"
-    # Only right after sign-up or a reset: the new recovery code, shown once and never stored in clear.
-    recovery_code: str | None = None
 
 
 class PasswordIn(BaseModel):
-    """Confirms it is really the owner before a sensitive change (a new recovery code, deleting the account)."""
+    """Confirms it is really the owner before a sensitive change (deleting the account)."""
 
     password: str = Field(min_length=1, max_length=128)
 
 
-class RecoverIn(BaseModel):
+class ForgotIn(BaseModel):
     email: EmailStr
-    code: str = Field(min_length=12, max_length=40)
+    lang: Literal["ar", "en"] = "ar"  # the language of the email
+
+
+class ResetIn(BaseModel):
+    email: EmailStr
+    code: str = Field(min_length=6, max_length=20)
     new_password: str = Field(min_length=8, max_length=128)
 
     _check_password = field_validator("new_password")(strong_password)
@@ -75,17 +78,12 @@ class ChangePasswordIn(BaseModel):
     _check_password = field_validator("new_password")(strong_password)
 
 
-class RecoveryCodeOut(BaseModel):
-    recovery_code: str
-
-
 class UserOut(BaseModel):
     id: int
     email: str
     name: str
     username: str | None = None
     is_private: bool = False
-    has_recovery_code: bool = False
 
 
 class SocialSettingsIn(BaseModel):

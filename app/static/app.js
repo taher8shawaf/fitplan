@@ -73,13 +73,12 @@ const I18N = {
     cat_veg: "خضار", cat_fruit: "فواكه", cat_nuts: "مكسرات وبذور", cat_fats: "زيوت وإضافات", cat_dishes: "أطباق",
     cat_fastfood: "وجبات سريعة", cat_snacks: "سناكات وحلويات", cat_drinks: "مشروبات", cat_supplements: "مكملات", cat_mine: "أكلاتي",
     approxNote: "قيم الأطباق تقريبية لأنها تختلف من مطبخ لمطبخ.", noFoodMatch: "ما لقينا شي. جرّب كلمة ثانية أو أضفه كأكل خاص.", proteinShort: "بروتين",
-    forgotPassword: "نسيت كلمة السر؟", recoverTitle: "رجّع حسابك", recoverHint: "اكتب إيميلك وكود الاسترجاع يلي حفظته وقت عملت الحساب، واختار كلمة سر جديدة.",
-    recoveryCode: "كود الاسترجاع", newPassword: "كلمة السر الجديدة", setNewPassword: "احفظ كلمة السر الجديدة", backToLogin: "رجوع لتسجيل الدخول",
-    noCodeHelp: "ما عندك الكود؟ للأسف ما منقدر نرجّع الحساب بدونه، لأننا ما منبعت إيميلات. فيك تعمل حساب جديد.",
-    saveCodeTitle: "احفظ كود الاسترجاع", codeAfterSignup: "حسابك جاهز.", codeAfterReset: "تغيّرت كلمة السر، والكود القديم ما عاد يشتغل.", codeAfterNew: "هاد كودك الجديد، والقديم ما عاد يشتغل.",
-    saveCodeHint: "إذا نسيت كلمة السر، هالكود بيخليك تختار وحدة جديدة. بيشتغل مرة وحدة وما منقدر نعرضه مرة ثانية، فخذله صورة شاشة أو اكتبه.",
-    copyCode: "انسخ الكود", codeSaved: "حفظته", codeCopied: "تم نسخ الكود",
-    wrongPassword: "كلمة السر غلط.", wrongCode: "الإيميل أو كود الاسترجاع غلط. تأكد من الكود يلي حفظته.",
+    forgotPassword: "نسيت كلمة السر؟", recoverTitle: "رجّع حسابك", recoverHint: "اكتب الإيميل يلي سجّلت فيه، ومنبعتلك عليه رمز من 6 أرقام.",
+    sendCode: "ابعتلي الرمز", codeSentTo: "بعتنا رمز من 6 أرقام على {email}. ممكن ياخد دقيقة ليوصل، وإذا ما لقيته شوف بمجلد السبام.",
+    resetCode: "الرمز", newPassword: "كلمة السر الجديدة", setNewPassword: "احفظ كلمة السر الجديدة", backToLogin: "رجوع لتسجيل الدخول",
+    resendCode: "ما وصلك؟ ابعت رمز جديد", changeEmail: "غيّر الإيميل", codeResent: "بعتنا رمز جديد، والقديم ما عاد يشتغل.",
+    passwordReset: "تغيّرت كلمة السر ودخلت لحسابك.", emailNotSetUp: "استرجاع كلمة السر بالإيميل مو جاهز حالياً. جرّب بعدين.",
+    wrongPassword: "كلمة السر غلط.", wrongCode: "الرمز غلط أو انتهت صلاحيته. تأكد منه، أو اطلب رمز جديد.",
     notifications: "الإشعارات", notificationsNew: "الإشعارات: {n} جديد", noNotifications: "ما في إشعارات لسا. لما حدا يتابعك أو يعجبه تمرينك بتشوفه هون.",
     notifFollowed: "{name} بلّش يتابعك", notifFollowedBack: "{name} بلّش يتابعك، وإنت بتتابعه", notifLiked: "{name} عجبه تمرينك ({day})", followBack: "تابعه",
     tooManyTries: "محاولات كتير. استنى شوي (حوالي ربع ساعة) وجرّب مرة تانية.",
@@ -91,8 +90,7 @@ const I18N = {
     passwordChanged: "تغيّرت كلمة السر، وطلعت من كل الأجهزة التانية.",
     devicesTitle: "الأجهزة", devicesHint: "إذا ضاع موبايلك أو فتحت حسابك على جهاز مو إلك، اطلع منه من هون.",
     logoutAll: "اطلع من كل الأجهزة التانية", loggedOutAll: "طلعت من كل الأجهزة التانية.",
-    accountTitle: "الحساب", codeHave: "عندك كود استرجاع. إذا عملت كود جديد، القديم بيوقف.", codeMissing: "ما عندك كود استرجاع. اعمل واحد هلق حتى ترجع لحسابك إذا نسيت كلمة السر.",
-    newCode: "اعمل كود جديد", makeCode: "اعمل كود استرجاع",
+    accountTitle: "الحساب",
     deleteTitle: "حذف الحساب", deleteHint: "بيحذف حسابك وجدولك وتمارينك وأكلك وستريكك نهائياً. ما في رجعة.",
     deleteAccount: "احذف حسابي", deleteConfirm: "اضغط مرة ثانية للحذف النهائي", accountDeleted: "انحذف حسابك",
     termsLink: "شروط الاستخدام", privacyLink: "سياسة الخصوصية", agreeTerms: "بإنشاء الحساب بتوافق على {terms} و{privacy}.", legalLine: "{privacy}، {terms}",
@@ -250,13 +248,12 @@ const I18N = {
     cat_veg: "Vegetables", cat_fruit: "Fruit", cat_nuts: "Nuts & seeds", cat_fats: "Oils & extras", cat_dishes: "Dishes",
     cat_fastfood: "Fast food", cat_snacks: "Snacks & sweets", cat_drinks: "Drinks", cat_supplements: "Supplements", cat_mine: "My foods",
     approxNote: "Dish values are approximate: they vary from kitchen to kitchen.", noFoodMatch: "Nothing found. Try another word or add it as a custom food.", proteinShort: "protein",
-    forgotPassword: "Forgot your password?", recoverTitle: "Get back into your account", recoverHint: "Enter your email, the recovery code you saved when you signed up, and a new password.",
-    recoveryCode: "Recovery code", newPassword: "New password", setNewPassword: "Save the new password", backToLogin: "Back to sign in",
-    noCodeHelp: "No code? We can't recover the account without it, because FitPlan sends no emails. You can make a new account.",
-    saveCodeTitle: "Save your recovery code", codeAfterSignup: "Your account is ready.", codeAfterReset: "Your password is changed, and the old code no longer works.", codeAfterNew: "This is your new code; the old one no longer works.",
-    saveCodeHint: "If you forget your password, this code lets you set a new one. It works once and can't be shown again, so take a screenshot or write it down.",
-    copyCode: "Copy the code", codeSaved: "I saved it", codeCopied: "Code copied",
-    wrongPassword: "Wrong password.", wrongCode: "Wrong email or recovery code. Check the code you saved.",
+    forgotPassword: "Forgot your password?", recoverTitle: "Get back into your account", recoverHint: "Enter the email you signed up with and we'll send you a 6-digit code.",
+    sendCode: "Send me the code", codeSentTo: "We sent a 6-digit code to {email}. It can take a minute; if you can't find it, check your spam folder.",
+    resetCode: "Code", newPassword: "New password", setNewPassword: "Save the new password", backToLogin: "Back to sign in",
+    resendCode: "Didn't get it? Send a new code", changeEmail: "Use another email", codeResent: "New code sent; the old one no longer works.",
+    passwordReset: "Password changed, and you're signed in.", emailNotSetUp: "Password reset by email isn't available right now. Try again later.",
+    wrongPassword: "Wrong password.", wrongCode: "That code is wrong or has expired. Check it, or ask for a new one.",
     notifications: "Notifications", notificationsNew: "Notifications: {n} new", noNotifications: "No notifications yet. When someone follows you or likes a workout, you'll see it here.",
     notifFollowed: "{name} started following you", notifFollowedBack: "{name} started following you; you follow them too", notifLiked: "{name} liked your workout ({day})", followBack: "Follow back",
     tooManyTries: "Too many tries. Wait about 15 minutes and try again.",
@@ -268,8 +265,7 @@ const I18N = {
     passwordChanged: "Password changed. Every other device is signed out.",
     devicesTitle: "Devices", devicesHint: "Lost your phone, or signed in on a computer that isn't yours? Sign it out from here.",
     logoutAll: "Sign out every other device", loggedOutAll: "Every other device is signed out.",
-    accountTitle: "Account", codeHave: "You have a recovery code. Making a new one stops the old one.", codeMissing: "You have no recovery code. Make one now so you can get back in if you forget your password.",
-    newCode: "Make a new code", makeCode: "Make a recovery code",
+    accountTitle: "Account",
     deleteTitle: "Delete account", deleteHint: "Deletes your account, plan, workouts, meals and streaks for good. This can't be undone.",
     deleteAccount: "Delete my account", deleteConfirm: "Tap again to delete for good", accountDeleted: "Your account is deleted",
     termsLink: "Terms of use", privacyLink: "Privacy policy", agreeTerms: "By signing up you agree to the {terms} and the {privacy}.", legalLine: "{privacy}, {terms}",
@@ -431,7 +427,8 @@ const SERVER_MESSAGES = {
   "New password is the same as the old one": "pwSame",
   "Invalid email or password": "badLogin",
   "Wrong password": "wrongPassword",
-  "Wrong email or recovery code": "wrongCode",
+  "Wrong or expired code": "wrongCode",
+  "Password reset by email isn't set up yet": "emailNotSetUp",
 };
 const serverMessage = (msg) => {
   const clean = String(msg ?? "").replace(/^Value error, /, "");
@@ -647,43 +644,63 @@ function renderAuth() {
       state.token = res.access_token; store.set("token", res.access_token);
       state.tab = reg ? "profile" : "today";
       await render();
-      if (res.recovery_code) showRecoveryCode(res.recovery_code, "codeAfterSignup");
     } catch (e) { document.getElementById("auth-error").textContent = e.message; }
   };
 }
 
-// A forgotten password: the email, the recovery code saved at sign-up, and a new password.
+// A forgotten password, in two steps: the email (a 6-digit code goes there), then the code and a new password.
+async function requestResetCode(email) {
+  await api("/api/auth/forgot", { method: "POST", body: { email, lang: state.lang } });
+  state.resetEmail = email.toLowerCase();
+}
+
 function renderRecover() {
+  const step2 = Boolean(state.resetEmail);
   $app.innerHTML = `<div class="shell"><div style="display:flex;justify-content:flex-end">${topActions()}</div>
     <div class="auth">
       ${brand()}
       <h1 class="recover-title">${t("recoverTitle")}</h1>
-      <p class="sub">${t("recoverHint")}</p>
-      <form id="recover-form" class="auth-form">
-        <div class="field"><label for="rc-email">${t("email")}</label><input class="input" id="rc-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
-        <div class="field"><label for="rc-code">${t("recoveryCode")}</label><input class="input code-input" id="rc-code" name="code" required minlength="12" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="XXXX-XXXX-XXXX"></div>
-        <div class="field"><label for="rc-pw">${t("newPassword")}</label><input class="input" id="rc-pw" name="new_password" type="password" required minlength="8" autocomplete="new-password" dir="ltr">
+      ${step2 ? `
+      <p class="sub">${tf("codeSentTo", { email: `<bdi dir="ltr"><b>${esc(state.resetEmail)}</b></bdi>` })}</p>
+      <form id="reset-form" class="auth-form">
+        <div class="field"><label for="rc-code">${t("resetCode")}</label><input class="input code-input" id="rc-code" name="code" required minlength="6" maxlength="7" inputmode="numeric" autocomplete="one-time-code" dir="ltr" placeholder="000000"></div>
+        <div class="field"><label for="rc-pw">${t("newPassword")}</label><input class="input" id="rc-pw" name="new_password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" dir="ltr">
           <p class="pw-warn" id="pw-warn" hidden>${t("arabicPassword")}</p></div>
         <div class="error" id="auth-error"></div>
         <button class="btn block" type="submit">${t("setNewPassword")}</button>
       </form>
+      <div class="switch"><button class="link" data-action="resend-code">${t("resendCode")}</button></div>
+      <div class="switch"><button class="link" data-action="change-email">${t("changeEmail")}</button></div>` : `
+      <p class="sub">${t("recoverHint")}</p>
+      <form id="forgot-form" class="auth-form">
+        <div class="field"><label for="rc-email">${t("email")}</label><input class="input" id="rc-email" name="email" type="email" required autocomplete="email" dir="ltr"></div>
+        <div class="error" id="auth-error"></div>
+        <button class="btn block" type="submit">${t("sendCode")}</button>
+      </form>`}
       <div class="switch"><button class="link" data-action="auth-login">${t("backToLogin")}</button></div>
-      <p class="sub legal-line">${t("noCodeHelp")}</p>
     </div></div>`;
+  const showError = (e) => { document.getElementById("auth-error").textContent = e.message; };
+  if (!step2) {
+    document.getElementById("forgot-form").onsubmit = async (ev) => {
+      ev.preventDefault();
+      try { await requestResetCode(ev.target.email.value.trim()); renderRecover(); } catch (e) { showError(e); }
+    };
+    return;
+  }
+  document.getElementById("rc-code").focus();
   document.getElementById("rc-pw").addEventListener("input", (ev) => {
     document.getElementById("pw-warn").hidden = !ARABIC_LETTERS.test(ev.target.value);
   });
-  document.getElementById("recover-form").onsubmit = async (ev) => {
+  document.getElementById("reset-form").onsubmit = async (ev) => {
     ev.preventDefault();
     const f = Object.fromEntries(new FormData(ev.target));
-    f.email = f.email.trim();
     try {
-      const res = await api("/api/auth/recover", { method: "POST", body: f });
+      const res = await api("/api/auth/reset", { method: "POST", body: { ...f, email: state.resetEmail } });
       state.token = res.access_token; store.set("token", res.access_token);
-      state.authMode = "login"; state.tab = "today";
+      state.authMode = "login"; state.tab = "today"; state.resetEmail = null;
       await render();
-      showRecoveryCode(res.recovery_code, "codeAfterReset");
-    } catch (e) { document.getElementById("auth-error").textContent = e.message; }
+      toast(t("passwordReset"));
+    } catch (e) { showError(e); }
   };
 }
 
@@ -691,15 +708,6 @@ const legalLinks = (key) => tf(key, {
   terms: `<a href="/welcome/terms.html" target="_blank" rel="noopener">${t("termsLink")}</a>`,
   privacy: `<a href="/welcome/privacy.html" target="_blank" rel="noopener">${t("privacyLink")}</a>`,
 });
-
-// The one time a recovery code is shown: after sign-up, after a reset, or when a new one is made.
-function showRecoveryCode(code, introKey) {
-  openSheet(`<h2>${t("saveCodeTitle")}</h2>
-    <p class="sub">${t(introKey)} ${t("saveCodeHint")}</p>
-    <div class="code-box" dir="ltr" id="code-box">${esc(code)}</div>
-    <div class="btn-row"><button class="btn ghost" data-action="copy-code" data-code="${esc(code)}">${t("copyCode")}</button>
-      <button class="btn" data-action="close-sheet">${t("codeSaved")}</button></div>`);
-}
 
 // ---------------------------------------------------------------- today
 function ring(value, target) {
@@ -1002,16 +1010,6 @@ const afterRender = {
     };
   },
   profile() {
-    const codeForm = document.getElementById("code-form");
-    if (codeForm) codeForm.onsubmit = async (ev) => {
-      ev.preventDefault();
-      try {
-        const res = await api("/api/auth/recovery-code", { method: "POST", body: Object.fromEntries(new FormData(codeForm)) });
-        state.user.has_recovery_code = true;
-        await render();
-        showRecoveryCode(res.recovery_code, "codeAfterNew");
-      } catch (e) { document.getElementById("code-error").textContent = e.message; }
-    };
     const pwForm = document.getElementById("password-form");
     if (pwForm) pwForm.onsubmit = async (ev) => {
       ev.preventDefault();
@@ -2389,18 +2387,10 @@ function profileForm(p) {
     </form>`;
 }
 
-// Recovery code and account deletion. Both ask for the password: a phone left unlocked is not enough.
+// Password, devices and account deletion. Changes ask for the password: a phone left unlocked is not enough.
 function accountCard() {
-  const has = state.user.has_recovery_code;
   return `<div class="card">
     <h2>${t("accountTitle")}</h2>
-    <form id="code-form" class="stack-form">
-      <h3>${t("recoveryCode")}</h3>
-      <p class="${has ? "sub" : "note-warn"}">${t(has ? "codeHave" : "codeMissing")}</p>
-      <div class="field"><label for="code-pw">${t("password")}</label><input class="input" id="code-pw" name="password" type="password" required autocomplete="current-password" dir="ltr"></div>
-      <div class="error" id="code-error"></div>
-      <button class="btn ghost block" type="submit">${t(has ? "newCode" : "makeCode")}</button>
-    </form>
     <form id="password-form" class="stack-form">
       <h3>${t("passwordTitle")}</h3>
       <div class="field"><label for="cur-pw">${t("currentPassword")}</label><input class="input" id="cur-pw" name="current_password" type="password" required autocomplete="current-password" dir="ltr"></div>
@@ -2614,12 +2604,11 @@ document.addEventListener("click", async (ev) => {
       el.textContent = show ? t("hidePassword") : t("showPassword");
     }
     else if (a === "auth-switch") { state.authMode = state.authMode === "login" ? "register" : "login"; render(); }
-    else if (a === "auth-recover") { state.authMode = "recover"; render(); }
+    else if (a === "auth-recover") { state.authMode = "recover"; state.resetEmail = null; render(); }
     else if (a === "auth-login") { state.authMode = "login"; render(); }
-    else if (a === "copy-code") {
-      try { await navigator.clipboard.writeText(el.dataset.code); toast(t("codeCopied")); }
-      catch { const box = document.getElementById("code-box"); getSelection().selectAllChildren(box); }
-    }
+    else if (a === "resend-code") {
+      try { await requestResetCode(state.resetEmail); toast(t("codeResent")); } catch (e) { toast(e.message); }
+    } else if (a === "change-email") { state.resetEmail = null; renderRecover(); }
     else if (a === "logout") logout();
     else if (a === "notifications") await openNotifications();
     else if (a === "logout-all") {

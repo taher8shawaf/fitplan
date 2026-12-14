@@ -45,9 +45,10 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
 
 ### Accounts and privacy
 
-- **Forgot password, without email.** At sign-up every user gets a one-time recovery code
-  (`K7QM-2XWD-RP9F`, about 59 bits). It resets the password at "Forgot your password?", and a new code replaces it.
-  Only a bcrypt hash is stored. A new code can be made in Settings with the password.
+- **Forgot password, by email.** "Forgot your password?" emails a 6-digit code (through a Gmail account, with
+  Python's own `smtplib`). It works once, for 15 minutes and 5 tries, and only its bcrypt hash is stored. The answer
+  is the same whether or not the email has an account, and one address gets at most 3 codes an hour.
+  Setup: `SMTP_USER` (the Gmail address) and `SMTP_PASSWORD` (a Google app password) in the environment.
 - **Delete account.** Settings, then Delete account (password and a second tap) removes the user and every row that
   belongs to them, across 20 tables, children before parents. A test fills every table for two users, deletes one
   and checks nothing of theirs is left and the other is untouched; another fails if a new table points at a user and
@@ -62,11 +63,11 @@ A bilingual (Arabic / English) web app that builds your gym schedule, tracks you
   bcrypt reads only 72 bytes, so longer passwords get a clear message instead of a crash (an Arabic letter is
   2 bytes).
 - **Guessing limits:** 5 wrong passwords for one account in 15 minutes, or 20 from one IP address, and sign-in waits
-  (`429` with `Retry-After`). The same applies to recovery codes (5 an hour), retyping the password in Settings,
+  (`429` with `Retry-After`). The same applies to reset codes (5 wrong ones an hour), retyping the password in Settings,
   and sign-ups (10 an hour per IP). Vercel runs many short-lived copies of the app, so the tries are counted in the
   database, keyed by a one-way hash: no email or IP address is stored.
 - **Login tokens:** signed JWTs that expire after 7 days. Each user has a token version; changing the password,
-  resetting it with the recovery code, or "Sign out every other device" raises it, and every older token stops
+  resetting it with the emailed code, or "Sign out every other device" raises it, and every older token stops
   working. A wrong email and a wrong password get the same message and take the same time.
 - **One user can't reach another's data:** every lookup checks the owner and answers `404` for someone else's
   id. A test fills every table for one user and tries every endpoint with an id in its path as a second user:
@@ -154,10 +155,10 @@ tests/
 |---|---|---|
 | POST | `/api/auth/register` | Create an account |
 | POST | `/api/auth/login` | Get an access token |
-| POST | `/api/auth/recover` | New password with the recovery code |
+| POST | `/api/auth/forgot` | Email a 6-digit code to reset the password |
+| POST | `/api/auth/reset` | New password with the emailed code |
 | POST | `/api/auth/password` | Change the password (signs out other devices) |
 | POST | `/api/auth/logout-all` | Sign out every other device |
-| POST | `/api/auth/recovery-code` | A new recovery code (needs the password) |
 | DELETE | `/api/auth/me` | Delete the account and all its data (needs the password) |
 | GET | `/api/notifications` | New followers and likes on your workouts (last 30 days), with the unread count |
 | POST | `/api/notifications/seen` | Mark notifications as seen |

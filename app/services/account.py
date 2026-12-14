@@ -1,12 +1,11 @@
-"""Account recovery codes and deleting an account with everything in it.
+"""Resetting a forgotten password with a code sent by email, and deleting an account with everything in it.
 
-Recovery code: FitPlan sends no email, so a forgotten password is reset with a one-time code the
-user saved when they signed up (or made later in Settings). Only a bcrypt hash of the code is
-stored, like a password. 12 characters from a 31-letter alphabet is about 59 bits, far too many
-to guess, and every check costs a bcrypt round.
+Example: Sara forgets her password. She enters her email, gets "482 913" in her inbox, types it with a new
+password within 15 minutes, and she's in. Only a bcrypt hash of the code is stored, like a password.
 """
 
 import secrets
+from datetime import UTC, datetime, timedelta
 
 from sqlmodel import Session, col, delete, or_, select
 
@@ -36,32 +35,57 @@ from app.models import (
 )
 from app.security import hash_password, verify_password
 
-# No 0/O, 1/I/L: letters people misread when they copy a code from a screenshot.
-ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
-GROUPS, GROUP_LEN = 3, 4
+RESET_MINUTES = 15
+RESET_MAX_TRIES = 5
 
 
-def new_recovery_code() -> str:
-    """A fresh code like 'K7QM-2XWD-RP9F'."""
-    chars = [secrets.choice(ALPHABET) for _ in range(GROUPS * GROUP_LEN)]
-    return "-".join("".join(chars[i : i + GROUP_LEN]) for i in range(0, len(chars), GROUP_LEN))
+def new_reset_code() -> str:
+    """Six digits, like '482913'. Guessing one is 1 in a million, and a code allows only 5 tries."""
+    return f"{secrets.randbelow(1_000_000):06d}"
 
 
 def normalize_code(code: str) -> str:
-    """Forgive case, spaces and dashes: 'k7qm 2xwd-rp9f' matches 'K7QM-2XWD-RP9F'."""
-    return "".join(ch for ch in code.upper() if ch.isalnum())
+    """Digits only: people paste '482 913' or type Arabic digits (٤٨٢٩١٣) from the phone keyboard."""
+    return "".join(str(int(ch)) for ch in code if ch.isdecimal())
 
 
-def set_recovery_code(user: User) -> str:
-    """Give the user a new code (the old one stops working) and return it, once, to show them."""
-    code = new_recovery_code()
-    user.recovery_hash = hash_password(normalize_code(code))
+def start_reset(user: User) -> str:
+    """A fresh code for this user (an older one stops working). Returns it to be emailed; only its hash is kept."""
+    code = new_reset_code()
+    user.reset_code_hash = hash_password(code)
+    user.reset_expires_at = datetime.now(UTC) + timedelta(minutes=RESET_MINUTES)
+    user.reset_attempts = 0
     return code
 
 
-def check_recovery_code(user: User | None, code: str) -> bool:
-    """Always runs one bcrypt check, even with no user or no code, so the answer time gives nothing away."""
-    return verify_password(normalize_code(code), user.recovery_hash if user else None)
+def check_reset_code(user: User | None, code: str) -> bool:
+    """True if the code is right, still fresh and not out of tries. A wrong try uses one up.
+
+    Always runs one bcrypt check, even with no user or no code, so the answer time gives nothing away.
+    """
+    live = bool(
+        user
+        and user.reset_code_hash
+        and user.reset_expires_at
+        and _aware(user.reset_expires_at) > datetime.now(UTC)
+        and user.reset_attempts < RESET_MAX_TRIES
+    )
+    ok = verify_password(normalize_code(code), user.reset_code_hash if live else None)
+    if live and not ok:
+        user.reset_attempts += 1
+        if user.reset_attempts >= RESET_MAX_TRIES:
+            clear_reset(user)  # used up: a new code has to be asked for
+    return ok
+
+
+def clear_reset(user: User) -> None:
+    user.reset_code_hash = None
+    user.reset_expires_at = None
+    user.reset_attempts = 0
+
+
+def _aware(moment: datetime) -> datetime:
+    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)  # SQLite hands times back without a zone
 
 
 def delete_account(session: Session, user: User) -> None:
