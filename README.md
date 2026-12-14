@@ -159,6 +159,8 @@ tests/
 | POST | `/api/auth/logout-all` | Sign out every other device |
 | POST | `/api/auth/recovery-code` | A new recovery code (needs the password) |
 | DELETE | `/api/auth/me` | Delete the account and all its data (needs the password) |
+| GET | `/api/notifications` | New followers and likes on your workouts (last 30 days), with the unread count |
+| POST | `/api/notifications/seen` | Mark notifications as seen |
 | GET / PUT | `/api/profile` | Read or update your profile and targets |
 | POST | `/api/workouts/plan` | Generate a plan from training days |
 | POST | `/api/workouts/plan/custom` | Start an empty plan to build by hand |

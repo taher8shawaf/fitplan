@@ -80,6 +80,8 @@ const I18N = {
     saveCodeHint: "إذا نسيت كلمة السر، هالكود بيخليك تختار وحدة جديدة. بيشتغل مرة وحدة وما منقدر نعرضه مرة ثانية، فخذله صورة شاشة أو اكتبه.",
     copyCode: "انسخ الكود", codeSaved: "حفظته", codeCopied: "تم نسخ الكود",
     wrongPassword: "كلمة السر غلط.", wrongCode: "الإيميل أو كود الاسترجاع غلط. تأكد من الكود يلي حفظته.",
+    notifications: "الإشعارات", notificationsNew: "الإشعارات: {n} جديد", noNotifications: "ما في إشعارات لسا. لما حدا يتابعك أو يعجبه تمرينك بتشوفه هون.",
+    notifFollowed: "{name} بلّش يتابعك", notifFollowedBack: "{name} بلّش يتابعك، وإنت بتتابعه", notifLiked: "{name} عجبه تمرينك ({day})", followBack: "تابعه",
     tooManyTries: "محاولات كتير. استنى شوي (حوالي ربع ساعة) وجرّب مرة تانية.",
     pwTooLong: "كلمة السر طويلة كتير. خليها أقصر (حتى 36 حرف عربي أو 72 حرف إنجليزي).",
     pwWeak: "كلمة السر سهلة كتير ينحزر. استعمل كلمة أطول فيها أحرف وأرقام مختلفة.",
@@ -255,6 +257,8 @@ const I18N = {
     saveCodeHint: "If you forget your password, this code lets you set a new one. It works once and can't be shown again, so take a screenshot or write it down.",
     copyCode: "Copy the code", codeSaved: "I saved it", codeCopied: "Code copied",
     wrongPassword: "Wrong password.", wrongCode: "Wrong email or recovery code. Check the code you saved.",
+    notifications: "Notifications", notificationsNew: "Notifications: {n} new", noNotifications: "No notifications yet. When someone follows you or likes a workout, you'll see it here.",
+    notifFollowed: "{name} started following you", notifFollowedBack: "{name} started following you; you follow them too", notifLiked: "{name} liked your workout ({day})", followBack: "Follow back",
     tooManyTries: "Too many tries. Wait about 15 minutes and try again.",
     pwTooLong: "That password is too long. Keep it under 72 English or 36 Arabic letters.",
     pwWeak: "That password is too easy to guess. Use a longer one with different letters and numbers.",
@@ -535,11 +539,13 @@ function toggleTheme() {
 
 function logout() {
   state.token = null; state.user = null; store.del("token");
+  state.notifLoaded = false; state.notifUnread = 0;
   render();
 }
 
 // ---------------------------------------------------------------- icons
 const ICONS = {
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
   bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></svg>',
   mark: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="3" height="6" rx="1"/><rect x="5.5" y="7" width="3" height="10" rx="1"/><rect x="15.5" y="7" width="3" height="10" rx="1"/><rect x="19" y="9" width="3" height="6" rx="1"/><rect x="8.5" y="11" width="7" height="2" rx="1"/></svg>',
@@ -562,18 +568,23 @@ const $app = document.getElementById("app");
 
 const brand = () => `<div class="brand"><span class="brand-mark">${ICONS.mark}</span><span>Fit<b>Plan</b></span></div>`;
 const topActions = () => `<div class="top-actions">
+    ${state.token ? `<button class="round-btn bell" data-action="notifications" aria-label="${t("notifications")}">${ICONS.bell}<span class="badge" id="notif-badge"${state.notifUnread ? "" : " hidden"}>${num(Math.min(state.notifUnread, 99))}</span></button>` : ""}
     <button class="round-btn" data-action="theme" title="${t("theme")}" aria-label="${t("theme")}">${state.theme === "light" ? ICONS.moon : ICONS.sun}</button>
     <button class="round-btn" data-action="lang" aria-label="language">${isAr() ? "EN" : "ع"}</button>
   </div>`;
 
 function header() {
-  return `<div class="topbar">${brand()}${topActions()}</div>`;
+  return `<div class="topbar" id="topbar">${brand()}${topActions()}</div>`;
 }
+
+// The top bar stays at the top while scrolling; once the page moves under it, it gets a line below it.
+function markStuck() { document.getElementById("topbar")?.classList.toggle("stuck", window.scrollY > 8); }
+window.addEventListener("scroll", markStuck, { passive: true });
 
 function nav() {
   return `<nav class="nav"><div class="nav-inner">
     ${["today", "plan", "food", "coach", "social", "profile"].map((k) => `
-      <button class="${state.tab === k ? "active" : ""}" data-tab="${k}">${ICONS[k]}<span>${t(k)}</span></button>`).join("")}
+      <button class="${state.tab === k ? "active" : ""}" data-tab="${k}">${ICONS[k]}<span>${t(k)}</span>${k === "social" ? `<i class="nav-dot" id="nav-dot"${state.notifUnread ? "" : " hidden"}></i>` : ""}</button>`).join("")}
   </div></nav>`;
 }
 
@@ -588,6 +599,8 @@ async function render() {
     const body = await views[state.tab]();
     $app.innerHTML = `<div class="shell">${header()}${body}</div>${nav()}`;
     afterRender[state.tab]?.();
+    markStuck();
+    if (!state.notifLoaded) { state.notifLoaded = true; loadNotifications(); }
   } catch (e) {
     if (e.message !== "unauthorized") $app.innerHTML = `<div class="shell">${header()}<div class="card error">${esc(e.message)}</div></div>${nav()}`;
   }
@@ -1863,6 +1876,55 @@ async function copyFromYesterday(mealType = null) {
   if (res.length) render();
 }
 
+// ---------------------------------------------------------------- notifications
+// New followers and likes. The count is checked on start, every minute while the app is open,
+// and whenever the user comes back to the tab; opening the list marks everything as seen.
+function updateNotifBadges() {
+  const n = state.notifUnread || 0;
+  const badge = document.getElementById("notif-badge");
+  if (badge) { badge.hidden = !n; badge.textContent = num(Math.min(n, 99)); }
+  const dot = document.getElementById("nav-dot");
+  if (dot) dot.hidden = !n;
+  const bell = document.querySelector('[data-action="notifications"]');
+  if (bell) bell.setAttribute("aria-label", n ? tf("notificationsNew", { n: num(n) }) : t("notifications"));
+}
+
+async function loadNotifications() {
+  if (!state.token || !navigator.onLine) return null;
+  try {
+    const res = await api("/api/notifications");
+    state.notifUnread = res.unread;
+    updateNotifBadges();
+    return res;
+  } catch { return null; }  // a missed check is retried in a minute
+}
+
+setInterval(() => { if (document.visibilityState === "visible") loadNotifications(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loadNotifications(); });
+
+const localDayOf = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+function notificationRow(n) {
+  const name = `<b>${esc(n.user.name)}</b>`;
+  const text = n.type === "follow"
+    ? tf(n.user.is_following ? "notifFollowedBack" : "notifFollowed", { name })
+    : tf("notifLiked", { name, day: relDay(n.workout_day) });
+  const action = n.type === "follow" && !n.user.is_following ? followBtn(n.user).replace("+ " + t("follow"), t("followBack")) : "";
+  return `<li class="notif ${n.unread ? "unread" : ""}">${avatar(n.user)}
+    <div class="notif-text"><span>${text}</span><span class="time">${relDay(localDayOf(n.at))}</span></div>${action}</li>`;
+}
+
+async function openNotifications() {
+  const res = await loadNotifications();
+  if (!res) return toast(t(navigator.onLine ? "serverError" : "offline"));
+  openSheet(`<h2>${t("notifications")}</h2>
+    ${res.items.length ? `<ul class="notif-list">${res.items.map(notificationRow).join("")}</ul>`
+      : `<p class="empty">${t("noNotifications")}</p>`}`);
+  if (res.unread) {
+    try { await api("/api/notifications/seen", { method: "POST" }); state.notifUnread = 0; updateNotifBadges(); } catch { /* shows again next time */ }
+  }
+}
+
 // ---------------------------------------------------------------- social
 const avatar = (u, size = "") => `<button class="avatar ${size}" data-action="open-user" data-u="${esc(u.username)}" aria-label="${esc(u.name)}">${esc((u.name || "?").trim().charAt(0).toUpperCase())}</button>`;
 
@@ -2559,6 +2621,7 @@ document.addEventListener("click", async (ev) => {
       catch { const box = document.getElementById("code-box"); getSelection().selectAllChildren(box); }
     }
     else if (a === "logout") logout();
+    else if (a === "notifications") await openNotifications();
     else if (a === "logout-all") {
       try {
         const res = await api("/api/auth/logout-all", { method: "POST" });

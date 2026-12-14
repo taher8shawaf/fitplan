@@ -10,7 +10,19 @@ from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session
 
 from app.database import engine, init_db
-from app.routers import auth, coach, meal_planner, meals, profile, progress, social, streaks, tracking, workouts
+from app.routers import (
+    auth,
+    coach,
+    meal_planner,
+    meals,
+    notifications,
+    profile,
+    progress,
+    social,
+    streaks,
+    tracking,
+    workouts,
+)
 from app.seed import seed_foods
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -99,6 +111,7 @@ app.include_router(progress.router)
 app.include_router(meal_planner.router)
 app.include_router(coach.router)
 app.include_router(streaks.router)
+app.include_router(notifications.router)
 
 
 @app.get("/health", tags=["meta"])

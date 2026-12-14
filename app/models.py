@@ -45,6 +45,8 @@ class User(SQLModel, table=True):
     recovery_hash: str | None = None  # bcrypt hash of the one-time code that resets a forgotten password
     # Goes up by one on a password change, a reset or "sign out everywhere": every older login token stops working.
     token_version: int = 0
+    # When the user last opened their notifications: anything newer shows as unread.
+    notifications_seen_at: datetime | None = None
     created_at: datetime = Field(default_factory=utcnow)
 
 

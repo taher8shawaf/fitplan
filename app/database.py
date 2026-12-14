@@ -70,6 +70,7 @@ NEW_COLUMNS = {
         "is_private": "BOOLEAN NOT NULL DEFAULT FALSE",
         "recovery_hash": "VARCHAR",
         "token_version": "INTEGER NOT NULL DEFAULT 0",
+        "notifications_seen_at": "TIMESTAMP WITH TIME ZONE",
     },
     "food": {"kind": "VARCHAR NOT NULL DEFAULT 'food'", "category": "VARCHAR NOT NULL DEFAULT ''"},
     "profile": {"tdee_override": "INTEGER"},

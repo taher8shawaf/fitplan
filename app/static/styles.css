@@ -122,7 +122,13 @@ p, li, .sub { text-wrap: pretty; }
 .post-stats b, .range-labels b, .time, .n, .calc { font-variant-numeric: tabular-nums; }
 
 /* ------------------------------------------------------------------ header */
-.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+/* stays at the top while scrolling, so theme, language and notifications are always one tap away */
+.topbar {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+  margin: -18px -18px 16px; padding: calc(12px + env(safe-area-inset-top)) 18px 12px;
+  background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s;
+}
+.topbar.stuck { border-bottom-color: var(--border); box-shadow: 0 6px 18px -14px rgba(0, 0, 0, .5); }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: var(--t-xl); line-height: 1; }
 .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; }
 .brand-mark svg { width: 20px; height: 20px; }
@@ -134,6 +140,20 @@ p, li, .sub { text-wrap: pretty; }
 }
 .round-btn:hover { color: var(--text); background: var(--tint); }
 .round-btn svg { width: 18px; height: 18px; }
+.bell { position: relative; }
+.badge {
+  position: absolute; top: -5px; inset-inline-end: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+  background: var(--danger); color: var(--bg); font-size: 11.5px; font-weight: 700; line-height: 20px; text-align: center;
+  font-variant-numeric: tabular-nums; border: 2px solid var(--bg);
+}
+.badge[hidden], .nav-dot[hidden] { display: none; }
+
+.notif-list { list-style: none; margin: 0; padding: 0; }
+.notif { display: flex; align-items: center; gap: 12px; padding: 12px 10px; border-radius: var(--r-md); }
+.notif + .notif { border-top: 1px solid var(--border); }
+.notif.unread { background: var(--accent-soft); border-top-color: transparent; }
+.notif-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: var(--t-sm); line-height: 1.5; }
+.notif-text .time { color: var(--muted); font-size: var(--t-xs); }
 
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
 .page-head > :first-child { min-width: 0; }
@@ -258,6 +278,8 @@ select option, select optgroup { background: var(--surface); color: var(--text);
 .nav button svg { width: 22px; height: 22px; }
 .nav button.active { color: var(--text); font-weight: 600; }
 .nav button.active svg { stroke-width: 2.4; }
+.nav button { position: relative; }
+.nav-dot { position: absolute; top: 8px; inset-inline-start: calc(50% + 6px); width: 9px; height: 9px; border-radius: 50%; background: var(--danger); border: 2px solid var(--bg); }
 .nav button.active::after { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--accent); margin-top: 1px; }
 
 /* ------------------------------------------------------------------ today: greeting + session */
