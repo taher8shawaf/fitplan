@@ -10,6 +10,12 @@
       var th = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       document.documentElement.dataset.theme = th;
     } catch (e) { document.documentElement.dataset.theme = "dark"; }
+    // The language too: the saved one, or the browser's (Arabic for Arabic browsers, English for the rest).
+    try {
+      var lg = localStorage.getItem("lang") || (/^ar\b/i.test(navigator.language) ? "ar" : "en");
+      document.documentElement.lang = lg;
+      document.documentElement.dir = lg === "ar" ? "rtl" : "ltr";
+    } catch (e) { /* keeps Arabic */ }
     // Someone who is not signed in sees the landing page first, unless they came to sign in or sign up.
     try {
       if (!localStorage.getItem("token") && !/[?&](login|signup)\b/.test(location.search)) location.replace("/welcome/");

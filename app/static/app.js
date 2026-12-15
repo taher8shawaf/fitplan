@@ -20,7 +20,7 @@ const I18N = {
     streaksTitle: "الستريك", endsTonight: "بينتهي الليلة", streakDaysLabel: "يوم ستريك", streakHow: "كيف يشتغل؟", last14: "آخر 14 يوم",
     streakSafe: "اتمرنت اليوم، ستريكك بأمان لحد {d}.", streakRestDay: "يوم راحة. تمرّن بأي يوم لحد {d} عشان يكمل.",
     streakLastChance: "آخر فرصة: تمرّن اليوم وإلا بينتهي ستريكك الليلة.", streakStart: "تمرّن اليوم وسجّل تمرينك، ويبلش ستريكك.",
-    streakBest: "أفضل ستريك وصلتله: {n} يوم", friendStreaks: "ستريك مع أصحابك",
+    streakBest: "أفضل ستريك وصلتله: {n}", friendStreaks: "ستريك مع أصحابك",
     friendsNone: "ما عندك أصحاب لسا. تابع صاحبك وخليه يتابعك، ويبلش ستريككم.",
     help1: "سجّل تمرينك بصفحة اليوم. كل تمرين بيحافظ على الستريك.", help2: "مسموح يومين راحة ورا بعض. اليوم الثالث بدون تمرين بينهي الستريك.",
     help3: "الرقم بيعد الأيام من أول تمرين بالستريك لليوم.", help4: "تابع صاحبك ويتابعك، وبيصير بينكم ستريك يعد الأيام اللي كنتوا فيها الاثنين مكمّلين. إذا صاحبك ما اتمرن، انكزه.",
@@ -32,7 +32,7 @@ const I18N = {
     nutritionSub: "أكلك آخر 7 أيام مقارنة بهدفك.", weightSub: "متوسط وزنك كل أسبوع.", showAllMuscles: "كل العضلات ({n})", byExercise: "حسب التمرين",
     coachSub: "مدربك الشخصي، يعرف جدولك وتمارينك وأكلك ووزنك.", coachWeekly: "ملخص الأسبوع", coachWeeklyMake: "اكتب لي ملخص هالأسبوع",
     coachWeeklyHint: "كل أسبوع يكتب لك المدرب شو تحسّن، وشو ناقص، وهدفك للأسبوع الجاي.", coachChat: "اسأل مدربك",
-    coachPlaceholder: "اكتب سؤالك…", coachSend: "إرسال", coachTyping: "المدرب عم يكتب…", coachLeft: "باقي لك {n} رسالة اليوم",
+    coachPlaceholder: "اكتب سؤالك…", coachSend: "إرسال", coachTyping: "المدرب عم يكتب…", coachLeft: "باقيلك {n} اليوم",
     coachLimit: "خلصت رسايل اليوم. ارجع بكرة.", coachUnavailable: "المدرب مو متاح حالياً، جرّب بعد شوي.",
     coachDisclaimer: "المدرب ذكاء اصطناعي وممكن يغلط، ومو بديل عن الطبيب. إذا عندك ألم أو إصابة راجع مختص.",
     coachApply: "طبّق التغييرات", coachApplied: "انطبّقت على جدولك", coachAppliedToast: "تعدّل جدولك",
@@ -47,7 +47,7 @@ const I18N = {
     setupProfile: "كمّل ملفك عشان نحسب احتياجك", goProfile: "روح لملفي",
     chooseDays: "اختر أيام التمرين (من 2 إلى 6)", generate: "سوّ الجدول", regenerate: "جدول جديد",
     cancel: "إلغاء", addExercise: "أضف تمرين", add: "إضافة", progress: "تقدّمك", pickExercise: "اختر تمرين",
-    noProgress: "سجّل هذا التمرين عشان يطلع لك التقدّم", e1rm: "أقصى وزن متوقع (1RM)",
+    noProgress: "سجّل هذا التمرين عشان يطلع لك التقدّم", e1rm: "أقصى وزن متوقع لعدّة وحدة",
     breakfast: "فطور", lunch: "غداء", dinner: "عشاء", snack: "سناك", nothingYet: "ما سجلت شي",
     addFood: "أضف أكل", searchFood: "ابحث: دجاج، رز، بيض…", grams: "الكمية (غرام)", meal: "الوجبة",
     customFood: "أكل مو موجود؟ أضفه بنفسك", nameAr: "الاسم بالعربي", nameEn: "الاسم بالإنجليزي",
@@ -68,7 +68,7 @@ const I18N = {
     sets: "مجموعات", repsShort: "تكرار", emptyDay: "ما فيه تمارين. أضف أول تمرين من تحت.",
     customExercise: "تمرين مو موجود؟ أضفه بنفسك", muscle: "العضلة", createExercise: "حفظ التمرين",
     myExercises: "تماريني",
-    theme: "تبديل المظهر", rest: "راحة", restDone: "يلا المجموعة الجاية", setsWord: "مجموعة",
+    theme: "تبديل المظهر", rest: "راحة", restDone: "يلا المجموعة الجاية",
     cat_all: "الكل", cat_protein: "لحوم وبيض", cat_dairy: "ألبان وأجبان", cat_grains: "خبز ونشويات", cat_legumes: "بقوليات",
     cat_veg: "خضار", cat_fruit: "فواكه", cat_nuts: "مكسرات وبذور", cat_fats: "زيوت وإضافات", cat_dishes: "أطباق",
     cat_fastfood: "وجبات سريعة", cat_snacks: "سناكات وحلويات", cat_drinks: "مشروبات", cat_supplements: "مكملات", cat_mine: "أكلاتي",
@@ -79,6 +79,7 @@ const I18N = {
     resendCode: "ما وصلك؟ ابعت رمز جديد", changeEmail: "غيّر الإيميل", codeResent: "بعتنا رمز جديد، والقديم ما عاد يشتغل.",
     passwordReset: "تغيّرت كلمة السر ودخلت لحسابك.", emailNotSetUp: "استرجاع كلمة السر بالإيميل مو جاهز حالياً. جرّب بعدين.",
     wrongPassword: "كلمة السر غلط.", wrongCode: "الرمز غلط أو انتهت صلاحيته. تأكد منه، أو اطلب رمز جديد.",
+    switchLang: "غيّر اللغة للإنجليزي",
     notifications: "الإشعارات", notificationsNew: "الإشعارات: {n} جديد", noNotifications: "ما في إشعارات لسا. لما حدا يتابعك أو يعجبه تمرينك بتشوفه هون.",
     notifFollowed: "{name} بلّش يتابعك", notifFollowedBack: "{name} بلّش يتابعك، وإنت بتتابعه", notifLiked: "{name} عجبه تمرينك ({day})", followBack: "تابعه",
     tooManyTries: "محاولات كتير. استنى شوي (حوالي ربع ساعة) وجرّب مرة تانية.",
@@ -134,16 +135,16 @@ const I18N = {
     privateHint: "لو فعّلته، محد يشوف تمارينك غيرك.", noResults: "ما لقينا أحد", noWorkoutsYet: "ما سجّل تمارين للحين",
     perSide: "على كل جهة", barNote: "مع بار 20 كغ", underBar: "الوزن أقل من وزن البار (20 كغ)",
     enterWeight: "اكتب الوزن ونحسب لك الأقراص", approx: "أقرب تركيبة", noPlates: "البار لحاله",
-    exercisesWord: "تمارين", greeting: "هلا {name}",
+    greeting: "هلا {name}",
     tabSearch: "بحث", tabSaved: "وجباتي", tabQuick: "سريع", addTo: "أضف إلى",
     savedMeals: "وجباتي المحفوظة", noSavedMeals: "ما عندك وجبات محفوظة. اضغط جنب أي وجبة سجّلتها عشان تحفظها.",
     items: "أصناف", recipes: "وصفاتي", noRecipes: "سوّ وصفة من مكوناتها، مثل كبسة البيت، ونحسب لك سعرات الحصة.",
-    newRecipe: "+ وصفة جديدة", addServing: "+ حصة", perServing: "للحصة", servings: "عدد الحصص", servingsWord: "حصص",
+    newRecipe: "+ وصفة جديدة", addServing: "+ حصة", perServing: "للحصة", servings: "عدد الحصص",
     cookedWeight: "الوزن بعد الطبخ (اختياري، غ)", cookedHint: "الطبخ يغيّر الوزن (الرز يشرب ماي واللحم ينكمش). لو تعرف الوزن بعد الطبخ، الحساب يصير أدق.",
     ingredients: "المكونات", addIngredient: "ابحث عن مكوّن وأضفه…", saveRecipe: "احفظ الوصفة", recipeTotal: "المجموع",
     quickHint: "لما تاكل برا وتعرف السعرات تقريبًا، اكتبها مباشرة.", quickName: "وش أكلت؟ (اختياري)",
     saveAsMeal: "احفظ كوجبة", mealName: "اسم الوجبة", copyYesterday: "انسخ أمس", copyMealYesterday: "انسخ من أمس",
-    nothingToCopy: "ما فيه شي تنسخه من أمس", copiedN: "تم نسخ {n} أصناف", yourMeals: "وجباتك",
+    nothingToCopy: "ما فيه شي تنسخه من أمس", copiedN: "نسخنا {n}", yourMeals: "وجباتك",
     water: "الماء", ml: "مل", glass: "كوب", bottle: "قارورة", waterGoalDone: "وصلت هدفك اليوم",
     adaptiveTitle: "حرقك الحقيقي", adaptiveIntro: "المعادلة تقدير عام. لو تسجّل وزنك وأكلك، نحسب حرقك الحقيقي من بياناتك أنت ونعدّل سعراتك.",
     todayWeight: "وزنك اليوم (كغ)", logWeight: "سجّل", weighIns: "مرات تسجيل الوزن", loggedDays: "أيام سجّلت فيها أكلك", periodDays: "المدة (أيام)",
@@ -161,14 +162,14 @@ const I18N = {
     musclesFocus: "ركّز عليها بتمرينك الجاي: {list}", musclesNone: "سجّل تمرين هالأسبوع عشان تتلون عضلاتك هنا.",
     thisWeek: "هالأسبوع", prevWeek: "الأسبوع اللي قبل", nextWeek: "الأسبوع اللي بعد",
     strengthTitle: "قوة كل عضلة", strengthSub: "آخر 8 أسابيع", strengthNone: "سجّل نفس التمرين مرتين بأسبوعين مختلفين عشان يطلع تطور عضلاته.",
-    strengthNote: "كل تمرين ينقاس على أول مرة سويته، والعضلة متوسط تمارينها.", exercisesCount: "{n} تمارين", exerciseOne: "تمرين واحد",
+    strengthNote: "كل تمرين ينقاس على أول مرة سويته، والعضلة متوسط تمارينها.",
     progressTab: "تقدّمي", progressTitle: "تقدّمك",
     adherenceTitle: "الالتزام بالتمارين", adherenceThisWeek: "هالأسبوع: {done} من {planned}", adherenceNoPlan: "سوّ جدول تمارين عشان نحسب التزامك.",
-    adherenceWait: "بعد أول أسبوع كامل بتطلع لك النسبة.", last4Weeks: "آخر 4 أسابيع", workoutsWord: "تمارين",
+    adherenceWait: "بعد أول أسبوع كامل بتطلع لك النسبة.", last4Weeks: "آخر 4 أسابيع",
     weightTitle: "الوزن الأسبوعي", weightNone: "سجّل وزنك من تبويب احتياجي عشان يطلع لك هنا.", latestWeight: "آخر وزن",
-    changeOverWeeks: "التغيير خلال {n} أسابيع", perWeekShort: "بالأسبوع", weeklyAvgNote: "كل عمود متوسط وزنك بالأسبوع",
+    changeOverWeeks: "التغيير خلال {n}", perWeekShort: "بالأسبوع", weeklyAvgNote: "كل عمود متوسط وزنك بالأسبوع",
     nutritionTitle: "السعرات والبروتين", last7: "آخر 7 أيام", avgCalories: "متوسط السعرات", avgProtein: "متوسط البروتين",
-    daysOnTarget: "{n} من {m} أيام على الهدف", nutritionNone: "سجّل أكلك عشان يطلع لك هنا.", targetLine: "الخط = هدفك",
+    daysOnTarget: "{n} من {m} على الهدف", nutritionNone: "سجّل أكلك عشان يطلع لك هنا.", targetLine: "الخط = هدفك",
     liftsTitle: "تطور الأوزان", liftsNone: "سجّل نفس التمرين مرتين عشان يطلع تطوره.", liftsNote: "حسب أقصى وزن تقديري لعدة وحدة",
     mpTitle: "مخطط الوجبات", mpDesc: "نبني لك يوم أكل كامل على قد سعراتك وبروتينك، من أكل تحبه وعلى قد ميزانيتك.",
     mpMake: "اعمل لي خطة", mpAnother: "خطة ثانية", mpLogAll: "سجّل الخطة لهاليوم", mpLogged: "انضافت الخطة لأكلك",
@@ -177,7 +178,7 @@ const I18N = {
     mpLike: "تحبه", mpAvoid: "ما تبيه", mpSwap: "بدّل", mpSwapTitle: "بدائل: {name}", mpSwapProtein: "بنفس البروتين تقريبًا",
     mpSwapKcal: "بنفس السعرات تقريبًا", mpNoSwaps: "ما فيه بدائل تناسب تفضيلاتك.", mpNeedProfile: "عبّي معلوماتك بصفحة ملفي أول.",
     mpDayTotal: "مجموع الخطة", mpRole_protein: "بروتين", mpRole_carb: "نشويات", mpRole_veg: "خضار", mpRole_fat: "دهون", mpRole_fruit: "فواكه", mpClear: "إخفاء الخطة",
-    workoutSaved: "عاش! انحفظ تمرينك", yourWeek: "أسبوعك", trainingDays: "أيام تمرين", minutesShort: "دقيقة", editDay: "تعديل", doneEditing: "تم",
+    workoutSaved: "عاش! انحفظ تمرينك", yourWeek: "أسبوعك", trainingDays: "أيام تمرين", editDay: "تعديل", doneEditing: "تم",
     workoutN: "التمرين {n}", tapDay: "اضغط على يوم عشان تروح له",
   },
   en: {
@@ -198,7 +199,7 @@ const I18N = {
     streaksTitle: "Streak", endsTonight: "ends tonight", streakDaysLabel: "day streak", streakHow: "How it works", last14: "Last 14 days",
     streakSafe: "You trained today. Your streak is safe until {d}.", streakRestDay: "Rest day. Train any day until {d} to keep it going.",
     streakLastChance: "Last chance: train today or your streak ends tonight.", streakStart: "Train today and log it to start your streak.",
-    streakBest: "Your best: {n} days", friendStreaks: "Streaks with friends",
+    streakBest: "Your best: {n}", friendStreaks: "Streaks with friends",
     friendsNone: "No friends yet. Follow a friend and have them follow you back to start a streak together.",
     help1: "Log your workout on the Today page. Every workout keeps your streak alive.", help2: "You can rest up to 2 days in a row. A third day without training ends the streak.",
     help3: "The number counts days, from the first workout of the streak to today.", help4: "Follow a friend who follows you back and you get a shared streak: the days you've both kept yours. If a friend hasn't trained, nudge them.",
@@ -210,7 +211,7 @@ const I18N = {
     nutritionSub: "Your food over the last 7 days against your targets.", weightSub: "Your average weight each week.", showAllMuscles: "All muscles ({n})", byExercise: "By exercise",
     coachSub: "Your personal trainer. Knows your plan, workouts, food and weight.", coachWeekly: "Weekly check-in", coachWeeklyMake: "Write this week's check-in",
     coachWeeklyHint: "Each week the coach writes what improved, what's missing, and your goal for next week.", coachChat: "Ask your coach",
-    coachPlaceholder: "Type your question…", coachSend: "Send", coachTyping: "Coach is typing…", coachLeft: "{n} messages left today",
+    coachPlaceholder: "Type your question…", coachSend: "Send", coachTyping: "Coach is typing…", coachLeft: "{n} left today",
     coachLimit: "You've used today's messages. Come back tomorrow.", coachUnavailable: "The coach isn't available right now. Try again soon.",
     coachDisclaimer: "The coach is AI and can make mistakes. It's not a doctor: for pain or injury, see a professional.",
     coachApply: "Apply changes", coachApplied: "Applied to your plan", coachAppliedToast: "Plan updated",
@@ -225,7 +226,7 @@ const I18N = {
     setupProfile: "Complete your profile so we can calculate your needs", goProfile: "Go to profile",
     chooseDays: "Pick your training days (2 to 6)", generate: "Generate plan", regenerate: "New plan",
     cancel: "Cancel", addExercise: "Add exercise", add: "Add", progress: "Your progress", pickExercise: "Pick an exercise",
-    noProgress: "Log this exercise to see your progress", e1rm: "Estimated 1RM",
+    noProgress: "Log this exercise to see your progress", e1rm: "Estimated one-rep max",
     breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner", snack: "Snack", nothingYet: "Nothing logged",
     addFood: "Add food", searchFood: "Search: chicken, rice, egg…", grams: "Amount (grams)", meal: "Meal",
     customFood: "Can't find a food? Add your own", nameAr: "Arabic name", nameEn: "English name",
@@ -246,7 +247,7 @@ const I18N = {
     sets: "sets", repsShort: "reps", emptyDay: "No exercises yet. Add some below 👇",
     customExercise: "Missing an exercise? Add your own", muscle: "Muscle", createExercise: "Save exercise",
     myExercises: "My exercises",
-    theme: "Toggle theme", rest: "Rest", restDone: "Next set", setsWord: "sets",
+    theme: "Toggle theme", rest: "Rest", restDone: "Next set",
     cat_all: "All", cat_protein: "Meat & eggs", cat_dairy: "Dairy", cat_grains: "Bread & grains", cat_legumes: "Legumes",
     cat_veg: "Vegetables", cat_fruit: "Fruit", cat_nuts: "Nuts & seeds", cat_fats: "Oils & extras", cat_dishes: "Dishes",
     cat_fastfood: "Fast food", cat_snacks: "Snacks & sweets", cat_drinks: "Drinks", cat_supplements: "Supplements", cat_mine: "My foods",
@@ -257,6 +258,7 @@ const I18N = {
     resendCode: "Didn't get it? Send a new code", changeEmail: "Use another email", codeResent: "New code sent; the old one no longer works.",
     passwordReset: "Password changed, and you're signed in.", emailNotSetUp: "Password reset by email isn't available right now. Try again later.",
     wrongPassword: "Wrong password.", wrongCode: "That code is wrong or has expired. Check it, or ask for a new one.",
+    switchLang: "Switch to Arabic",
     notifications: "Notifications", notificationsNew: "Notifications: {n} new", noNotifications: "No notifications yet. When someone follows you or likes a workout, you'll see it here.",
     notifFollowed: "{name} started following you", notifFollowedBack: "{name} started following you; you follow them too", notifLiked: "{name} liked your workout ({day})", followBack: "Follow back",
     tooManyTries: "Too many tries. Wait about 15 minutes and try again.",
@@ -312,16 +314,16 @@ const I18N = {
     privateHint: "When on, nobody but you can see your workouts.", noResults: "No one found", noWorkoutsYet: "No workouts logged yet",
     perSide: "per side", barNote: "on a 20 kg bar", underBar: "Less than the bar itself (20 kg)",
     enterWeight: "Enter a weight to see the plates", approx: "closest match", noPlates: "Empty bar",
-    exercisesWord: "exercises", greeting: "Hi {name}",
+    greeting: "Hi {name}",
     tabSearch: "Search", tabSaved: "My meals", tabQuick: "Quick", addTo: "Add to",
     savedMeals: "Saved meals", noSavedMeals: "No saved meals yet. Tap next to any meal you've logged to save it.",
     items: "items", recipes: "My recipes", noRecipes: "Build a recipe from its ingredients (like your home kabsa) and we'll work out the calories per serving.",
-    newRecipe: "+ New recipe", addServing: "+ Serving", perServing: "per serving", servings: "Servings", servingsWord: "servings",
+    newRecipe: "+ New recipe", addServing: "+ Serving", perServing: "per serving", servings: "Servings",
     cookedWeight: "Weight after cooking (optional, g)", cookedHint: "Cooking changes weight (rice absorbs water, meat shrinks). If you know the cooked weight, the numbers are more accurate.",
     ingredients: "Ingredients", addIngredient: "Search for an ingredient to add…", saveRecipe: "Save recipe", recipeTotal: "Total",
     quickHint: "Eating out and roughly know the calories? Enter them directly.", quickName: "What did you eat? (optional)",
     saveAsMeal: "Save as meal", mealName: "Meal name", copyYesterday: "Copy yesterday", copyMealYesterday: "Copy from yesterday",
-    nothingToCopy: "Nothing to copy from yesterday", copiedN: "Copied {n} items", yourMeals: "Your meals",
+    nothingToCopy: "Nothing to copy from yesterday", copiedN: "Copied {n}", yourMeals: "Your meals",
     water: "Water", ml: "ml", glass: "glass", bottle: "bottle", waterGoalDone: "Goal reached today",
     adaptiveTitle: "Your real burn", adaptiveIntro: "The formula is a general estimate. Log your weight and food, and we'll measure your actual burn from your own data and adjust your calories.",
     todayWeight: "Today's weight (kg)", logWeight: "Log", weighIns: "Weigh-ins", loggedDays: "Days with food logged", periodDays: "Period (days)",
@@ -339,14 +341,14 @@ const I18N = {
     musclesFocus: "Give these some work next session: {list}", musclesNone: "Log a workout this week and your muscles light up here.",
     thisWeek: "This week", prevWeek: "Previous week", nextWeek: "Next week",
     strengthTitle: "Strength by muscle", strengthSub: "Last 8 weeks", strengthNone: "Log the same exercise in two different weeks to see that muscle's trend.",
-    strengthNote: "Each exercise is measured against your first session; a muscle is the average of its exercises.", exercisesCount: "{n} exercises", exerciseOne: "1 exercise",
+    strengthNote: "Each exercise is measured against your first session; a muscle is the average of its exercises.",
     progressTab: "Progress", progressTitle: "Your progress",
     adherenceTitle: "Workout consistency", adherenceThisWeek: "This week: {done} of {planned}", adherenceNoPlan: "Make a workout plan to track consistency.",
-    adherenceWait: "Your score appears after your first full week.", last4Weeks: "Last 4 weeks", workoutsWord: "workouts",
+    adherenceWait: "Your score appears after your first full week.", last4Weeks: "Last 4 weeks",
     weightTitle: "Weekly weight", weightNone: "Log your weight under Targets to see it here.", latestWeight: "Latest weight",
-    changeOverWeeks: "Change over {n} weeks", perWeekShort: "per week", weeklyAvgNote: "Each bar is your average weight that week",
+    changeOverWeeks: "Change over {n}", perWeekShort: "per week", weeklyAvgNote: "Each bar is your average weight that week",
     nutritionTitle: "Calories and protein", last7: "Last 7 days", avgCalories: "Average calories", avgProtein: "Average protein",
-    daysOnTarget: "{n} of {m} days on target", nutritionNone: "Log your food to see it here.", targetLine: "The line is your target",
+    daysOnTarget: "{n} of {m} on target", nutritionNone: "Log your food to see it here.", targetLine: "The line is your target",
     liftsTitle: "Strength progress", liftsNone: "Log the same exercise twice to see its progress.", liftsNote: "By estimated one-rep max",
     mpTitle: "Meal planner", mpDesc: "A full day of meals sized to your calories and protein, from food you like and within your budget.",
     mpMake: "Make me a plan", mpAnother: "Another plan", mpLogAll: "Log plan for this day", mpLogged: "Plan added to your meals",
@@ -355,7 +357,7 @@ const I18N = {
     mpLike: "Like", mpAvoid: "Avoid", mpSwap: "Swap", mpSwapTitle: "Swaps: {name}", mpSwapProtein: "About the same protein",
     mpSwapKcal: "About the same calories", mpNoSwaps: "No swaps fit your preferences.", mpNeedProfile: "Fill in your info on the Profile page first.",
     mpDayTotal: "Plan total", mpRole_protein: "Protein", mpRole_carb: "Carbs", mpRole_veg: "Vegetables", mpRole_fat: "Fats", mpRole_fruit: "Fruit", mpClear: "Hide plan",
-    workoutSaved: "Nice work! Workout saved", yourWeek: "Your week", trainingDays: "training days", minutesShort: "min", editDay: "Edit", doneEditing: "Done",
+    workoutSaved: "Nice work! Workout saved", yourWeek: "Your week", trainingDays: "training days", editDay: "Edit", doneEditing: "Done",
     workoutN: "Workout {n}", tapDay: "Tap a day to jump to it",
   },
 };
@@ -369,7 +371,7 @@ const store = {
 
 // ---------------------------------------------------------------- state
 const state = {
-  lang: store.get("lang") || "ar",
+  lang: store.get("lang") || (/^ar\b/i.test(navigator.language) ? "ar" : "en"),
   theme: store.get("theme") || (window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark"),
   token: store.get("token"),
   tab: "today",
@@ -397,6 +399,48 @@ const t = (k) => I18N[state.lang][k] ?? k;
 const meta = (...parts) => `<span class="meta">${parts.filter(Boolean).map((p) => `<span>${p}</span>`).join("")}</span>`;
 const tf = (k, vars) => t(k).replace(/\{(\w+)\}/g, (_, v) => vars[v]);
 const isAr = () => state.lang === "ar";
+// The comma between items: "،" in Arabic, ", " in English.
+const sep = () => (isAr() ? "، " : ", ");
+
+// A number with its word in the right form. Arabic has more forms than English:
+// 1 مجموعة وحدة, 2 مجموعتين, 3-10 مجموعات, 11+ مجموعة; English has 1 set, 2 sets.
+// The browser's own plural rules (Intl.PluralRules) pick the form.
+const PLURALS = {
+  ar: {
+    sets: { one: "مجموعة وحدة", two: "مجموعتين", few: "{n} مجموعات", other: "{n} مجموعة" },
+    exercises: { one: "تمرين واحد", two: "تمرينين", few: "{n} تمارين", other: "{n} تمرين" },
+    workouts: { one: "تمرين واحد", two: "تمرينين", few: "{n} تمارين", other: "{n} تمرين" },
+    items: { one: "صنف واحد", two: "صنفين", few: "{n} أصناف", other: "{n} صنف" },
+    servings: { one: "حصة وحدة", two: "حصتين", few: "{n} حصص", other: "{n} حصة" },
+    minutes: { one: "دقيقة", two: "دقيقتين", few: "{n} دقايق", other: "{n} دقيقة" },
+    days: { one: "يوم واحد", two: "يومين", few: "{n} أيام", other: "{n} يوم" },
+    trainingDays: { one: "يوم تمرين واحد", two: "يومين تمرين", few: "{n} أيام تمرين", other: "{n} يوم تمرين" },
+    weeks: { one: "أسبوع", two: "أسبوعين", few: "{n} أسابيع", other: "{n} أسبوع" },
+    messages: { zero: "ولا رسالة", one: "رسالة وحدة", two: "رسالتين", few: "{n} رسائل", other: "{n} رسالة" },
+    daysAgo: { two: "من يومين", few: "قبل {n} أيام", other: "قبل {n} يوم" },
+  },
+  en: {
+    sets: { one: "{n} set", other: "{n} sets" },
+    exercises: { one: "{n} exercise", other: "{n} exercises" },
+    workouts: { one: "{n} workout", other: "{n} workouts" },
+    items: { one: "{n} item", other: "{n} items" },
+    servings: { one: "{n} serving", other: "{n} servings" },
+    minutes: { one: "{n} min", other: "{n} min" },
+    days: { one: "{n} day", other: "{n} days" },
+    trainingDays: { one: "{n} training day", other: "{n} training days" },
+    weeks: { one: "{n} week", other: "{n} weeks" },
+    messages: { one: "{n} message", other: "{n} messages" },
+    daysAgo: { one: "{n} day ago", other: "{n} days ago" },
+  },
+};
+const pluralRules = {};
+function cnt(n, key) {
+  const lang = state.lang;
+  pluralRules[lang] ??= new Intl.PluralRules(lang);
+  const forms = PLURALS[lang][key];
+  const form = forms[pluralRules[lang].select(n)] ?? forms.other;
+  return form.replace("{n}", num(n));
+}
 const nm = (obj, base = "name") => (isAr() ? obj[`${base}_ar`] : obj[`${base}_en`]);
 // Numbers always use Western digits (0-9), in Arabic too.
 const NUMBER_FORMAT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
@@ -459,7 +503,7 @@ async function request(path, { method = "GET", body } = {}) {
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const detail = data?.detail;
-    const msg = Array.isArray(detail) ? detail.map((d) => serverMessage(d.msg)).join("، ")
+    const msg = Array.isArray(detail) ? detail.map((d) => serverMessage(d.msg)).join(sep())
       : detail ? serverMessage(detail) : t(res.status >= 500 ? "serverError" : "error");
     const err = new Error(msg); err.status = res.status; throw err;
   }
@@ -525,11 +569,18 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
-function setLang(lang) {
+// Switching language keeps you where you were: same tab, same place on the page.
+async function setLang(lang) {
+  const y = window.scrollY;
   state.lang = lang; store.set("lang", lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  render();
+  document.body.classList.remove("lang-switch");
+  void document.body.offsetWidth;  // restart the short fade
+  document.body.classList.add("lang-switch");
+  await (state.authMode === "recover" && !state.token ? renderRecover() : render());
+  window.scrollTo(0, y);
+  document.querySelector('[data-action="lang"]')?.focus({ preventScroll: true });
 }
 
 function applyTheme() {
@@ -576,7 +627,7 @@ const brand = () => `<div class="brand"><span class="brand-mark">${ICONS.mark}</
 const topActions = () => `<div class="top-actions">
     ${state.token ? `<button class="round-btn bell" data-action="notifications" aria-label="${t("notifications")}">${ICONS.bell}<span class="badge" id="notif-badge"${state.notifUnread ? "" : " hidden"}>${num(Math.min(state.notifUnread, 99))}</span></button>` : ""}
     <button class="round-btn" data-action="theme" title="${t("theme")}" aria-label="${t("theme")}">${state.theme === "light" ? ICONS.moon : ICONS.sun}</button>
-    <button class="round-btn" data-action="lang" aria-label="language">${isAr() ? "EN" : "ع"}</button>
+    <button class="round-btn lang-btn" data-action="lang" lang="${isAr() ? "en" : "ar"}" aria-label="${t("switchLang")}">${isAr() ? "English" : "العربية"}</button>
   </div>`;
 
 function header() {
@@ -791,7 +842,7 @@ function workoutCard(w) {
   }
   const d = w.day;
   const totalSets = d.exercises.reduce((n, e) => n + e.sets, 0);
-  const head = sessionHead(esc(nm(d, "title")), `${num(d.exercises.length)} ${t("exercisesWord")}${isAr() ? "، " : ", "}${num(totalSets)} ${t("setsWord")}`,
+  const head = sessionHead(esc(nm(d, "title")), `${cnt(d.exercises.length, "exercises")}${sep()}${cnt(totalSets, "sets")}`,
     w.logged, d.exercises.map((e) => e.sets));
   if (!d.exercises.length) {
     return `${head}<div class="card" style="margin-top:16px"><p class="empty">${t("emptyDay")}</p>
@@ -858,7 +909,7 @@ function barbellView(weight) {
     <rect class="bar-steel" x="0" y="26" width="150" height="4" rx="2"/>
     <rect class="bar-steel" x="50" y="20" width="6" height="16" rx="1.5"/>${shapes}</svg>`;
   const label = plates.length ? plates.join(" + ") : t("noPlates");
-  return `${svg}<div class="plates-text"><b dir="ltr">${label}</b>${plates.length ? t("perSide") + "، " : ""}${t("barNote")}${exact ? "" : `، ${t("approx")}`}</div>`;
+  return `${svg}<div class="plates-text"><b dir="ltr">${label}</b>${plates.length ? t("perSide") + sep() : ""}${t("barNote")}${exact ? "" : `${sep()}${t("approx")}`}</div>`;
 }
 
 function updateBarbell(key, weight) {
@@ -1140,7 +1191,7 @@ function dayCard(d, usedDays, n) {
       </div>
       <button class="btn small ghost" data-action="edit-day" data-id="${d.id}">${t("editDay")}</button>
     </div>
-    <div class="pd-meta">${meta(`${num(d.exercises.length)} ${t("exercisesLabel")}`, `${num(sets)} ${t("setsLabel")}`, `~${num(minutes)} ${t("minutesShort")}`)}</div>
+    <div class="pd-meta">${meta(cnt(d.exercises.length, "exercises"), cnt(sets, "sets"), `~${cnt(minutes, "minutes")}`)}</div>
     <div class="pd-muscles">${muscles.map((m) => `<span class="muscle-chip">${t("m_" + m)}</span>`).join("")}</div>
     <div class="pd-cols" aria-hidden="true"><span></span><span>${t("sets")} × ${t("repsShort")}</span></div>
     <ol class="pd-list">${items}</ol>
@@ -1162,7 +1213,7 @@ function weekStrip(days) {
       <span class="wk-day">${L.daysShort[w]}</span><span class="wk-n">${num(hit.n)}</span><span class="wk-what">${esc(dayTitle(hit.d))}</span></a></li>`;
   }).join("");
   return `<div class="card week-card"><div class="week-head"><h2>${t("yourWeek")}</h2>
-      <span class="sub">${num(days.length)} ${t("trainingDays")}</span></div>
+      <span class="sub">${cnt(days.length, "trainingDays")}</span></div>
     <ol class="week">${cells}</ol></div>`;
 }
 
@@ -1322,7 +1373,7 @@ async function showGuide(key) {
   const g = await api(`/api/exercises/${encodeURIComponent(key)}/guide`);
   const steps = isAr() ? g.steps_ar : g.steps_en;
   const tip = isAr() ? g.tip_ar : g.tip_en;
-  const names = (list) => list.map((m) => t("mu_" + m)).join("، ");
+  const names = (list) => list.map((m) => t("mu_" + m)).join(sep());
   openSheet(`
     <h2 style="margin-bottom:4px">${esc(isAr() ? g.ar : g.en)}</h2>
     <div class="legend">
@@ -1446,15 +1497,15 @@ function savedTab(saved, recipes) {
     <h3 class="sec-title">${t("savedMeals")}</h3>
     ${saved.length ? saved.map((m) => `<div class="saved-row">
         <div class="saved-info"><b>${esc(m.name)}</b>
-          ${meta(`${num(Math.round(m.totals.calories))} ${t("kcal")}`, `<span class="p">${t("protein")} ${num(Math.round(m.totals.protein))} ${t("g")}</span>`, `${num(m.items.length)} ${t("items")}`)}
-          <span class="m">${m.items.map((i) => esc(isAr() ? i.food_ar : i.food_en)).join("، ")}</span></div>
+          ${meta(`${num(Math.round(m.totals.calories))} ${t("kcal")}`, `<span class="p">${t("protein")} ${num(Math.round(m.totals.protein))} ${t("g")}</span>`, cnt(m.items.length, "items"))}
+          <span class="m">${m.items.map((i) => esc(isAr() ? i.food_ar : i.food_en)).join(sep())}</span></div>
         <button class="btn small" data-action="log-saved" data-id="${m.id}">+ ${t("add")}</button>
         <button class="icon-btn" data-action="del-saved" data-id="${m.id}" aria-label="delete">✕</button>
       </div>`).join("") : `<p class="empty">${t("noSavedMeals")}</p>`}
     <div class="sec-head"><h3 class="sec-title">${t("recipes")}</h3><button class="btn small ghost" data-action="new-recipe">${t("newRecipe")}</button></div>
     ${recipes.length ? recipes.map((r) => `<div class="saved-row">
         <div class="saved-info"><b>${esc(nm(r.food))}</b>
-          ${meta(`${num(Math.round(r.per_serving.calories))} ${t("kcal")} ${t("perServing")}`, `<span class="p">${t("protein")} ${num(Math.round(r.per_serving.protein))} ${t("g")}</span>`, `${num(r.servings)} ${t("servingsWord")}`)}</div>
+          ${meta(`${num(Math.round(r.per_serving.calories))} ${t("kcal")} ${t("perServing")}`, `<span class="p">${t("protein")} ${num(Math.round(r.per_serving.protein))} ${t("g")}</span>`, cnt(r.servings, "servings"))}</div>
         <button class="btn small" data-action="log-recipe" data-food="${r.food.id}" data-g="${r.food.serving_g}">${t("addServing")}</button>
         <button class="icon-btn" data-action="del-recipe" data-id="${r.id}" aria-label="delete">✕</button>
       </div>`).join("") : `<p class="empty">${t("noRecipes")}</p>`}`;
@@ -1593,7 +1644,7 @@ async function viewCoach() {
         <textarea class="input" name="message" rows="2" maxlength="1000" placeholder="${t("coachPlaceholder")}" ${out || busy ? "disabled" : ""} required></textarea>
         <button class="btn" type="submit" ${out || busy ? "disabled" : ""}>${t("coachSend")}</button>
       </form>
-      <p class="note">${out ? t("coachLimit") : tf("coachLeft", { n: num(c.remaining_today) })}</p>
+      <p class="note">${out ? t("coachLimit") : tf("coachLeft", { n: cnt(c.remaining_today, "messages") })}</p>
       <p class="note">${t("coachDisclaimer")}</p>
     </div>`;
 }
@@ -1863,7 +1914,7 @@ function openRecipeBuilder() {
 function openSaveMeal(mealType) {
   const entries = (state._dayEntries || []).filter((e) => e.meal_type === mealType);
   openSheet(`<h2>${t("saveAsMeal")}</h2>
-    <p class="sub">${entries.map((e) => esc(isAr() ? e.food_ar : e.food_en)).join("، ")}</p>
+    <p class="sub">${entries.map((e) => esc(isAr() ? e.food_ar : e.food_en)).join(sep())}</p>
     <form id="save-meal-form"><div class="field"><label>${t("mealName")}</label>
       <input class="input" name="name" required maxlength="60" value="${esc(t(mealType))}"></div>
       <button class="btn block" type="submit">${t("save")}</button></form>`);
@@ -1879,7 +1930,7 @@ function openSaveMeal(mealType) {
 
 async function copyFromYesterday(mealType = null) {
   const res = await api("/api/meals/copy", { method: "POST", body: { from_day: yesterdayOf(state.foodDay), to_day: state.foodDay, meal_type: mealType } });
-  toast(res.length ? tf("copiedN", { n: num(res.length) }) : t("nothingToCopy"));
+  toast(res.length ? tf("copiedN", { n: cnt(res.length, "items") }) : t("nothingToCopy"));
   if (res.length) render();
 }
 
@@ -1939,7 +1990,7 @@ function relDay(iso) {
   const days = Math.round((new Date(localISO() + "T12:00:00") - new Date(iso + "T12:00:00")) / 86400000);
   if (days <= 0) return t("todayRel");
   if (days === 1) return t("yesterdayRel");
-  if (days < 7) return tf("daysAgo", { n: num(days) });
+  if (days < 7) return cnt(days, "daysAgo");
   return new Date(iso + "T12:00:00").toLocaleDateString(isAr() ? "ar-SA-u-ca-gregory-nu-latn" : "en-US", { day: "numeric", month: "short" });
 }
 
@@ -1960,7 +2011,7 @@ function postCard(p) {
       <div><b>${num(p.exercises.length)}</b><span>${t("exercisesLabel")}</span></div>
     </div>
     <ul class="post-ex">${p.exercises.slice(0, 5).map((e) => `<li><span>${esc(isAr() ? e.name_ar : e.name_en)}</span>
-      <span class="m">${num(e.sets)} ${t("setsLabel")}، ${t("best")} <bdi dir="ltr">${e.best_weight_kg}×${e.best_reps}</bdi></span></li>`).join("")}
+      <span class="m">${cnt(e.sets, "sets")}${sep()}${t("best")} <bdi dir="ltr">${e.best_weight_kg}×${e.best_reps}</bdi></span></li>`).join("")}
       ${p.exercises.length > 5 ? `<li class="m">+${num(p.exercises.length - 5)}</li>` : ""}</ul>
     <button class="like ${p.liked_by_me ? "on" : ""}" data-action="like" data-id="${p.id}" data-n="${p.likes}" ${p.is_mine ? "disabled" : ""}>💪 <span>${num(p.likes)}</span></button>
   </div>`;
@@ -2012,7 +2063,7 @@ const flame = (days, cls = "") => `<span class="flame ${days ? "" : "off"} ${cls
 
 function nudgeBanner(st) {
   if (!st?.nudges?.length) return "";
-  return `<div class="nudge-banner">${ICONS.flame}<span>${tf("nudgedYou", { names: st.nudges.map((n) => esc(n.name)).join("، ") })}</span>
+  return `<div class="nudge-banner">${ICONS.flame}<span>${tf("nudgedYou", { names: st.nudges.map((n) => esc(n.name)).join(sep()) })}</span>
     <button class="btn small ghost" data-action="nudges-seen">${t("dismiss")}</button></div>`;
 }
 
@@ -2056,7 +2107,7 @@ function streaksCard(st) {
     <div class="my-streak ${me.at_risk ? "risk" : ""}">
       ${flame(me.days, "big")}
       <div><div class="streak-label">${t("streakDaysLabel")}</div>
-        ${me.best > me.days ? `<div class="note">${tf("streakBest", { n: num(me.best) })}</div>` : ""}</div>
+        ${me.best > me.days ? `<div class="note">${tf("streakBest", { n: cnt(me.best, "days") })}</div>` : ""}</div>
     </div>
     <p class="streak-status ${me.at_risk ? "risk" : ""}">${myStreakLine(me)}</p>
     <div class="sub-label">${t("last14")}</div>
@@ -2267,7 +2318,7 @@ function muscleCard(m) {
     <p class="sub" style="margin:0 0 6px">${tf("musclesTrained", { n: num(map.trained), m: num(map.regions.length) })}</p>
     ${bodyMap([], [], (r) => MUSCLE_FILL[byRegion[r]?.status || "none"])}
     <div class="mlegend">${["none", "low", "close", "good", "high"].map((k) => `<span><i style="background:${MUSCLE_FILL[k]}"></i>${t("st_" + k)}</span>`).join("")}</div>
-    ${focus.length ? `<p class="focus-hint">${tf("musclesFocus", { list: focus.join(isAr() ? "، " : ", ") })}</p>` : ""}
+    ${focus.length ? `<p class="focus-hint">${tf("musclesFocus", { list: focus.join(sep()) })}</p>` : ""}
     <details class="more"><summary>${tf("showAllMuscles", { n: num(map.regions.length) })}</summary>
       <ul class="mrows">${rows}</ul>
       <p class="note">${t("idealSets")}</p>
@@ -2289,14 +2340,14 @@ function sparkline(series) {
 function strengthCard(groups, lifts) {
   const body = !groups.length ? `<p class="empty">${t("strengthNone")}</p>` : `
     <ul class="glist">${groups.map((g) => `<li>
-      <div><div class="lift-name">${t("m_" + g.group)}</div><div class="note">${g.exercises === 1 ? t("exerciseOne") : tf("exercisesCount", { n: num(g.exercises) })}</div></div>
+      <div><div class="lift-name">${t("m_" + g.group)}</div><div class="note">${cnt(g.exercises, "exercises")}</div></div>
       ${sparkline(g.series)}
       <span class="delta ${g.change_pct >= 0 ? "up" : "down"} big">${signed(g.change_pct, "%")}</span></li>`).join("")}</ul>
     <p class="note">${t("strengthNote")}</p>`;
   const byExercise = lifts.length ? `<details class="more"><summary>${t("byExercise")}</summary>
     <ul class="lift-list">${lifts.map((l) => `<li>
       <div><div class="lift-name">${esc(isAr() ? l.name_ar : l.name_en)}</div>
-        <div class="note">${meta(`${num(l.sessions)} ${t("workoutsWord")}`, shortDate(l.since))}</div></div>
+        <div class="note">${meta(cnt(l.sessions, "workouts"), shortDate(l.since))}</div></div>
       <div class="lift-nums"><bdi dir="ltr">${num(l.first_e1rm)} → <b>${num(l.latest_e1rm)}</b></bdi> ${t("kg")}
         <span class="delta ${l.change_pct >= 0 ? "up" : "down"}">${signed(l.change_pct, "%")}</span></div></li>`).join("")}</ul>
     <p class="note">${t("liftsNote")}</p></details>` : "";
@@ -2321,7 +2372,7 @@ function progressView(p, muscles) {
   const weight = !w.weeks.length ? `<p class="empty">${t("weightNone")}</p>` : `
     <div class="stat-row">
       <div><div class="sub-label">${t("latestWeight")}</div><div class="big-stat">${num(w.latest_kg)}<small>${t("kg")}</small></div></div>
-      ${w.change_kg != null ? `<div class="stat-side end"><div class="sub-label">${tf("changeOverWeeks", { n: num(w.weeks.length - 1) })}</div>
+      ${w.change_kg != null ? `<div class="stat-side end"><div class="sub-label">${tf("changeOverWeeks", { n: cnt(w.weeks.length - 1, "weeks") })}</div>
         <div class="delta">${signed(w.change_kg, " " + t("kg"))}</div><div class="note">${signed(w.per_week_kg, " " + t("kg"))} ${t("perWeekShort")}</div></div>` : ""}
     </div>
     ${w.weeks.length > 1 ? weightChart(w.weeks) : ""}`;
@@ -2329,9 +2380,9 @@ function progressView(p, muscles) {
   const nutrition = !n.logged_days ? `<p class="empty">${t("nutritionNone")}</p>` : `
     <div class="grid2 stat-pair">
       <div><div class="sub-label">${t("avgCalories")}</div><div class="mid-stat">${num(n.avg_calories)} <small>/ ${num(n.target_calories)}</small></div>
-        <div class="note">${tf("daysOnTarget", { n: num(n.calorie_days_on_target), m: num(n.logged_days) })}</div></div>
+        <div class="note">${tf("daysOnTarget", { n: num(n.calorie_days_on_target), m: cnt(n.logged_days, "days") })}</div></div>
       <div><div class="sub-label">${t("avgProtein")}</div><div class="mid-stat p">${num(n.avg_protein)} <small>/ ${num(n.target_protein)} ${t("g")}</small></div>
-        <div class="note">${tf("daysOnTarget", { n: num(n.protein_days_on_target), m: num(n.logged_days) })}</div></div>
+        <div class="note">${tf("daysOnTarget", { n: num(n.protein_days_on_target), m: cnt(n.logged_days, "days") })}</div></div>
     </div>
     <div class="sub-label">${t("calories")}</div>
     ${bars(n.days.map((d) => d.calories), { target: n.target_calories, labels: n.days.map((d) => weekdayShort(d.day)) })}
